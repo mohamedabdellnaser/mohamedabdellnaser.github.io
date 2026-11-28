@@ -97,6 +97,13 @@
       .refresh-btn.loading .spin { animation: rot 0.8s linear infinite; }
       @keyframes rot { to { transform: rotate(360deg); } }
       @media (prefers-reduced-motion: reduce) { .refresh-btn.loading .spin { animation: none; } }
+      .refresh-btn[disabled] { opacity: .8; cursor: wait; }
+      .refresh-msg {
+        flex-basis: 100%; background: #c62f2f; color: #fff;
+        border-radius: 10px; padding: 7px 12px;
+        font-size: 12.5px; font-weight: 600; line-height: 1.5;
+      }
+      .refresh-msg:empty { display: none; }
 
       /* ---------- Day sections ---------- */
       section.day { margin-top: 26px; }
@@ -331,7 +338,8 @@
         <div class="hero-meta">
           <span class="live-count" id="liveCount">● ٣ ماتشات شغالة دلوقتي</span>
           <span id="lastUpdated">آخر تحديث: السبت ٢٨ نوفمبر ٢٠٢٦ — ٤:٢٨ مساءً</span>
-          <button type="button" class="refresh-btn" id="refreshBtn"><span class="spin">↻</span> حدّث الآن</button>
+          <button type="button" class="refresh-btn" id="refreshBtn"><span class="spin">↻</span> <span id="refreshLabel">حدّث الآن</span></button>
+          <span class="refresh-msg" id="refreshMsg" role="status" aria-live="polite"></span>
         </div>
       </header>
 
@@ -1494,6 +1502,8 @@
         });
 
         var btn = document.getElementById("refreshBtn");
+        var labelEl = document.getElementById("refreshLabel");
+        var msgEl = document.getElementById("refreshMsg");
         var liveCountEl = document.getElementById("liveCount");
         var updatedEl = document.getElementById("lastUpdated");
         var refreshing = false;
@@ -1580,64 +1590,146 @@
           return out;
         }
 
+        // One feed request with a hard 8-second timeout. The old code fired
+        // every request at once with no timeout and waited for ALL of them:
+        // a single hung connection meant Promise.all never settled, the
+        // spinner turned forever, the "refreshing" flag stayed stuck on and
+        // the button looked dead for the rest of the session — and when all
+        // feeds failed, nothing on screen said so.
+        function fetchFeed(url) {
+          var ctrl = ("AbortController" in window) ? new AbortController() : null;
+          var timer = null;
+          if (ctrl) {
+            timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 8000);
+          }
+          return fetch(url, ctrl ? { signal: ctrl.signal } : undefined)
+            .then(function (res) { return res.ok ? res.json() : null; })
+            .catch(function () { return null; })
+            .then(function (data) { if (timer) clearTimeout(timer); return data; });
+        }
+
+        function applyEvents(events) {
+          var live = 0;
+          rows.forEach(function (r) {
+            if (!r.home || !r.away) return;
+            for (var i = 0; i < events.length; i++) {
+              var comp = events[i].competitions && events[i].competitions[0];
+              if (!comp || !comp.competitors) continue;
+              var h = null, a = null;
+              comp.competitors.forEach(function (c) {
+                var n = norm((c.team && (c.team.displayName || c.team.shortDisplayName)) || "");
+                if (c.homeAway === "home") h = n; else if (c.homeAway === "away") a = n;
+              });
+              if (sameTeam(r.home, h) && sameTeam(r.away, a)) {
+                var res = applyEvent(r, events[i]);
+                if (res === "live") live++;
+                break;
+              }
+            }
+          });
+          return live;
+        }
+
+        function stampUpdated(live) {
+          if (liveCountEl) {
+            liveCountEl.textContent = live > 0
+              ? "● " + arDigits(live) + (live === 1 ? " ماتش شغال دلوقتي" : live === 2 ? " ماتشين شغالين دلوقتي" : " ماتشات شغالة دلوقتي")
+              : "مفيش ماتشات شغالة دلوقتي";
+          }
+          if (updatedEl) {
+            var dTxt = new Intl.DateTimeFormat("ar-EG", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Cairo" }).format(new Date());
+            var tTxt = new Intl.DateTimeFormat("ar-EG", { hour: "numeric", minute: "2-digit", timeZone: "Africa/Cairo" }).format(new Date());
+            updatedEl.textContent = "آخر تحديث: " + dTxt + " — " + tTxt;
+          }
+        }
+
+        function setBtnLabel(txt) { if (labelEl) labelEl.textContent = txt; }
+
+        // Always runs at the end of a refresh — success or failure — so the
+        // button can never stay stuck in its loading state.
+        function finishRefresh(anyData) {
+          refreshing = false;
+          if (btn) {
+            btn.classList.remove("loading");
+            btn.disabled = false;
+          }
+          if (anyData) {
+            setBtnLabel("✓ تم التحديث");
+            if (msgEl) msgEl.textContent = "";
+            setTimeout(function () { if (!refreshing) setBtnLabel("حدّث الآن"); }, 2600);
+          } else {
+            setBtnLabel("حدّث الآن");
+            if (msgEl) {
+              msgEl.textContent = "تعذّر التحديث دلوقتي — اتأكد من اتصالك بالإنترنت ودوس «حدّث الآن» تاني. النتائج المعروضة هي آخر نسخة وصلت للصفحة.";
+            }
+          }
+        }
+
         function refresh(full) {
           if (refreshing) return;
           refreshing = true;
-          if (btn) btn.classList.add("loading");
+          if (btn) { btn.classList.add("loading"); btn.disabled = true; }
+          setBtnLabel("جاري التحديث…");
+          if (msgEl) msgEl.textContent = "";
+
           var now = new Date();
-          var days = full ? pageDays() : [-1, 0, 1].map(function (off) {
-            return fmtDateParam(new Date(now.getTime() + off * 24 * 3600 * 1000));
-          });
-          var jobs = [];
+          var days;
+          if (full) {
+            // Full refresh (button click + first load): every day on the page
+            // that could already have started — today and earlier — plus
+            // tomorrow. Fixtures further out cannot have a score yet, so
+            // fetching them only slowed the old refresh down (12 days × 9
+            // leagues = 108 requests fired at once).
+            var tomorrow = fmtDateParam(new Date(now.getTime() + 24 * 3600 * 1000));
+            var seen = {};
+            days = [];
+            pageDays().forEach(function (dp) {
+              if (dp <= tomorrow && !seen[dp]) { seen[dp] = 1; days.push(dp); }
+            });
+            [-1, 0, 1].forEach(function (off) {
+              var dp = fmtDateParam(new Date(now.getTime() + off * 24 * 3600 * 1000));
+              if (!seen[dp]) { seen[dp] = 1; days.push(dp); }
+            });
+            days.sort();
+          } else {
+            days = [-1, 0, 1].map(function (off) {
+              return fmtDateParam(new Date(now.getTime() + off * 24 * 3600 * 1000));
+            });
+          }
+
+          var urls = [];
           LEAGUES.forEach(function (lg) {
             days.forEach(function (dp) {
-              jobs.push(fetch(API + lg + "/scoreboard?dates=" + dp + "&limit=100")
-                .then(function (res) { return res.ok ? res.json() : null; })
-                .catch(function () { return null; }));
+              urls.push(API + lg + "/scoreboard?dates=" + dp + "&limit=100");
             });
           });
-          Promise.all(jobs).then(function (results) {
-            var anyData = false, live = 0;
-            var events = [];
-            results.forEach(function (data) {
-              if (data && data.events) { anyData = true; events = events.concat(data.events); }
-            });
-            if (anyData) {
-              rows.forEach(function (r) {
-                if (!r.home || !r.away) return;
-                for (var i = 0; i < events.length; i++) {
-                  var comp = events[i].competitions && events[i].competitions[0];
-                  if (!comp || !comp.competitors) continue;
-                  var h = null, a = null;
-                  comp.competitors.forEach(function (c) {
-                    var n = norm((c.team && (c.team.displayName || c.team.shortDisplayName)) || "");
-                    if (c.homeAway === "home") h = n; else if (c.homeAway === "away") a = n;
-                  });
-                  if (sameTeam(r.home, h) && sameTeam(r.away, a)) {
-                    var res = applyEvent(r, events[i]);
-                    if (res === "live") live++;
-                    break;
-                  }
-                }
+          if (!urls.length) { finishRefresh(false); return; }
+
+          // Fetch in small batches and apply each batch as it lands, so the
+          // scores start updating within seconds instead of waiting for the
+          // slowest feed, and one bad batch cannot block the rest.
+          var eventsAll = [], anyData = false, idx = 0, BATCH = 8;
+          function step() {
+            if (idx >= urls.length) { finishRefresh(anyData); return; }
+            var slice = urls.slice(idx, idx + BATCH);
+            idx += BATCH;
+            Promise.all(slice.map(fetchFeed)).then(function (results) {
+              var got = false;
+              results.forEach(function (data) {
+                if (data && data.events) { got = true; eventsAll = eventsAll.concat(data.events); }
               });
-              if (liveCountEl) {
-                liveCountEl.textContent = live > 0
-                  ? "● " + arDigits(live) + (live === 1 ? " ماتش شغال دلوقتي" : live === 2 ? " ماتشين شغالين دلوقتي" : " ماتشات شغالة دلوقتي")
-                  : "مفيش ماتشات شغالة دلوقتي";
+              if (got) {
+                anyData = true;
+                try { stampUpdated(applyEvents(eventsAll)); } catch (e) {}
               }
-              if (updatedEl) {
-                var dTxt = new Intl.DateTimeFormat("ar-EG", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Cairo" }).format(new Date());
-                var tTxt = new Intl.DateTimeFormat("ar-EG", { hour: "numeric", minute: "2-digit", timeZone: "Africa/Cairo" }).format(new Date());
-                updatedEl.textContent = "آخر تحديث: " + dTxt + " — " + tTxt;
-              }
-            }
-            refreshing = false;
-            if (btn) btn.classList.remove("loading");
-          });
+              step();
+            }).catch(function () { step(); });
+          }
+          step();
         }
 
         if (btn) btn.addEventListener("click", function () { refresh(true); });
-        refresh();
+        refresh(true);
         setInterval(function () { if (!document.hidden) refresh(); }, 60000);
         document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });
 
