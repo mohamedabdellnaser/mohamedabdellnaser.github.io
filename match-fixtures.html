@@ -645,6 +645,93 @@
       .club-fx .cf-s { font-weight: 700; font-variant-numeric: tabular-nums; }
       .club-fx .cf-l { grid-column: 2 / -1; color: var(--ink-2); font-size: 11.5px; }
       .club-empty { color: var(--ink-2); font-size: 13px; }
+    
+      /* ---------- Pro layer: search / featured / favorites / results view / live tables ---------- */
+      .searchbar {
+        display: flex; gap: 8px; align-items: center;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+        padding: 5px 6px 5px 16px; margin-bottom: 8px; box-shadow: var(--shadow-sm);
+      }
+      .searchbar input {
+        flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink);
+        font: inherit; font-size: 14.5px; padding: 7px 0; outline: none;
+      }
+      .searchbar button {
+        flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+        background: var(--surface-2); color: var(--ink-2); font-size: 13px; cursor: pointer;
+      }
+      .search-info { margin: 0 2px 8px; font-size: 12.5px; color: var(--ink-2); }
+      .search-info:empty { display: none; }
+      .club-hits { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin: 0 0 12px; }
+      .club-hits .ch-lbl { font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+      .featured { margin-bottom: 14px; }
+      .featured h2, .favsec h2 { margin: 4px 2px 9px; font-size: 16.5px; font-weight: 700; }
+      .feat-strip {
+        display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px;
+        scrollbar-width: none; scroll-snap-type: x proximity;
+      }
+      .feat-strip::-webkit-scrollbar { display: none; }
+      .feat-card {
+        flex: 0 0 auto; width: 218px; scroll-snap-align: start;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 11px 13px; cursor: pointer; box-shadow: var(--shadow-sm);
+        font: inherit; text-align: start; color: var(--ink);
+      }
+      .feat-card .fc-lg { display: block; font-size: 11.5px; font-weight: 700; color: var(--green); margin-bottom: 5px; }
+      .feat-card .fc-tm { display: block; font-size: 14px; font-weight: 600; line-height: 1.5; }
+      .feat-card .fc-sc { display: block; margin-top: 5px; font-size: 13px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+      .feat-card.is-live { border-color: var(--live); background: var(--live-tint); }
+      .feat-card.is-live .fc-sc { color: var(--live); }
+      .favsec { margin-bottom: 14px; }
+      .fav-card {
+        display: flex; align-items: center; gap: 10px; width: 100%;
+        background: var(--gold-tint); border: 1px solid var(--gold); border-radius: 14px;
+        padding: 10px 13px; margin-bottom: 8px; cursor: pointer; box-shadow: var(--shadow-sm);
+        font: inherit; text-align: start; color: var(--ink);
+      }
+      .fav-card .fv-star { color: var(--gold); font-size: 17px; flex: 0 0 auto; }
+      .fav-card .fv-main { flex: 1; min-width: 0; }
+      .fav-card .fv-tm { display: block; font-size: 14px; font-weight: 700; }
+      .fav-card .fv-meta { display: block; font-size: 12px; color: var(--ink-2); }
+      .fav-card .fv-sc { font-weight: 700; font-variant-numeric: tabular-nums; font-size: 14px; flex: 0 0 auto; }
+      .star-btn {
+        flex: 0 0 auto; border: 0; background: transparent; cursor: pointer;
+        font-size: 16px; line-height: 1; padding: 3px 2px; color: var(--ink-2); opacity: .55;
+      }
+      .star-btn.on { color: var(--gold); opacity: 1; }
+      .tbl-jump {
+        margin-inline-start: auto; flex: 0 0 auto;
+        border: 1px solid var(--line); background: var(--surface-2); color: var(--green);
+        border-radius: 999px; padding: 3px 11px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+      }
+      .panel-tbl { display: block; margin: 12px auto 2px; }
+      .match.flash, .fx.flash { animation: flashBg 2.2s ease; }
+      @keyframes flashBg { 0%, 60% { background: var(--gold-tint); } 100% { background: transparent; } }
+      .match.live-row.flash { animation: none; }
+      @media (prefers-reduced-motion: reduce) { .match.flash, .fx.flash { animation: none; } }
+      .lt-live-note {
+        margin: 0 0 8px; font-size: 12.5px; font-weight: 700; color: var(--live);
+        background: var(--live-tint); border: 1px solid var(--live); border-radius: 10px; padding: 6px 11px;
+      }
+      .st-row.lt-moved { background: var(--gold-tint) !important; }
+      .pos-delta { font-size: 9.5px; font-weight: 700; vertical-align: 2px; margin-inline-start: 1px; }
+      .pos-delta.up { color: var(--green); }
+      .pos-delta.down { color: var(--live); }
+      .res-day { margin-top: 22px; }
+      .club-fav-btn {
+        margin-inline-start: auto; flex: 0 0 auto;
+        border: 1px solid var(--gold); background: var(--gold-tint); color: var(--ink);
+        border-radius: 999px; padding: 6px 13px; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      }
+      .club-fx.clickable { cursor: pointer; }
+      .club-fx.clickable:hover { border-color: var(--green); }
+      .wrap.view-results #chips, .wrap.view-results #dayNav, .wrap.view-results #emptyNote,
+      .wrap.view-results section.day, .wrap.view-results #confed, .wrap.view-results #egyptcup,
+      .wrap.view-results #scorers, .wrap.view-results #featured, .wrap.view-results #favSec,
+      .wrap.view-results .searchbar, .wrap.view-results .search-info, .wrap.view-results .club-hits { display: none !important; }
+      .wrap.view-standings #featured, .wrap.view-standings #favSec,
+      .wrap.view-standings .searchbar, .wrap.view-standings .search-info,
+      .wrap.view-standings .club-hits, .wrap.view-standings #resultsView { display: none !important; }
     </style>
   </head>
   <body>
@@ -695,9 +782,27 @@
         <p>الدوري واقف من بعد الجولة التاسعة، وبيستأنف بالجولة العاشرة من الثلاثاء 8 ديسمبر لحد الخميس 10 ديسمبر. أهم ماتشات العودة: الزمالك × المصري (الأربعاء 9 ديسمبر، 8:00 مساءً) وغزل المحلة × الأهلي (الخميس 10 ديسمبر، 8:00 مساءً) — على ON Sport. ولحد ما يرجع، ماتشات الأهلي في الكونفدرالية والدوري السعودي والدوريات الأوروبية شغالة تحت عادي.</p>
       </div>
 
-      <div class="viewtabs" role="tablist" aria-label="أقسام الصفحة">
+            <div class="searchbar" id="searchBar">
+        <input type="search" id="searchInput" placeholder="🔍 دوّر على فريق أو بطولة…" aria-label="بحث عن فريق أو بطولة" />
+        <button type="button" id="searchClear" aria-label="مسح البحث">✕</button>
+      </div>
+      <p class="search-info" id="searchInfo" role="status"></p>
+      <div class="club-hits" id="clubHits" style="display:none"></div>
+
+      <section class="featured" id="featured">
+        <h2>⭐ مباريات اليوم المميزة</h2>
+        <div class="feat-strip" id="featStrip"></div>
+      </section>
+
+      <section class="favsec" id="favSec" hidden>
+        <h2>📌 ماتشات فرقك المفضلة</h2>
+        <div id="favList"></div>
+      </section>
+
+<div class="viewtabs" role="tablist" aria-label="أقسام الصفحة">
         <button type="button" class="vtab" data-view="matches" role="tab" aria-selected="true">⚽ المباريات</button>
         <button type="button" class="vtab" data-view="standings" role="tab" aria-selected="false">📊 ترتيب الدوريات</button>
+        <button type="button" class="vtab" data-view="results" role="tab" aria-selected="false">⏪ نتائج الأمس</button>
       </div>
 
       <nav class="chips" id="chips" aria-label="تصفية الماتشات">
@@ -2648,7 +2753,7 @@
       <section class="scorers" id="scorers">
         <div class="scorers-head">
           <h2>🎯 الهدّافون</h2>
-          <p>أعلى 5 هدافين في الدوري المصري والسعودي والدوريات الأوروبية الخمسة الكبرى ودوري أبطال أوروبا — الدوري المصري بعد الجولة التاسعة، والسعودي بعد الجولة 13، وأوروبا حتى السبت 28 نوفمبر 2026</p>
+          <p>أفضل 10 هدافين في الدوريات الأوروبية الخمسة الكبرى ودوري أبطال أوروبا، وأفضل 5 في الدوري المصري والسعودي، وهدّافو دوري أبطال أفريقيا والكونفدرالية بعد الجولة الأولى — حتى السبت 28 نوفمبر 2026</p>
         </div>
         <div class="scorer-grid">
           <div class="scorer-card">
@@ -2677,6 +2782,13 @@
             <div class="scorer-row"><span class="rk">3</span><span class="pl">إيفانيلسون<span class="tm">بورنموث</span></span><span class="gl">6 <small>أهداف</small></span></div>
             <div class="scorer-row"><span class="rk">4</span><span class="pl">تييرنو باري<span class="tm">إيفرتون</span></span><span class="gl">6 <small>أهداف</small></span></div>
             <div class="scorer-row"><span class="rk">5</span><span class="pl">نيكولاس جاكسون<span class="tm">أستون فيلا</span></span><span class="gl">6 <small>أهداف</small></span></div>
+          
+            <div class="scorer-row"><span class="rk">6</span><span class="pl">مورغان روجرز<span class="tm">تشيلسي</span></span><span class="gl">5 <small>أهداف</small></span></div>
+            <div class="scorer-row"><span class="rk">7</span><span class="pl">ماركوس تافيرنييه<span class="tm">بورنموث</span></span><span class="gl">5 <small>أهداف</small></span></div>
+            <div class="scorer-row"><span class="rk">8</span><span class="pl">ريان شرقي<span class="tm">مانشستر سيتي</span></span><span class="gl">5 <small>أهداف</small></span></div>
+            <div class="scorer-row"><span class="rk">9</span><span class="pl">جواو بيدرو<span class="tm">تشيلسي</span></span><span class="gl">5 <small>أهداف</small></span></div>
+            <div class="scorer-row"><span class="rk">10</span><span class="pl">أوليفر ماكبيرني<span class="tm">هال سيتي</span></span><span class="gl">4 <small>أهداف</small></span></div>
+            <p class="scorer-note">أفضل 10 · المصدر: ESPN، 28 نوفمبر 2026</p>
           </div>
           <div class="scorer-card">
             <div class="league-head">الدوري الإسباني</div>
@@ -2685,6 +2797,13 @@
             <div class="scorer-row"><span class="rk">3</span><span class="pl">ياسر زابيري<span class="tm">راسينغ سانتاندير</span></span><span class="gl">12 <small>هدفًا</small></span></div>
             <div class="scorer-row"><span class="rk">4</span><span class="pl">لامين يامال<span class="tm">برشلونة</span></span><span class="gl">10 <small>أهداف</small></span></div>
             <div class="scorer-row"><span class="rk">5</span><span class="pl">أنتي بوديمير<span class="tm">أوساسونا</span></span><span class="gl">9 <small>أهداف</small></span></div>
+          
+            <div class="scorer-row"><span class="rk">6</span><span class="pl">فيرمين لوبيز<span class="tm">برشلونة</span></span><span class="gl">8 <small>أهداف</small></span></div>
+            <div class="scorer-row"><span class="rk">7</span><span class="pl">روبرتو فرنانديز<span class="tm">إسبانيول</span></span><span class="gl">7 <small>أهداف</small></span></div>
+            <div class="scorer-row"><span class="rk">8</span><span class="pl">سيرخيو كامييو<span class="tm">رايو فايكانو</span></span><span class="gl">7 <small>أهداف</small></span></div>
+            <div class="scorer-row"><span class="rk">9</span><span class="pl">فير نينيو<span class="tm">إلتشي</span></span><span class="gl">6 <small>أهداف</small></span></div>
+            <div class="scorer-row"><span class="rk">10</span><span class="pl">أليكس باينا<span class="tm">أتلتيكو مدريد</span></span><span class="gl">6 <small>أهداف</small></span></div>
+            <p class="scorer-note">أفضل 10 · المصدر: ESPN، 28 نوفمبر 2026</p>
           </div>
           <div class="scorer-card">
             <div class="league-head">الدوري الإيطالي</div>
@@ -2693,6 +2812,13 @@
             <div class="scorer-row"><span class="rk">3</span><span class="pl">أنطونيو رايموندو<span class="tm">فروزينوني</span></span><span class="gl">8 <small>أهداف</small></span></div>
             <div class="scorer-row"><span class="rk">4</span><span class="pl">نيكولا كرستوفيتش<span class="tm">أتالانتا</span></span><span class="gl">7 <small>أهداف</small></span></div>
             <div class="scorer-row"><span class="rk">5</span><span class="pl">بيو إسبوزيتو<span class="tm">إنتر</span></span><span class="gl">6 <small>أهداف</small></span></div>
+          
+            <div class="scorer-row"><span class="rk">6</span><span class="pl">ميلوتين أوسمايتش<span class="tm">جنوى</span></span><span class="gl">6 <small>أهداف</small></span></div>
+            <div class="scorer-row"><span class="rk">7</span><span class="pl">ماركوس تورام<span class="tm">إنتر</span></span><span class="gl">6 <small>أهداف</small></span></div>
+            <div class="scorer-row"><span class="rk">8</span><span class="pl">تيجاني نوسلين<span class="tm">لاتسيو</span></span><span class="gl">6 <small>أهداف</small></span></div>
+            <div class="scorer-row"><span class="rk">9</span><span class="pl">ألفادجو سيسيه<span class="tm">ميلان</span></span><span class="gl">6 <small>أهداف</small></span></div>
+            <div class="scorer-row"><span class="rk">10</span><span class="pl">جاكومو كالو<span class="tm">فروزينوني</span></span><span class="gl">5 <small>أهداف</small></span></div>
+            <p class="scorer-note">أفضل 10 · المصدر: ESPN، 28 نوفمبر 2026</p>
           </div>
           <div class="scorer-card">
             <div class="league-head">الدوري الألماني</div>
@@ -2701,6 +2827,13 @@
             <div class="scorer-row"><span class="rk">3</span><span class="pl">ميخائيل غريغوريتش<span class="tm">أوغسبورغ</span></span><span class="gl">7 <small>أهداف</small></span></div>
             <div class="scorer-row"><span class="rk">4</span><span class="pl">فيليب تيتز<span class="tm">ماينز</span></span><span class="gl">6 <small>أهداف</small></span></div>
             <div class="scorer-row"><span class="rk">5</span><span class="pl">مايكل أوليسيه<span class="tm">بايرن ميونخ</span></span><span class="gl">6 <small>أهداف</small></span></div>
+          
+            <div class="scorer-row"><span class="rk">6</span><span class="pl">جوناثان بوركاردت<span class="tm">آينتراخت فرانكفورت</span></span><span class="gl">6 <small>أهداف</small></span></div>
+            <div class="scorer-row"><span class="rk">7</span><span class="pl">يونس ابن طالب<span class="tm">آينتراخت فرانكفورت</span></span><span class="gl">6 <small>أهداف</small></span></div>
+            <div class="scorer-row"><span class="rk">8</span><span class="pl">رومولو<span class="tm">لايبزيغ</span></span><span class="gl">6 <small>أهداف</small></span></div>
+            <div class="scorer-row"><span class="rk">9</span><span class="pl">فيليكس نميشا<span class="tm">بوروسيا دورتموند</span></span><span class="gl">5 <small>أهداف</small></span></div>
+            <div class="scorer-row"><span class="rk">10</span><span class="pl">أنطونيو نوسا<span class="tm">لايبزيغ</span></span><span class="gl">5 <small>أهداف</small></span></div>
+            <p class="scorer-note">أفضل 10 · المصدر: ESPN، 28 نوفمبر 2026</p>
           </div>
           <div class="scorer-card">
             <div class="league-head">الدوري الفرنسي</div>
@@ -2709,6 +2842,13 @@
             <div class="scorer-row"><span class="rk">3</span><span class="pl">إستيبان لوبول<span class="tm">رين</span></span><span class="gl">7 <small>أهداف</small></span></div>
             <div class="scorer-row"><span class="rk">4</span><span class="pl">إليي واهي<span class="tm">نيس</span></span><span class="gl">6 <small>أهداف</small></span></div>
             <div class="scorer-row"><span class="rk">5</span><span class="pl">كاميرون آرتشر<span class="tm">أوكسير</span></span><span class="gl">6 <small>أهداف</small></span></div>
+          
+            <div class="scorer-row"><span class="rk">6</span><span class="pl">بولاي ديا<span class="tm">رين</span></span><span class="gl">6 <small>أهداف</small></span></div>
+            <div class="scorer-row"><span class="rk">7</span><span class="pl">لودوفيك أجورك<span class="tm">بريست</span></span><span class="gl">5 <small>أهداف</small></span></div>
+            <div class="scorer-row"><span class="rk">8</span><span class="pl">فلوريان توفان<span class="tm">لانس</span></span><span class="gl">5 <small>أهداف</small></span></div>
+            <div class="scorer-row"><span class="rk">9</span><span class="pl">لويس مافوتا<span class="tm">لو مان</span></span><span class="gl">5 <small>أهداف</small></span></div>
+            <div class="scorer-row"><span class="rk">10</span><span class="pl">فيران توريس<span class="tm">باريس سان جيرمان</span></span><span class="gl">5 <small>أهداف</small></span></div>
+            <p class="scorer-note">أفضل 10 · المصدر: ESPN، 28 نوفمبر 2026</p>
           </div>
           <div class="scorer-card">
             <div class="league-head">دوري أبطال أوروبا</div>
@@ -2717,6 +2857,34 @@
             <div class="scorer-row"><span class="rk">3</span><span class="pl">تاسوس دوفيكاس<span class="tm">كومو</span></span><span class="gl">6 <small>أهداف</small></span></div>
             <div class="scorer-row"><span class="rk">4</span><span class="pl">نيكولو تريسولدي<span class="tm">كلوب بروج</span></span><span class="gl">5 <small>أهداف</small></span></div>
             <div class="scorer-row"><span class="rk">5</span><span class="pl">دونييل مالين<span class="tm">روما</span></span><span class="gl">5 <small>أهداف</small></span></div>
+          
+            <div class="scorer-row"><span class="rk">6</span><span class="pl">إيرلينغ هالاند<span class="tm">مانشستر سيتي</span></span><span class="gl">5 <small>أهداف</small></span></div>
+            <div class="scorer-row"><span class="rk">7</span><span class="pl">فابيان رويز<span class="tm">باريس سان جيرمان</span></span><span class="gl">4 <small>أهداف</small></span></div>
+            <div class="scorer-row"><span class="rk">8</span><span class="pl">برونو فرنانديز<span class="tm">مانشستر يونايتد</span></span><span class="gl">4 <small>أهداف</small></span></div>
+            <div class="scorer-row"><span class="rk">9</span><span class="pl">أليكسي باتراكوف<span class="tm">غلطة سراي</span></span><span class="gl">4 <small>أهداف</small></span></div>
+            <div class="scorer-row"><span class="rk">10</span><span class="pl">سيرهو غيراسي<span class="tm">بوروسيا دورتموند</span></span><span class="gl">4 <small>أهداف</small></span></div>
+            <p class="scorer-note">أفضل 10 · المصدر: ESPN، 28 نوفمبر 2026</p>
+          </div>
+        
+          <div class="scorer-card">
+            <div class="league-head">دوري أبطال أفريقيا</div>
+            <div class="scorer-row"><span class="rk">1</span><span class="pl">أسامة لملاوي<span class="tm">نهضة بركان</span></span><span class="gl">3 <small>أهداف</small></span></div>
+            <div class="scorer-row"><span class="rk">2</span><span class="pl">يوسف بلايلي<span class="tm">الترجي التونسي</span></span><span class="gl">1 <small>هدفًا</small></span></div>
+            <div class="scorer-row"><span class="rk">3</span><span class="pl">لوكاس ريبيرو<span class="tm">الترجي التونسي</span></span><span class="gl">1 <small>هدفًا</small></span></div>
+            <div class="scorer-row"><span class="rk">4</span><span class="pl">شهاب الجبالي<span class="tm">الترجي التونسي</span></span><span class="gl">1 <small>هدفًا</small></span></div>
+            <div class="scorer-row"><span class="rk">5</span><span class="pl">عبد الرحمن مجدي<span class="tm">بيراميدز</span></span><span class="gl">1 <small>هدفًا</small></span></div>
+            <div class="scorer-row"><span class="rk">6</span><span class="pl">أحمد رضوان<span class="tm">بيراميدز</span></span><span class="gl">1 <small>هدفًا</small></span></div>
+            <div class="scorer-row"><span class="rk">7</span><span class="pl">حمزة الراجي<span class="tm">نهضة بركان</span></span><span class="gl">1 <small>هدفًا</small></span></div>
+            <div class="scorer-row"><span class="rk">8</span><span class="pl">سفيان بايزيد<span class="tm">مولودية الجزائر</span></span><span class="gl">1 <small>هدفًا</small></span></div>
+            <div class="scorer-row"><span class="rk">9</span><span class="pl">تشيكو بانزا<span class="tm">الزمالك</span></span><span class="gl">1 <small>هدفًا</small></span></div>
+            <p class="scorer-note">بعد ماتشات الجولة الأولى اللي اتلعبت السبت 28 نوفمبر · المصدر: ملخصات ESPN</p>
+          </div>
+          <div class="scorer-card">
+            <div class="league-head">كأس الكونفدرالية الأفريقية</div>
+            <div class="scorer-row"><span class="rk">1</span><span class="pl">أحمد حمودان<span class="tm">الجيش الملكي</span></span><span class="gl">2 <small>هدفًا</small></span></div>
+            <div class="scorer-row"><span class="rk">2</span><span class="pl">مروان لوداني<span class="tm">الجيش الملكي</span></span><span class="gl">1 <small>هدفًا</small></span></div>
+            <div class="scorer-row"><span class="rk">3</span><span class="pl">ألو دومبيا<span class="tm">ديربان سيتي</span></span><span class="gl">1 <small>هدفًا</small></span></div>
+            <p class="scorer-note">بعد ماتشات الجولة الأولى اللي اتلعبت السبت 28 نوفمبر (الرجاء × أسكو دي كارا خلصت 0–0) · المصدر: ملخصات ESPN</p>
           </div>
         </div>
       </section>
@@ -3636,7 +3804,12 @@
         setInterval(addGoalLinks, 20000);
       })();
     </script>
-    <div class="club-overlay" id="clubOverlay" hidden>
+          <section id="resultsView" hidden>
+        <div class="stand-head"><h2>⏪ نتائج الأمس والأيام اللي فاتت</h2><p>كل النتائج المنتهية مجمّعة هنا يوم بيوم — عشان عرض النهاردة يفضل للماتشات الجاية والشغالة بس. دوس على اسم أي فريق عشان تفتح صفحته.</p></div>
+        <div id="resultsList"></div>
+      </section>
+
+<div class="club-overlay" id="clubOverlay" hidden>
       <div class="club-sheet" role="dialog" aria-modal="true" aria-label="صفحة النادي">
         <button type="button" class="club-close" id="clubClose" aria-label="إغلاق صفحة النادي">✕</button>
         <div id="clubBody"></div>
@@ -4025,6 +4198,630 @@
           if (row.style.display === "none") { toggle.style.display = "none"; panel.style.display = "none"; }
           row._extras = (row._extras || []).concat([toggle, panel]);
         });
+      })();
+    </script>
+      <script>
+      // ====== Pro layer: search, favorites (pinned teams), featured matches,
+      // a separate "yesterday / past results" view, cross-links between
+      // fixtures, tables and club pages, and LIVE standings that move with
+      // live results (Sofascore-style projected tables).
+      // Live-table method, kept honest: each baked table is the base. A page
+      // match already counted in the base (its round <= the team's played
+      // count in the base) only adjusts the table when the feed changes its
+      // score; a match from a newer round counts as soon as it is live or
+      // finished. Nothing is invented — every number comes from the baked
+      // tables plus the scores shown on this page. ======
+      (function () {
+        var MP = window.MatchPage || {};
+        function $(id) { return document.getElementById(id); }
+        function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+        function el(tag, cls, text) {
+          var e = document.createElement(tag);
+          if (cls) e.className = cls;
+          if (text != null) e.textContent = text;
+          return e;
+        }
+        function cairoTodayStr() {
+          var parts = {};
+          new Intl.DateTimeFormat("en-US", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).forEach(function (x) { parts[x.type] = x.value; });
+          return parts.year + "-" + parts.month + "-" + parts.day;
+        }
+        var todayStr = cairoTodayStr();
+        var wrap = document.querySelector(".wrap");
+        var daySecs = [];
+        each(document.querySelectorAll(".day[data-date]"), function (s) { daySecs.push(s); });
+
+        function teamNames(row) {
+          var t = row.querySelectorAll(".team .name");
+          return t.length === 2 ? [t[0].textContent.trim(), t[1].textContent.trim()] : null;
+        }
+        function leagueElOf(row) {
+          var lg = row.parentNode;
+          while (lg && !(lg.classList && lg.classList.contains("league"))) lg = lg.parentNode;
+          return lg;
+        }
+        function leagueTextOf(row) {
+          var lg = leagueElOf(row);
+          var h = lg && lg.querySelector(".league-head");
+          return h ? h.textContent.trim() : "";
+        }
+        function isFinished(row) {
+          var st = row.querySelector(".center .status");
+          return !!st && st.textContent.indexOf("انتهت") !== -1;
+        }
+        function readState(row) {
+          var c = row.querySelector(".center");
+          if (!c) return { active: false };
+          var sc = c.querySelector(".score");
+          var st = c.querySelector(".status");
+          var live = row.classList.contains("live-row") || !!(st && st.classList.contains("live"));
+          var fin = !!st && st.textContent.indexOf("انتهت") !== -1;
+          if (!sc || (!live && !fin)) return { active: false };
+          var nums = sc.textContent.match(/\d+/g);
+          if (!nums || nums.length < 2) return { active: false };
+          return { active: true, live: live, hs: parseInt(nums[0], 10), as: parseInt(nums[1], 10) };
+        }
+        function centerText(row) {
+          var c = row.querySelector(".center");
+          return c ? c.textContent.replace(/\s+/g, " ").trim() : "";
+        }
+
+        // ---------- View switching (matches / standings / past results) ----------
+        var resultsView = $("resultsView");
+        function setView(v) {
+          each(document.querySelectorAll(".vtab"), function (b) {
+            b.setAttribute("aria-selected", b.getAttribute("data-view") === v ? "true" : "false");
+          });
+          wrap.classList.toggle("view-results", v === "results");
+          if (v === "results") {
+            wrap.classList.remove("view-standings");
+            var sv = $("standingsView"); if (sv) sv.hidden = true;
+            if (resultsView) resultsView.hidden = false;
+            buildResults();
+          } else if (resultsView) {
+            resultsView.hidden = true;
+          }
+        }
+        each(document.querySelectorAll(".vtab"), function (b) {
+          b.addEventListener("click", function () { setView(b.getAttribute("data-view")); });
+        });
+
+        function gotoRow(row) {
+          if (!row) return;
+          clearSearch();
+          setView("matches");
+          var mv = document.querySelector('.vtab[data-view="matches"]');
+          if (mv) mv.click();
+          var sec = row;
+          while (sec && !(sec.classList && sec.classList.contains("day"))) sec = sec.parentNode;
+          var d = sec ? sec.getAttribute("data-date") : null;
+          if (d) {
+            var btn = document.querySelector('#dayNav .dnav-btn[data-day="' + d + '"]');
+            if (btn) btn.click();
+          }
+          if (isFinished(row) && row.style.display === "none") {
+            var ft = $("finToggle");
+            if (ft && ft.getAttribute("aria-pressed") !== "true") ft.click();
+          }
+          setTimeout(function () {
+            if (row.style.display === "none" && isFinished(row)) { setView("results"); return; }
+            row.scrollIntoView({ behavior: "smooth", block: "center" });
+            row.classList.add("flash");
+            setTimeout(function () { row.classList.remove("flash"); }, 2300);
+          }, 90);
+        }
+
+        // ---------- Past results view ("نتائج الأمس") ----------
+        function buildResults() {
+          var list = $("resultsList");
+          if (!list) return;
+          list.textContent = "";
+          var days = daySecs.filter(function (s) { return s.getAttribute("data-date") <= todayStr; });
+          days.sort(function (a, b) { return b.getAttribute("data-date").localeCompare(a.getAttribute("data-date")); });
+          var any = false;
+          days.forEach(function (sec) {
+            var dateStr = sec.getAttribute("data-date");
+            var leagues = [];
+            each(sec.querySelectorAll(".league"), function (lg) {
+              var fin = [];
+              each(lg.querySelectorAll(".match"), function (row) { if (isFinished(row)) fin.push(row); });
+              if (fin.length) leagues.push({ lg: lg, fin: fin });
+            });
+            if (!leagues.length) return;
+            any = true;
+            var dayWrap = el("div", "res-day");
+            var head = sec.querySelector(".day-head");
+            if (head) dayWrap.appendChild(head.cloneNode(true));
+            leagues.forEach(function (item) {
+              var box = el("div", "league");
+              var lh = item.lg.querySelector(".league-head");
+              if (lh) {
+                var lhClone = lh.cloneNode(true);
+                each(lhClone.querySelectorAll(".tbl-jump"), function (b) { b.remove(); });
+                box.appendChild(lhClone);
+              }
+              item.fin.forEach(function (row) {
+                var clone = row.cloneNode(true);
+                each(clone.querySelectorAll(".star-btn"), function (b) { b.remove(); });
+                clone.style.display = "";
+                box.appendChild(clone);
+              });
+              dayWrap.appendChild(box);
+            });
+            list.appendChild(dayWrap);
+          });
+          if (!any) {
+            list.appendChild(el("p", "empty-note", "مفيش نتائج منتهية لسه — أول ما ماتش يخلص هتلاقي نتيجته هنا على طول."));
+            list.lastChild.style.display = "block";
+          }
+        }
+
+        // ---------- Featured matches strip ----------
+        var BIG = ["الأهلي", "الزمالك", "بيراميدز", "ريال مدريد", "برشلونة", "ليفربول", "مانشستر سيتي", "مانشستر يونايتد", "أرسنال", "تشيلسي", "بايرن ميونخ", "باريس سان جيرمان", "الهلال", "النصر", "الاتحاد", "الترجي التونسي", "إنتر", "يوفنتوس"];
+        var featSig = "";
+        function buildFeatured() {
+          var strip = $("featStrip"), box = $("featured");
+          if (!strip || !box) return;
+          var sec = null;
+          daySecs.forEach(function (s) { if (s.getAttribute("data-date") === todayStr) sec = s; });
+          if (!sec) daySecs.forEach(function (s) { if (!sec && s.getAttribute("data-date") >= todayStr) sec = s; });
+          if (!sec) { box.style.display = "none"; return; }
+          var items = [];
+          each(sec.querySelectorAll(".match"), function (row) {
+            var names = teamNames(row);
+            if (!names) return;
+            var st = readState(row);
+            var score = 0;
+            if (st.active && st.live) score += 100;
+            else if (st.active) score -= 60;
+            if (names[0] === "الأهلي" || names[1] === "الأهلي") score += 60;
+            BIG.forEach(function (b) { if (names[0] === b || names[1] === b) score += 25; });
+            items.push({ row: row, names: names, score: score, live: !!(st.active && st.live), fin: !!st.active, lg: leagueTextOf(row) });
+          });
+          var sig = items.map(function (it) { return centerText(it.row); }).join("|") + "#" + sec.getAttribute("data-date");
+          if (sig === featSig) return;
+          featSig = sig;
+          items.sort(function (a, b) { return b.score - a.score; });
+          var top = items.filter(function (it) { return !it.fin; }).slice(0, 6);
+          if (!top.length) top = items.slice(0, 4);
+          var h2 = box.querySelector("h2");
+          if (h2) {
+            var dl = sec.querySelector(".day-head .date");
+            h2.textContent = sec.getAttribute("data-date") === todayStr ? "⭐ مباريات اليوم المميزة" : "⭐ ماتشات مميزة — " + (dl ? dl.textContent.trim() : "");
+          }
+          strip.textContent = "";
+          top.forEach(function (it) {
+            var card = el("button", "feat-card" + (it.live ? " is-live" : ""));
+            card.type = "button";
+            card.appendChild(el("span", "fc-lg", it.lg));
+            card.appendChild(el("span", "fc-tm", it.names[0] + " × " + it.names[1]));
+            card.appendChild(el("span", "fc-sc", centerText(it.row)));
+            card.addEventListener("click", function () { gotoRow(it.row); });
+            strip.appendChild(card);
+          });
+          box.style.display = top.length ? "" : "none";
+        }
+
+        // ---------- Favorites: star a team, its matches pin to the top ----------
+        var favs = { "الأهلي": true };
+        function refreshStars() {
+          each(document.querySelectorAll(".star-btn"), function (b) {
+            var on = !!favs[b.getAttribute("data-team")];
+            b.textContent = on ? "★" : "☆";
+            b.classList.toggle("on", on);
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+        }
+        each(document.querySelectorAll("section.day .match"), function (row) {
+          each(row.querySelectorAll(".team"), function (tm) {
+            var nm = tm.querySelector(".name");
+            if (!nm) return;
+            var team = nm.textContent.trim();
+            var b = el("button", "star-btn", "☆");
+            b.type = "button";
+            b.setAttribute("data-team", team);
+            b.setAttribute("aria-label", "تثبيت " + team + " في المفضلة");
+            b.setAttribute("aria-pressed", "false");
+            b.title = "فريق مفضل — ماتشاته بتتثبّت في أول الصفحة";
+            b.addEventListener("click", function (e) {
+              e.stopPropagation();
+              if (favs[team]) delete favs[team]; else favs[team] = true;
+              refreshStars(); buildFavs(true);
+            });
+            tm.appendChild(b);
+          });
+        });
+        var favSig = "";
+        function bestMatchFor(team) {
+          var live = null, next = null, lastFin = null;
+          daySecs.forEach(function (sec) {
+            each(sec.querySelectorAll(".match"), function (row) {
+              var names = teamNames(row);
+              if (!names || (names[0] !== team && names[1] !== team)) return;
+              var st = readState(row);
+              var rec = { row: row, names: names, sec: sec };
+              if (st.active && st.live) live = live || rec;
+              else if (st.active) lastFin = rec;
+              else if (!next) next = rec;
+            });
+          });
+          return live || next || lastFin;
+        }
+        function buildFavs(force) {
+          var box = $("favSec"), list = $("favList");
+          if (!box || !list) return;
+          var teams = Object.keys(favs);
+          var sig = teams.join(",") + "|" + teams.map(function (t) { var m = bestMatchFor(t); return m ? centerText(m.row) : "-"; }).join("|");
+          if (!force && sig === favSig) return;
+          favSig = sig;
+          list.textContent = "";
+          var shown = 0;
+          teams.forEach(function (team) {
+            var m = bestMatchFor(team);
+            if (!m) return;
+            shown++;
+            var card = el("button", "fav-card");
+            card.type = "button";
+            card.appendChild(el("span", "fv-star", "★"));
+            var main = el("span", "fv-main");
+            main.appendChild(el("span", "fv-tm", m.names[0] + " × " + m.names[1]));
+            var dh = m.sec.querySelector(".day-head .date");
+            main.appendChild(el("span", "fv-meta", leagueTextOf(m.row) + (dh ? " · " + dh.textContent.trim() : "")));
+            card.appendChild(main);
+            card.appendChild(el("span", "fv-sc", centerText(m.row)));
+            card.addEventListener("click", function () { gotoRow(m.row); });
+            list.appendChild(card);
+          });
+          box.hidden = !shown;
+        }
+
+        // ---------- Search: team or competition, across every day ----------
+        var searchInput = $("searchInput"), searchInfo = $("searchInfo"), clubHits = $("clubHits");
+        var searching = false;
+        function normQ(s) { return (s || "").replace(/\s+/g, " ").trim().toLowerCase(); }
+        function clearSearch() {
+          if (!searchInput || !searchInput.value) { searching = false; return; }
+          searchInput.value = "";
+          searching = false;
+          if (searchInfo) searchInfo.textContent = "";
+          if (clubHits) { clubHits.textContent = ""; clubHits.style.display = "none"; }
+          var pressed = document.querySelector('#chips .chip[data-filter][aria-pressed="true"]');
+          if (pressed) pressed.click();
+        }
+        function applySearch() {
+          if (!searchInput) return;
+          var q = normQ(searchInput.value);
+          if (!q) { clearSearch(); return; }
+          searching = true;
+          wrap.classList.remove("view-standings", "view-results");
+          var sv = $("standingsView"); if (sv) sv.hidden = true;
+          if (resultsView) resultsView.hidden = true;
+          each(document.querySelectorAll(".vtab"), function (b) {
+            b.setAttribute("aria-selected", b.getAttribute("data-view") === "matches" ? "true" : "false");
+          });
+          var hits = 0, teamsFound = {};
+          each(daySecs, function (sec) {
+            var secVis = false;
+            each(sec.querySelectorAll(".league"), function (lg) {
+              var headTxt = (lg.querySelector(".league-head") || {}).textContent || "";
+              var lgVis = false;
+              each(lg.querySelectorAll(".match"), function (row) {
+                var names = teamNames(row);
+                var hit = !!names && (names[0].indexOf(q) !== -1 || names[1].indexOf(q) !== -1 || headTxt.indexOf(q) !== -1);
+                row.style.display = hit ? "" : "none";
+                each(row._extras || [], function (x) { x.style.display = hit ? "" : "none"; });
+                if (hit) { lgVis = true; hits++; teamsFound[names[0]] = 1; teamsFound[names[1]] = 1; }
+              });
+              lg.style.display = lgVis ? "" : "none";
+              if (lgVis) secVis = true;
+            });
+            sec.style.display = secVis ? "" : "none";
+          });
+          $("emptyNote").style.display = hits ? "none" : "block";
+          if (searchInfo) searchInfo.textContent = hits ? "لقيت " + hits + " ماتش مطابق لبحثك في كل الأيام — النتائج المنتهية ظاهرة هنا كمان." : "مفيش ماتشات مطابقة لبحثك.";
+          if (clubHits) {
+            clubHits.textContent = "";
+            var tn = Object.keys(teamsFound).filter(function (n) { return n.indexOf(q) !== -1; });
+            if (tn.length) {
+              clubHits.style.display = "";
+              clubHits.appendChild(el("span", "ch-lbl", "فرق مطابقة — دوس على فريق عشان تفتح صفحته:"));
+              tn.slice(0, 8).forEach(function (n) {
+                var b = el("button", "chip", n);
+                b.type = "button";
+                b.setAttribute("data-club", n);
+                clubHits.appendChild(b);
+              });
+            } else clubHits.style.display = "none";
+          }
+        }
+        if (searchInput) {
+          var searchTimer = null;
+          searchInput.addEventListener("input", function () {
+            if (searchTimer) clearTimeout(searchTimer);
+            searchTimer = setTimeout(applySearch, 180);
+          });
+          var sc = $("searchClear");
+          if (sc) sc.addEventListener("click", function () { clearSearch(); searchInput.focus(); });
+        }
+
+        // ---------- Cross-links: league -> table, match details -> table ----------
+        function tblKeyForHead(txt) {
+          if (txt.indexOf("الكونفدرالية") !== -1) return "confed";
+          if (txt.indexOf("دوري أبطال أفريقيا") !== -1) return "cafcl";
+          if (txt.indexOf("دوري أبطال أوروبا") !== -1) return "ucl";
+          if (txt.indexOf("المصري") !== -1) return "egy";
+          if (txt.indexOf("السعودي") !== -1) return "sau";
+          if (txt.indexOf("الإنجليزي") !== -1) return "eng";
+          if (txt.indexOf("الإسباني") !== -1) return "esp";
+          if (txt.indexOf("الإيطالي") !== -1) return "ita";
+          if (txt.indexOf("الألماني") !== -1) return "ger";
+          if (txt.indexOf("الفرنسي") !== -1) return "fra";
+          return null;
+        }
+        function gotoStandings(key) {
+          if (!key) return;
+          if (key === "confed") {
+            setView("matches");
+            var mv = document.querySelector('.vtab[data-view="matches"]');
+            if (mv) mv.click();
+            var cf = $("confed");
+            if (cf) cf.scrollIntoView({ behavior: "smooth", block: "start" });
+            return;
+          }
+          var st = document.querySelector('.vtab[data-view="standings"]');
+          if (st) st.click();
+          var chip = document.querySelector('#tblChips .chip[data-tbl="' + key + '"]');
+          if (chip) chip.click();
+          var sv = $("standingsView");
+          if (sv) setTimeout(function () { sv.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+        }
+        each(document.querySelectorAll("section.day .league"), function (lg) {
+          var head = lg.querySelector(".league-head");
+          if (!head) return;
+          var key = tblKeyForHead(head.textContent);
+          if (!key) return;
+          var b = el("button", "tbl-jump", "📊 الترتيب");
+          b.type = "button";
+          b.addEventListener("click", function () { gotoStandings(key); });
+          head.appendChild(b);
+        });
+        each(document.querySelectorAll(".details-panel, .md-panel"), function (panel) {
+          var n = panel;
+          while (n && !(n.classList && n.classList.contains("match"))) n = n.previousElementSibling;
+          if (!n) return;
+          var key = tblKeyForHead(leagueTextOf(n));
+          if (!key) return;
+          var b = el("button", "tbl-jump panel-tbl", "📊 ترتيب البطولة دي");
+          b.type = "button";
+          b.addEventListener("click", function () { gotoStandings(key); });
+          panel.appendChild(b);
+        });
+
+        // ---------- Club overlay: favorite toggle + fixture -> match jump ----------
+        var clubBody = $("clubBody");
+        if (clubBody) {
+          new MutationObserver(function () {
+            var hero = clubBody.querySelector(".club-hero");
+            if (!hero || hero.querySelector(".club-fav-btn")) return;
+            var h2 = hero.querySelector("h2");
+            if (!h2) return;
+            var team = h2.textContent.trim();
+            var b = el("button", "club-fav-btn", favs[team] ? "★ في المفضلة" : "☆ أضف للمفضلة");
+            b.type = "button";
+            b.addEventListener("click", function () {
+              if (favs[team]) delete favs[team]; else favs[team] = true;
+              b.textContent = favs[team] ? "★ في المفضلة" : "☆ أضف للمفضلة";
+              refreshStars(); buildFavs(true);
+            });
+            hero.appendChild(b);
+            each(clubBody.querySelectorAll(".club-fx"), function (fx) {
+              if (fx.classList.contains("clickable")) return;
+              fx.classList.add("clickable");
+              fx.title = "افتح الماتش ده في الجدول";
+              fx.addEventListener("click", function () {
+                var spans = fx.querySelectorAll("span");
+                var mid = spans.length > 1 ? spans[1].textContent.trim() : "";
+                var parts = mid.split("×");
+                if (parts.length !== 2) return;
+                var a = parts[0].trim(), c = parts[1].trim();
+                var found = null;
+                each(document.querySelectorAll("section.day .match"), function (row) {
+                  if (found) return;
+                  var names = teamNames(row);
+                  if (names && ((names[0] === a && names[1] === c) || (names[0] === c && names[1] === a))) found = row;
+                });
+                if (found) {
+                  var close = $("clubClose");
+                  if (close) close.click();
+                  setTimeout(function () { gotoRow(found); }, 60);
+                }
+              });
+            });
+          }).observe(clubBody, { childList: true });
+        }
+
+        // ---------- LIVE standings engine ----------
+        var ALIAS = { "أول أغسطس الأنغولي": "بريميرو دي أجوستو", "أسكو كارا": "أسكو دي كارا" };
+        function cleanName(s) { return (s || "").replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim(); }
+        function zoneClassOf(row) {
+          var m = (row.className || "").match(/(z-[a-z]+|qual)/);
+          return m ? m[1] : "";
+        }
+        function parseTable(tableEl, key) {
+          var head = tableEl.querySelector(".st-row.st-head");
+          if (!head) return null;
+          var labels = [];
+          each(head.children, function (c) { labels.push(c.textContent.trim()); });
+          var colIdx = {};
+          labels.forEach(function (l, i) { colIdx[l] = i; });
+          var teams = {}, order = [];
+          each(tableEl.querySelectorAll(".st-row:not(.st-head)"), function (row) {
+            var nameEl = row.querySelector(".st-team .name");
+            if (!nameEl) return;
+            var name = cleanName(nameEl.textContent);
+            var cells = row.children;
+            function num(label) {
+              var i = colIdx[label];
+              if (i == null || !cells[i]) return 0;
+              var v = parseInt(cells[i].textContent, 10);
+              return isNaN(v) ? 0 : v;
+            }
+            var rec = {
+              name: name, row: row, posEl: row.querySelector(".st-pos"),
+              base: { p: num("لعب"), w: num("فاز"), d: num("تعادل"), l: num("خسر"), gf: num("له"), ga: num("عليه"), pts: num("نقاط") },
+              basePos: order.length + 1
+            };
+            rec.cur = { p: rec.base.p, w: rec.base.w, d: rec.base.d, l: rec.base.l, gf: rec.base.gf, ga: rec.base.ga, pts: rec.base.pts };
+            teams[name] = rec;
+            order.push(rec);
+          });
+          if (!order.length) return null;
+          var zones = order.map(function (r) { return zoneClassOf(r.row); });
+          var note = el("p", "lt-live-note", "🔴 ترتيب حي — الجدول بيتحرّك دلوقتي مع نتائج الماتشات الجارية");
+          note.hidden = true;
+          tableEl.parentNode.insertBefore(note, tableEl);
+          return { el: tableEl, key: key, teams: teams, order: order, colIdx: colIdx, zones: zones, note: note, sig: "", hasLive: false };
+        }
+        var tables = [];
+        each(document.querySelectorAll(".tbl-wrap"), function (w) {
+          var key = w.getAttribute("data-tblwrap");
+          each(w.querySelectorAll(".standings"), function (t) {
+            var parsed = parseTable(t, key);
+            if (parsed) tables.push(parsed);
+          });
+        });
+        var confedSec = $("confed");
+        if (confedSec) {
+          each(confedSec.querySelectorAll(".standings"), function (t) {
+            var parsed = parseTable(t, "confed");
+            if (parsed) tables.push(parsed);
+          });
+        }
+        function lookup(table, name) {
+          var n = cleanName(name);
+          if (table.teams[n]) return table.teams[n];
+          var al = ALIAS[name] || ALIAS[n];
+          if (al && table.teams[al]) return table.teams[al];
+          for (var k in table.teams) {
+            if (k === n || k.indexOf(n) === 0 || n.indexOf(k) === 0) return table.teams[k];
+          }
+          return null;
+        }
+        function roundOf(row) {
+          var lg = leagueElOf(row);
+          var r = lg && lg.querySelector(".league-head .round");
+          if (!r) return null;
+          var m = r.textContent.match(/\d+/);
+          return m ? parseInt(m[0], 10) : null;
+        }
+        var liveMatches = [];
+        each(document.querySelectorAll("section.day .match"), function (row) {
+          var names = teamNames(row);
+          if (!names) return;
+          var key = tblKeyForHead(leagueTextOf(row));
+          if (!key) return;
+          var table = null, recH = null, recA = null;
+          tables.forEach(function (t) {
+            if (table || t.key !== key) return;
+            var h = lookup(t, names[0]), a = lookup(t, names[1]);
+            if (h && a) { table = t; recH = h; recA = a; }
+          });
+          if (!table) return;
+          var R = roundOf(row);
+          var incH = R == null ? true : recH.base.p >= R;
+          var incA = R == null ? true : recA.base.p >= R;
+          liveMatches.push({ row: row, table: table, recH: recH, recA: recA, incH: incH, incA: incA, baked: readState(row) });
+        });
+        function applyHome(m, st, sign) {
+          if (!st || !st.active) return;
+          var H = m.recH.cur, A = m.recA.cur;
+          H.p += sign;
+          H.gf += sign * st.hs; H.ga += sign * st.as;
+          if (st.hs > st.as) { H.w += sign; H.pts += 3 * sign; }
+          else if (st.hs < st.as) { H.l += sign; }
+          else { H.d += sign; H.pts += sign; }
+          // keep opponent GA/GF mirrors consistent when only one side applies:
+          // (goal mirrors are applied by applyAway for the other team's row of
+          // stats; here we only touch the home team's own record)
+          void A;
+        }
+        function applyAway(m, st, sign) {
+          if (!st || !st.active) return;
+          var A = m.recA.cur;
+          A.p += sign;
+          A.gf += sign * st.as; A.ga += sign * st.hs;
+          if (st.as > st.hs) { A.w += sign; A.pts += 3 * sign; }
+          else if (st.as < st.hs) { A.l += sign; }
+          else { A.d += sign; A.pts += sign; }
+        }
+        function gdOf(r) { return r.cur.gf - r.cur.ga; }
+        function renderTable(t) {
+          var sorted = t.order.slice().sort(function (a, b) {
+            return (b.cur.pts - a.cur.pts) || (gdOf(b) - gdOf(a)) || (b.cur.gf - a.cur.gf) || a.name.localeCompare(b.name, "ar");
+          });
+          var sig = sorted.map(function (r) {
+            return r.name + ":" + r.cur.p + "," + r.cur.w + "," + r.cur.d + "," + r.cur.l + "," + r.cur.gf + "," + r.cur.ga + "," + r.cur.pts;
+          }).join(";") + "|live=" + (t.hasLive ? 1 : 0);
+          if (sig === t.sig) return;
+          t.sig = sig;
+          var ci = t.colIdx;
+          sorted.forEach(function (r, i) {
+            var cells = r.row.children;
+            function set(label, val) { var ix = ci[label]; if (ix != null && cells[ix]) cells[ix].textContent = String(val); }
+            set("لعب", r.cur.p); set("فاز", r.cur.w); set("تعادل", r.cur.d); set("خسر", r.cur.l);
+            set("له", r.cur.gf); set("عليه", r.cur.ga);
+            var gd = gdOf(r);
+            set("فارق", (gd > 0 ? "+" : "") + gd);
+            set("نقاط", r.cur.pts);
+            if (r.posEl) {
+              r.posEl.textContent = String(i + 1);
+              var diff = r.basePos - (i + 1);
+              if (diff !== 0) {
+                var d = el("span", "pos-delta " + (diff > 0 ? "up" : "down"), diff > 0 ? "▲" + diff : "▼" + (-diff));
+                r.posEl.appendChild(d);
+              }
+            }
+            var zone = t.zones[i] || "";
+            r.row.className = "st-row" + (zone ? " " + zone : "") + ((i + 1) !== r.basePos ? " lt-moved" : "");
+            t.el.appendChild(r.row);
+          });
+          if (t.note) t.note.hidden = !t.hasLive;
+        }
+        function recomputeTables() {
+          tables.forEach(function (t) {
+            t.hasLive = false;
+            t.order.forEach(function (r) {
+              r.cur = { p: r.base.p, w: r.base.w, d: r.base.d, l: r.base.l, gf: r.base.gf, ga: r.base.ga, pts: r.base.pts };
+            });
+          });
+          liveMatches.forEach(function (m) {
+            var cur = readState(m.row);
+            if (cur.active && cur.live) m.table.hasLive = true;
+            if (m.incH) { applyHome(m, m.baked, -1); applyHome(m, cur, 1); }
+            else applyHome(m, cur, 1);
+            if (m.incA) { applyAway(m, m.baked, -1); applyAway(m, cur, 1); }
+            else applyAway(m, cur, 1);
+          });
+          tables.forEach(renderTable);
+        }
+
+        // ---------- Wiring: refresh everything when scores move ----------
+        var proTimer = null;
+        function proRefresh() {
+          recomputeTables();
+          buildFeatured();
+          buildFavs(false);
+          if (searching) applySearch();
+        }
+        new MutationObserver(function () {
+          if (proTimer) clearTimeout(proTimer);
+          proTimer = setTimeout(proRefresh, 700);
+        }).observe(wrap, { attributes: true, attributeFilter: ["class"], subtree: true, childList: true, characterData: true });
+        setInterval(proRefresh, 20000);
+        refreshStars();
+        buildFavs(true);
+        buildFeatured();
+        recomputeTables();
       })();
     </script>
   </body>
