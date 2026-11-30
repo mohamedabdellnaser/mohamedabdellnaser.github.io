@@ -124,14 +124,10 @@
       mount(root) {
         const dial = IC.$('#qb-dial', root), status = IC.$('#qb-status', root), box = IC.$('#qb-box', root);
         let got = false, aligned = false, smooth = null;
-        const onOri = e => {
-          let hd = null;
-          if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)) hd = e.webkitCompassHeading;
-          else if (e.absolute && e.alpha != null) hd = 360 - e.alpha;
-          if (hd == null) return;
+        const apply = hd => {
           got = true;
           if (smooth == null) smooth = hd;
-          let diff = ((hd - smooth + 540) % 360) - 180;
+          const diff = ((hd - smooth + 540) % 360) - 180;
           smooth = (smooth + diff * 0.25 + 360) % 360;
           dial.style.transform = `rotate(${-smooth}deg)`;
           const off = ((q - smooth + 540) % 360) - 180, ok = Math.abs(off) < 4;
@@ -139,24 +135,50 @@
           box.style.outline = ok ? '2px solid var(--gold)' : 'none';
           if (ok && !aligned) IC.vibrate(60);
           aligned = ok;
+          const btn = IC.$('#qb-start', root); if (btn) btn.hidden = true;
         };
+        const onOri = e => {
+          let hd = null;
+          if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)) hd = e.webkitCompassHeading;
+          else if (e.absolute && e.alpha != null) hd = 360 - e.alpha;
+          if (hd != null) apply(hd);
+        };
+        const noCompass = () => { if (!got && root.isConnected) status.textContent = L('لم يُعثر على بوصلة (مستشعر مغناطيسي) في هذا الجهاز. استخدم زاوية الاتجاه أعلاه.', 'No compass (magnetic sensor) was found on this device. Use the bearing above.'); };
+        const native = IC.Notify.native;
+        let nativeSub = null, listening = false;
         const listen = () => {
-          window.addEventListener('deviceorientationabsolute', onOri, true);
-          window.addEventListener('deviceorientation', onOri, true);
+          if (listening) return;
+          listening = true;
           status.textContent = L('جارٍ قراءة البوصلة…', 'Reading the compass…');
-          setTimeout(() => { if (!got && root.isConnected) status.textContent = L('لم يُعثر على بوصلة في هذا الجهاز أو المتصفح. استخدم زاوية الاتجاه أعلاه.', 'No compass was found on this device or browser. Use the bearing above.'); }, 3500);
+          if (native) {
+            /* Android app: read the device sensors directly (true north, corrected for magnetic declination) */
+            try { nativeSub = window.Capacitor.addListener('Compass', 'heading', d => { if (d && typeof d.heading === 'number') apply(d.heading); }); } catch (e) { nativeSub = null; }
+            window.Capacitor.nativePromise('Compass', 'start', { lat: c.lat, lng: c.lng }).then(r => { if (r && r.available === false) { got = false; noCompass(); } }, () => {
+              window.addEventListener('deviceorientationabsolute', onOri, true); window.addEventListener('deviceorientation', onOri, true);
+            });
+          } else {
+            window.addEventListener('deviceorientationabsolute', onOri, true);
+            window.addEventListener('deviceorientation', onOri, true);
+          }
+          setTimeout(noCompass, 4000);
         };
-        this.unmount = () => { window.removeEventListener('deviceorientationabsolute', onOri, true); window.removeEventListener('deviceorientation', onOri, true); };
+        this.unmount = () => {
+          window.removeEventListener('deviceorientationabsolute', onOri, true); window.removeEventListener('deviceorientation', onOri, true);
+          if (native) { try { if (nativeSub) nativeSub.remove(); } catch (e) { /* ignore */ } window.Capacitor.nativePromise('Compass', 'stop', {}).catch(() => null); }
+        };
+        const DOE = window.DeviceOrientationEvent;
+        /* Start automatically where no permission prompt is needed (Android); iOS requires a tap */
+        if (native || (DOE && typeof DOE.requestPermission !== 'function')) listen();
         IC.bind(root, {
           click: {
             city: () => C.cityPicker(),
             start() {
-              const DOE = window.DeviceOrientationEvent;
+              if (native) { listening = false; listen(); return; }
               if (!DOE) { status.textContent = L('هذا المتصفح لا يدعم مستشعر الاتجاه. استخدم زاوية الاتجاه أعلاه.', 'This browser has no orientation sensor support. Use the bearing above.'); return; }
               if (typeof DOE.requestPermission === 'function') {
                 DOE.requestPermission().then(r => { if (r === 'granted') listen(); else status.textContent = L('لم يُسمح باستخدام مستشعر الحركة.', 'Motion sensor permission was not granted.'); })
                   .catch(() => { status.textContent = L('تعذّر تشغيل البوصلة.', 'Could not start the compass.'); });
-              } else listen();
+              } else { listening = false; listen(); }
             }
           }
         });
@@ -289,7 +311,7 @@
   V.about = function () {
     return {
       title: L('عن التطبيق', 'About'),
-      html: `<section class="card hero center"><div class="hmonth">${L('التقويم الإسلامي', 'Islamic Calendar')}</div><div class="hyear">Islamic Calendar · ${L('الإصدار', 'Version')} ${N('1.0')}</div></section>
+      html: `<section class="card hero center"><div class="hmonth">${L('التقويم الإسلامي', 'Islamic Calendar')}</div><div class="hyear">Islamic Calendar · ${L('الإصدار', 'Version')} ${N('1.1')}</div></section>
         <section class="card prose"><h2>${L('المصادر', 'Sources')}</h2><ul>
           <li>${L('التاريخ الهجري: تقويم أم القرى (جداول يونيكود CLDR/ICU المضمّنة في المتصفح)، مع الحساب الجدولي كبديل، وإمكانية التعديل اليدوي بحسب الرؤية.', 'Hijri dates: the Umm al-Qura calendar (Unicode CLDR/ICU tables built into the browser), with tabular arithmetic as an alternative and a manual adjustment for local sighting.')}</li>
           <li>${L('مواقيت الصلاة: حساب فلكي لموضع الشمس وفق زوايا الهيئات المعتمدة (أم القرى، رابطة العالم الإسلامي، الهيئة المصرية، وغيرها).', 'Prayer times: astronomical solar-position calculation using the angles of recognised authorities (Umm al-Qura, Muslim World League, Egyptian Authority and others).')}</li>
