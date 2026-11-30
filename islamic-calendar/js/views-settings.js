@@ -14,6 +14,7 @@
         IC.toast(L('تم تجهيز ملف النسخة الاحتياطية', 'Backup file prepared'));
       } catch (e) { IC.copy(text); }
     };
+    if (IC.Notify.native) { IC.copy(text); IC.toast(L('نُسخت النسخة الاحتياطية إلى الحافظة — الصقها في ملاحظة أو رسالة لنفسك لحفظها', 'Backup copied to the clipboard — paste it into a note or a message to yourself to keep it'), 5000); return; }
     if (window.claude && typeof window.claude.use === 'function') {
       window.claude.use('downloads').then(dl => {
         if (!dl) { IC.copy(text); IC.toast(L('الحفظ كملف غير متاح هنا؛ نُسخت البيانات إلى الحافظة', 'Saving a file is unavailable here; the data was copied instead'), 4000); return; }
@@ -135,7 +136,7 @@
         <div class="list">${rowT(`<b>${L('تفعيل التنبيهات', 'Enable reminders')}</b>`, 'enabled', n.enabled)}${rowT(L('صوت التنبيه', 'Reminder sound'), 'sound', n.sound)}</div>
         <div class="kv"><span class="muted">${L('إشعارات النظام', 'System notifications')}</span><b>${permText}</b></div>
         <div class="row wrap" style="gap:.5rem">${perm === 'default' ? `<button class="btn sm" data-act="perm">${icon('bell')}${L('السماح بالإشعارات', 'Allow notifications')}</button>` : ''}<button class="btn ghost sm" data-act="test">${L('تجربة تنبيه', 'Send a test')}</button></div>
-        <div class="note">${icon('info')}<span>${L('تعمل التنبيهات ما دام التطبيق مفتوحاً أو يعمل في الخلفية، وتظهر دائماً داخل التطبيق وفي سجل التنبيهات. لضمان وصولها ثبّت التطبيق على الشاشة الرئيسية واسمح بالإشعارات.', 'Reminders run while the app is open or in the background, and always appear in-app and in the reminder history. For best results, install the app to your home screen and allow notifications.')}</span></div>
+        <div class="note">${icon('info')}<span>${(IC.Notify.native ? L('تُجدوَل التنبيهات على الجهاز لسبعة أيام قادمة وتصلك حتى والتطبيق مغلق. افتح التطبيق مرة كل بضعة أيام لتجديد الجدولة، واستثنِه من «توفير البطارية» إن تأخرت التنبيهات.', 'Reminders are scheduled on the device for the next seven days and arrive even when the app is closed. Open the app every few days to renew them, and exempt it from battery saving if alerts arrive late.') : L('تعمل التنبيهات ما دام التطبيق مفتوحاً أو يعمل في الخلفية، وتظهر دائماً داخل التطبيق وفي سجل التنبيهات. لضمان وصولها ثبّت التطبيق على الشاشة الرئيسية واسمح بالإشعارات.', 'Reminders run while the app is open or in the background, and always appear in-app and in the reminder history. For best results, install the app to your home screen and allow notifications.'))}</span></div>
       </section>
       <div class="cols"><div class="col">
       <section class="card"><div class="card-title"><h2>${L('أوقات الصلاة', 'Prayer times')}</h2></div><div class="list">

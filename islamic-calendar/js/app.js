@@ -101,7 +101,19 @@
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { IC.Notify.tick(); if (current && current.tick) IC.refresh(); } });
     window.addEventListener('online', () => IC.toast(L('عاد الاتصال بالإنترنت', 'Back online')));
     window.addEventListener('offline', () => IC.toast(L('لا يوجد اتصال — الوظائف الأساسية تعمل دون إنترنت', 'Offline — core features still work'), 3500));
-    if (standalone && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    if (IC.Notify.native) {
+      IC.Notify.initNative();
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) IC.Notify.syncNative(); });
+      try {
+        window.Capacitor.addListener('App', 'backButton', () => {
+          const m = IC.$('.modal-wrap');
+          if (m) { m.remove(); return; }
+          if (stack.length > 1) IC.back();
+          else window.Capacitor.nativePromise('App', 'exitApp', {}).catch(() => null);
+        });
+      } catch (e) { /* default back behaviour */ }
+    }
+    if (!IC.Notify.native && standalone && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       navigator.serviceWorker.register('sw.js').then(reg => IC.Notify.setRegistration(reg)).catch(() => { /* offline cache unavailable */ });
     }
     if (IC.S.get('locMode') === 'auto' && IC.S.get('saveLocation') === false) {

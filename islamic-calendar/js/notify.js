@@ -6,9 +6,16 @@
   const N = IC.Notify = {};
   let swReg = null;
   N.setRegistration = r => { swReg = r; };
-  N.supported = () => typeof Notification !== 'undefined';
-  N.permission = () => (N.supported() ? Notification.permission : 'unsupported');
+  /* Inside the Android app (Capacitor) reminders are handed to the system, so they fire while the app is closed */
+  const cap = window.Capacitor;
+  N.native = !!(cap && cap.isNativePlatform && cap.isNativePlatform() && cap.nativePromise);
+  let nativePerm = 'default';
+  const LN = (m, o) => cap.nativePromise('LocalNotifications', m, o || {});
+  const mapPerm = r => (nativePerm = r && r.display === 'granted' ? 'granted' : r && r.display === 'denied' ? 'denied' : 'default');
+  N.supported = () => N.native || typeof Notification !== 'undefined';
+  N.permission = () => (N.native ? nativePerm : typeof Notification !== 'undefined' ? Notification.permission : 'unsupported');
   N.request = function () {
+    if (N.native) return LN('requestPermissions').then(mapPerm, () => 'denied').then(r => { N.syncNative(); return r; });
     if (!N.supported()) return Promise.resolve('unsupported');
     try {
       const r = Notification.requestPermission();
@@ -42,7 +49,7 @@
     banner(title, body);
     chime();
     IC.vibrate([120, 60, 120]);
-    if (N.permission() === 'granted') {
+    if (!N.native && N.permission() === 'granted') {
       const opts = { body: body || '', tag: tag || 'ic', lang: IC.lang(), dir: IC.isAr() ? 'rtl' : 'ltr', icon: 'icon.svg', badge: 'icon.svg' };
       try {
         if (swReg && swReg.showNotification) swReg.showNotification(title, opts);
@@ -67,11 +74,11 @@
   }
 
   /* Build today's reminders */
-  N.schedule = function () {
+  N.schedule = function (day) {
     const n = IC.S.get('notif');
     const out = [];
     if (!n.enabled) return out;
-    const today = IC.today(), p = IC.D.parts(today), tz = IC.tz();
+    const today = day || IC.today(), p = IC.D.parts(today), tz = IC.tz();
     const t = IC.P.times(today), h = IC.H.fromG(today);
     const city = IC.cityName(IC.S.get('city'));
     const at = hm => { const [a, b] = String(hm || '0:0').split(':').map(Number); return IC.zoned(p.y, p.m, p.d, a || 0, b || 0, tz); };
@@ -90,7 +97,7 @@
       if (+n.before > 0 && k !== 'sunrise') {
         out.push({
           key: 'pb-' + k, at: new Date(t[k].getTime() - n.before * 60000), win: n.before * 60000,
-          title: IC.L(`بقي ${IC.N(n.before)} دقيقة على صلاة ${nm}`, `${n.before} minutes until ${nm}`),
+          title: IC.L(`بقي ${IC.N(n.before)} ${n.before <= 10 ? 'دقائق' : 'دقيقة'} على صلاة ${nm}`, `${n.before} minutes until ${nm}`),
           body: IC.L(`يدخل الوقت ${tm}`, `Begins at ${tm}`)
         });
       }
@@ -150,7 +157,43 @@
     }
     if (changed) IC.S.set('fired', fired);
   };
+  /* Native: replace the pending system notifications with the next 7 days of reminders */
+  let syncTimer = null;
+  N.syncNative = function () {
+    if (!N.native) return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => {
+      LN('getPending').then(r => (r && r.notifications && r.notifications.length ? LN('cancel', { notifications: r.notifications.map(x => ({ id: x.id })) }) : null)).catch(() => null).then(() => {
+        if (!IC.S.get('notif.enabled') || nativePerm !== 'granted') return null;
+        const today = IC.today(), from = Date.now() + 5000, list = [];
+        for (let d = 0; d < 7; d++) {
+          const day = IC.D.add(today, d), base = (Math.floor(day.getTime() / 864e5) % 20000) * 100;
+          let entries = [];
+          try { entries = N.schedule(day); } catch (e) { entries = []; }
+          entries.forEach((e, i) => {
+            const t = e.at.getTime();
+            if (!isNaN(t) && t > from) list.push({ id: base + i, title: e.title, body: e.body || '', schedule: { at: new Date(t).toISOString(), allowWhileIdle: true } });
+          });
+        }
+        list.sort((a, b) => (a.schedule.at < b.schedule.at ? -1 : 1));
+        return list.length ? LN('schedule', { notifications: list.slice(0, 150) }) : null;
+      }).catch(() => null);
+    }, 1200);
+  };
+  N.initNative = function () {
+    if (!N.native) return;
+    LN('checkPermissions').then(mapPerm, () => 'default').then(r => {
+      if (r === 'default' && IC.S.get('notif.enabled') && !IC.S.get('askedNotif')) { IC.S.set('askedNotif', true); return N.request(); }
+      return r;
+    }).then(() => { N.syncNative(); if (IC.refresh) IC.refresh(); });
+    const set = IC.S.set;
+    IC.S.set = function (path, val) {
+      set(path, val);
+      if (/^(notif|city|method|asr|highLat|imsakMin|hijri|lang|digits|timeFormat|personal)/.test(path)) N.syncNative();
+    };
+  };
   N.test = function () {
+    if (N.native && nativePerm === 'granted') LN('schedule', { notifications: [{ id: 1999999, title: IC.L('تنبيه تجريبي', 'Test reminder'), body: IC.L('إشعار من النظام — سيصلك هكذا حتى والتطبيق مغلق', 'System notification — this is how it arrives even when the app is closed'), schedule: { at: new Date(Date.now() + 4000).toISOString(), allowWhileIdle: true } }] }).catch(() => null);
     N.send(IC.L('تنبيه تجريبي', 'Test reminder'), IC.L('هكذا ستظهر تنبيهات التقويم الإسلامي', 'This is how Islamic Calendar reminders will appear'), 'test');
   };
   N.unread = () => (IC.S.get('inbox') || []).filter(x => !x.read).length;
