@@ -1,0 +1,14 @@
+{
+  "name": "islamic-calendar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "التقويم الإسلامي – Islamic Calendar (PWA)",
+  "scripts": {
+    "start": "npx serve -l 8080 .",
+    "build:data": "node tools/build-quran.mjs"
+  },
+  "devDependencies": {
+    "quran-json": "^3.1.2",
+    "quran-meta": "^7.0.0"
+  }
+}

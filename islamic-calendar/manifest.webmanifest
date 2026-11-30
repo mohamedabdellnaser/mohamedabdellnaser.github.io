@@ -1,0 +1,17 @@
+{
+  "name": "التقويم الإسلامي – Islamic Calendar",
+  "short_name": "التقويم الإسلامي",
+  "description": "التقويم الهجري، مواقيت الصلاة، الأذكار، القرآن الكريم، ورمضان",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F4EEDF",
+  "theme_color": "#0E4636",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
