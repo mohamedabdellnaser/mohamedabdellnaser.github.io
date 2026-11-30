@@ -11,6 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://mohamedabdellnaser.github.io/'
 
+EMAIL = 'mohamedabdellnaser1@gmail.com'
+
 SOCIAL = [
     ('Facebook', 'Mohamed Abdellnaser', 'https://www.facebook.com/share/1E3auKEgrn/'),
     ('Instagram', '@mohamed_abdellnaser1', 'https://www.instagram.com/mohamed_abdellnaser1?srtk=eDd3OGl6NmFmMDZ3'),
@@ -60,8 +62,8 @@ T = {
         vol=[('مدرب معتمد', 'المعهد القومي للتنمية المستدامة', ''), ('متطوع', 'الهلال الأحمر المصري', ''), ('منسّق قائد', 'YLY', '2022'),
              ('عضو فريق التنظيم', 'منتدى شباب العالم', '2022'), ('متطوع', 'مؤتمر COP27 مصر', '2022'), ('منسّق إداري', 'Noah Luxor Theater', '2022'),
              ('ميسّر', 'مبادرة Dawy', '2022'), ('مشارك', 'قمة الشباب الخامسة، الغردقة', '')],
-        contact_h='تواصل معي', contact_p='لإعلان فيديو، فكرة تقنية، أو سؤال عن الأقصر — راسلني على أي من الحسابات التالية.',
-        open='فتح', foot='Mohamed Abdellnaser · الأقصر، مصر', top='أعلى الصفحة',
+        contact_h='تواصل معي', contact_p='لإعلان فيديو، فكرة تقنية، أو سؤال عن الأقصر — راسلني بالبريد أو على أي من الحسابات التالية.',
+        email='البريد الإلكتروني', open='فتح', foot='Mohamed Abdellnaser · الأقصر، مصر', top='أعلى الصفحة',
         # apps page
         a_title='تطبيقاتي | Mohamed Abdellnaser', a_desc='حمّل تطبيق التقويم الإسلامي للأندرويد مجاناً أو افتحه من المتصفح.',
         a_h1='تطبيقاتي', a_intro='تطبيقات صمّمتها وطوّرتها، متاحة للتحميل مجاناً.', a_back='الرئيسية',
@@ -115,8 +117,8 @@ T = {
         vol=[('Certified Trainer', 'National Institute for Sustainable Development', ''), ('Volunteer', 'Egyptian Red Crescent', ''), ('Leader Coordinator', 'YLY', '2022'),
              ('Organizing Team Member', 'World Youth Forum', '2022'), ('Volunteer', 'COP27 Egypt', '2022'), ('Managerial Coordinator', 'Noah Luxor Theater', '2022'),
              ('Facilitator', 'Dawy Initiative', '2022'), ('Participant', '5th Youth Summit, Hurghada', '')],
-        contact_h='Get in touch', contact_p='For a video ad, a technology idea or a question about Luxor, message me on any of these accounts.',
-        open='Open', foot='Mohamed Abdellnaser · Luxor, Egypt', top='Back to top',
+        contact_h='Get in touch', contact_p='For a video ad, a technology idea or a question about Luxor, email me or message me on any of these accounts.',
+        email='Email', open='Open', foot='Mohamed Abdellnaser · Luxor, Egypt', top='Back to top',
         a_title='My Apps | Mohamed Abdellnaser', a_desc='Download the Islamic Calendar app for Android for free, or open it in your browser.',
         a_h1='My Apps', a_intro='Apps I designed and built, free to download.', a_back='Home',
         a_chips=['Hijri and Gregorian calendar', 'Prayer times and alerts', 'Islamic occasions', 'Adhkar and tasbih', 'The Qur’an', 'Ramadan mode', 'Zakat calculator', 'Works offline'],
@@ -200,7 +202,8 @@ def index(t):
     exp = ''.join(f'''<li class="tl-item"><span class="tl-date">{e(d)}</span><div><h3>{e(r)}</h3><p class="tl-org">{e(o)}</p><p>{e(p)}</p></div></li>''' for d, r, o, p in t['exp'])
     certs = ''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in t['certs'])
     vol = ''.join(f'<li><b>{e(a)}</b><span>{e(b)}{" · " + y if y else ""}</span></li>' for a, b, y in t['vol'])
-    social = ''.join(f'<a class="social" href="{e(u)}" target="_blank" rel="noopener"><span><b>{e(n)}</b><bdi>{e(d)}</bdi></span>{ICON["arrow"]}</a>' for n, d, u in SOCIAL)
+    mail = f'<a class="social mail" href="mailto:{EMAIL}"><span><b>{e(t["email"])}</b><bdi>{EMAIL}</bdi></span>{ICON["arrow"]}</a>'
+    social = mail + ''.join(f'<a class="social" href="{e(u)}" target="_blank" rel="noopener"><span><b>{e(n)}</b><bdi>{e(d)}</bdi></span>{ICON["arrow"]}</a>' for n, d, u in SOCIAL)
     return head(t, t['title'], t['desc'], 'index') + header(t, 'index') + f'''<main id="main">
 <section class="hero wrap" id="top">
   <div class="hero-copy">

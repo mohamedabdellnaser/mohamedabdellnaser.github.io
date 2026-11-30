@@ -147,6 +147,8 @@ svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-wi
 .socials { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin-top: 1.5rem; }
 .social { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 1.1rem; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; min-width: 0; }
 .social:hover { border-color: var(--accent); }
+.social.mail { grid-column: 1 / -1; }
+.social.mail bdi { user-select: all; font-size: .95rem; color: var(--ink); }
 .social span { display: grid; min-width: 0; }
 .social b { font-weight: 600; }
 .social bdi { color: var(--muted); font-size: .88rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
