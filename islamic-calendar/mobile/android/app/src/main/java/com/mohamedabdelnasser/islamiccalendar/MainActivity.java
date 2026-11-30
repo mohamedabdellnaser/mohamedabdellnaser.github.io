@@ -1,14 +1,5 @@
 package com.mohamedabdelnasser.islamiccalendar;
 
-import android.os.Bundle;
-
 import com.getcapacitor.BridgeActivity;
 
-public class MainActivity extends BridgeActivity {
-
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        registerPlugin(CompassPlugin.class);
-        super.onCreate(savedInstanceState);
-    }
-}
+public class MainActivity extends BridgeActivity {}

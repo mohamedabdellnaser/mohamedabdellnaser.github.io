@@ -2,7 +2,7 @@
 
 ## الروابط
 - التطبيق على الويب: https://mohamedabdellnaser.github.io/islamic-calendar/
-- تحميل APK للأندرويد: https://mohamedabdellnaser.github.io/islamic-calendar/islamic-calendar-1.1.apk
+- تحميل APK للأندرويد: https://mohamedabdellnaser.github.io/islamic-calendar/islamic-calendar-1.2.apk
 - الكود على GitHub: https://github.com/mohamedabdellnaser/mohamedabdellnaser.github.io/tree/main/islamic-calendar
 - مشروع Android: https://github.com/mohamedabdellnaser/mohamedabdellnaser.github.io/tree/main/islamic-calendar/mobile
 - نسخة المعاينة داخل Claude: https://claude.ai/artifact/Ck4z7gkgkf71NtXQL5ZRez
@@ -10,7 +10,7 @@
 ## بيانات التطبيق
 - الاسم: التقويم الإسلامي
 - معرّف الحزمة: `com.mohamedabdelnasser.islamiccalendar`
-- الإصدار: 1.1 (versionCode 2) — Android 6 فما فوق — 4.6 ميجا
+- الإصدار: 1.2 (versionCode 3) — Android 6 فما فوق — 4.6 ميجا
 - بصمة شهادة التوقيع SHA-256: `0d30b73b4862e524055b0fd1c3c95fffc8c776fc23cf11786364cb66f8c36432`
 
 ## التثبيت على الموبايل
