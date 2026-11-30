@@ -32,8 +32,10 @@ T = {
         lead='أقود فريق دعم العملاء في NCS، وأصنع إعلانات فيديو وصوراً ومواقع بأدوات الذكاء الاصطناعي.',
         cta_cv='تحميل السيرة الذاتية', cta_contact='تواصل معي', cta_ads='شاهد الإعلانات',
         portrait_alt='محمد عبدالناصر بقميص أبيض',
-        luxor_alt='مشهد من الأقصر عند الشروق: النيل وفلوكة ونخيل ومعابد ومناطيد',
-        luxor_cap='الأقصر عند الشروق — صورة صنعتها بالذكاء الاصطناعي.',
+        work_h='ما أعمل عليه',
+        work=[('support', 'دعم Microsoft Dynamics 365', 'أقود فريق دعم العملاء في NCS لنظامي Finance & Operations وSupply Chain Management.'),
+              ('film', 'إعلانات فيديو بالذكاء الاصطناعي', 'أصنع الإعلان من الفكرة إلى المونتاج بأدوات الذكاء الاصطناعي.'),
+              ('apps', 'تطبيقات ومواقع', 'أصمّم وأطوّر تطبيقات ومواقع، منها تطبيق التقويم الإسلامي.')],
         about_h='عنّي',
         about=['أنا محمد عبدالناصر من محافظة الأقصر. أقود فريق دعم العملاء في شركة NCS لنظامي Microsoft Dynamics 365 Finance & Operations وSupply Chain Management.',
                'أهتم بالتكنولوجيا والذكاء الاصطناعي، وأستخدمه في صناعة الصور والفيديو وتصميم المواقع. وللتطوع مكانة مهمة في حياتي: أحب جمع الناس حول هدف نافع وتنسيق الجهود وتحمّل المسؤولية داخل الفريق.'],
@@ -50,7 +52,7 @@ T = {
               'أقود دعم العملاء لنظامي Microsoft Dynamics 365 Finance & Operations وSupply Chain Management: استقبال استفسارات العملاء، وتسجيل طلبات الدعم ومتابعتها حتى حلّها، والتنسيق مع الفرق الداخلية.'),
              ('يناير – مايو 2025', 'دعم تقني', 'جامعة الأقصر', 'قدّمت الدعم التقني اليومي للمستخدمين، وساعدت في حلّ المشكلات التقنية.')],
         edu_h='التعليم والشهادات',
-        edu=('Institute of Management and Information Systems', 'جامعة الأزهر — التقدير: جيد'),
+        edu=('Institute of Management and Information Systems', 'جامعة الأزهر'),
         certs=[('Microsoft', 'مهارات الأعمال والمهارات الشخصية'),
                ('Al Mentor', 'أساليب خدمة العملاء الفعّالة، إدارة حلّ المشكلات، مهارات إدارة النزاعات، آداب الأعمال ولغة الجسد، التواصل باللغة الإنجليزية'),
                ('UNICEF', 'شهادة معتمدة في تغيّر المناخ'),
@@ -62,7 +64,7 @@ T = {
         vol=[('مدرب معتمد', 'المعهد القومي للتنمية المستدامة', ''), ('متطوع', 'الهلال الأحمر المصري', ''), ('منسّق قائد', 'YLY', '2022'),
              ('عضو فريق التنظيم', 'منتدى شباب العالم', '2022'), ('متطوع', 'مؤتمر COP27 مصر', '2022'), ('منسّق إداري', 'Noah Luxor Theater', '2022'),
              ('ميسّر', 'مبادرة Dawy', '2022'), ('مشارك', 'قمة الشباب الخامسة، الغردقة', '')],
-        contact_h='تواصل معي', contact_p='لإعلان فيديو، فكرة تقنية، أو سؤال عن الأقصر — راسلني بالبريد أو على أي من الحسابات التالية.',
+        contact_h='تواصل معي', contact_p='لإعلان فيديو أو فكرة تقنية، راسلني بالبريد أو على أي من الحسابات التالية.',
         email='البريد الإلكتروني', open='فتح', foot='Mohamed Abdellnaser · الأقصر، مصر', top='أعلى الصفحة',
         # apps page
         a_title='تطبيقاتي | Mohamed Abdellnaser', a_desc='حمّل تطبيق التقويم الإسلامي للأندرويد مجاناً أو افتحه من المتصفح.',
@@ -87,8 +89,10 @@ T = {
         lead='I lead the customer support team at NCS, and I make video ads, images and websites with AI tools.',
         cta_cv='Download CV', cta_contact='Get in touch', cta_ads='Watch the ads',
         portrait_alt='Mohamed Abdellnaser in a white shirt',
-        luxor_alt='Luxor at sunrise: the Nile, a felucca, palms, temples and hot-air balloons',
-        luxor_cap='Luxor at sunrise — an image I made with AI.',
+        work_h='What I work on',
+        work=[('support', 'Microsoft Dynamics 365 support', 'I lead the customer support team at NCS for Finance & Operations and Supply Chain Management.'),
+              ('film', 'AI video ads', 'I make the ad from concept to final edit with AI tools.'),
+              ('apps', 'Apps and websites', 'I design and build apps and websites, including the Islamic Calendar app.')],
         about_h='About',
         about=['I am Mohamed Abdellnaser, from Luxor Governorate. I lead a customer support team at NCS for Microsoft Dynamics 365 Finance & Operations and Supply Chain Management.',
                'I am interested in technology and artificial intelligence, and I use it to create images and videos and to design websites. Volunteering matters to me: I enjoy bringing people together around a useful goal, coordinating efforts and taking responsibility within a team.'],
@@ -105,7 +109,7 @@ T = {
               'Leading customer support for Microsoft Dynamics 365 Finance & Operations and Supply Chain Management: handling client inquiries, logging and tracking support tickets through to resolution, and coordinating with internal teams.'),
              ('Jan – May 2025', 'IT Support', 'Luxor University', 'Provided day-to-day IT support, assisting users and resolving technical issues.')],
         edu_h='Education & certifications',
-        edu=('Institute of Management and Information Systems', 'Al-Azhar University — Grade: Good'),
+        edu=('Institute of Management and Information Systems', 'Al-Azhar University'),
         certs=[('Microsoft', 'Business and Soft Skills'),
                ('Al Mentor', 'Effective Customer Service Methods, Problem Solving Management, Conflict Management Skills, Business Etiquette & Body Language, Communication in English'),
                ('UNICEF', 'Accredited Certificate in Climate Change'),
@@ -117,7 +121,7 @@ T = {
         vol=[('Certified Trainer', 'National Institute for Sustainable Development', ''), ('Volunteer', 'Egyptian Red Crescent', ''), ('Leader Coordinator', 'YLY', '2022'),
              ('Organizing Team Member', 'World Youth Forum', '2022'), ('Volunteer', 'COP27 Egypt', '2022'), ('Managerial Coordinator', 'Noah Luxor Theater', '2022'),
              ('Facilitator', 'Dawy Initiative', '2022'), ('Participant', '5th Youth Summit, Hurghada', '')],
-        contact_h='Get in touch', contact_p='For a video ad, a technology idea or a question about Luxor, email me or message me on any of these accounts.',
+        contact_h='Get in touch', contact_p='For a video ad or a technology idea, email me or message me on any of these accounts.',
         email='Email', open='Open', foot='Mohamed Abdellnaser · Luxor, Egypt', top='Back to top',
         a_title='My Apps | Mohamed Abdellnaser', a_desc='Download the Islamic Calendar app for Android for free, or open it in your browser.',
         a_h1='My Apps', a_intro='Apps I designed and built, free to download.', a_back='Home',
@@ -137,6 +141,8 @@ ICON = {
     'arrow': '<svg viewBox="0 0 24 24" aria-hidden="true" class="arrow"><path d="M7 17 17 7M9 7h8v8"/></svg>',
     'play': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l10.500-6.500z"/></svg>',
     'theme': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>',
+    'support': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13v-1a7 7 0 0 1 14 0v1"/><rect x="3.5" y="13" width="4" height="6" rx="1.5"/><rect x="16.5" y="13" width="4" height="6" rx="1.5"/><path d="M18.500 19c0 1.500-1.500 2.500-4 2.500h-1.500"/></svg>',
+    'film': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M10 9.500v5l4.500-2.500z"/><path d="M7 5v14M17 5v14"/></svg>',
     'apps': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg>',
 }
 APP_ICON = '<svg class="app-icon" viewBox="0 0 512 512" role="img" aria-label="Islamic Calendar"><rect width="512" height="512" fill="#0E4636"/><path d="M330 356a124 124 0 1 1-52-236 100 100 0 0 0 52 236z" fill="#E3C57C"/><path d="M352 170l12 28 30 3-23 20 7 30-26-16-26 16 7-30-23-20 30-3z" fill="#F7F1DF"/></svg>'
@@ -157,7 +163,7 @@ def head(t, title, desc, page):
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="{SITE}assets/luxor.webp">
+<meta property="og:image" content="{SITE}preview.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap">
@@ -203,6 +209,7 @@ def index(t):
     certs = ''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in t['certs'])
     vol = ''.join(f'<li><b>{e(a)}</b><span>{e(b)}{" · " + y if y else ""}</span></li>' for a, b, y in t['vol'])
     mail = f'<a class="social mail" href="mailto:{EMAIL}"><span><b>{e(t["email"])}</b><bdi>{EMAIL}</bdi></span>{ICON["arrow"]}</a>'
+    work = ''.join(f'<article class="work-card"><span class="work-icon">{ICON[i]}</span><h2>{e(h)}</h2><p>{e(p)}</p></article>' for i, h, p in t['work'])
     social = mail + ''.join(f'<a class="social" href="{e(u)}" target="_blank" rel="noopener"><span><b>{e(n)}</b><bdi>{e(d)}</bdi></span>{ICON["arrow"]}</a>' for n, d, u in SOCIAL)
     return head(t, t['title'], t['desc'], 'index') + header(t, 'index') + f'''<main id="main">
 <section class="hero wrap" id="top">
@@ -219,10 +226,9 @@ def index(t):
   <img class="portrait" src="assets/mohamed.jpg" width="560" height="747" alt="{e(t['portrait_alt'])}">
 </section>
 
-<figure class="wrap band">
-  <img src="assets/luxor.webp" width="1672" height="941" alt="{e(t['luxor_alt'])}" loading="lazy">
-  <figcaption>{e(t['luxor_cap'])}</figcaption>
-</figure>
+<section class="wrap work" aria-label="{e(t['work_h'])}">
+  {work}
+</section>
 
 <section class="wrap section" id="about">
   <h2>{e(t['about_h'])}</h2>

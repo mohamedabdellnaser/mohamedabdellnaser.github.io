@@ -54,7 +54,7 @@ svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-wi
 .roles li:last-child { color: var(--accent); }
 .lead { color: var(--muted); font-size: 1.05rem; margin-top: 1rem; max-width: 34rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.5rem; align-items: center; }
-.portrait { width: min(100%, 19rem); aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 22px; box-shadow: var(--shadow); justify-self: center; }
+.portrait { width: min(100%, 19rem); aspect-ratio: 4 / 5; object-fit: cover; object-position: bottom; border-radius: 22px; box-shadow: var(--shadow); justify-self: center; }
 @media (min-width: 800px) { .hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); padding-block: 4.5rem 3.5rem; } .portrait { justify-self: end; } }
 
 /* Buttons */
@@ -66,8 +66,12 @@ svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-wi
 .text-link { color: var(--accent); text-underline-offset: 4px; font-size: .95rem; }
 
 /* Sections */
-.band img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: var(--r); }
-.band figcaption { color: var(--muted); font-size: .85rem; margin-top: .6rem; }
+.work { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.work-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 1.4rem; display: grid; gap: .45rem; align-content: start; }
+.work-icon { width: 2.8rem; height: 2.8rem; border-radius: 12px; background: var(--surface-2); color: var(--accent); display: grid; place-items: center; margin-bottom: .35rem; }
+.work-icon svg { width: 1.4rem; height: 1.4rem; }
+.work-card h2 { font-size: 1.08rem; font-weight: 600; }
+.work-card p { color: var(--muted); font-size: .95rem; }
 .section { padding-block: 3.5rem 0; }
 .section.first { padding-block: 2.5rem 0; }
 .section h2, .page-title { font-size: 1.6rem; font-weight: 600; margin-bottom: 1.25rem; }
