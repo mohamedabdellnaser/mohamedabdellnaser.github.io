@@ -1,8 +1,9 @@
 # التقويم الإسلامي — المعلومات المهمة
 
 ## الروابط
+- صفحة التحميل (تطبيقاتي): https://mohamedabdellnaser.github.io/apps.html
 - التطبيق على الويب: https://mohamedabdellnaser.github.io/islamic-calendar/
-- تحميل APK للأندرويد: https://mohamedabdellnaser.github.io/islamic-calendar/islamic-calendar-1.2.apk
+- تحميل APK للأندرويد: https://mohamedabdellnaser.github.io/islamic-calendar/islamic-calendar.apk
 - الكود على GitHub: https://github.com/mohamedabdellnaser/mohamedabdellnaser.github.io/tree/main/islamic-calendar
 - مشروع Android: https://github.com/mohamedabdellnaser/mohamedabdellnaser.github.io/tree/main/islamic-calendar/mobile
 - نسخة المعاينة داخل Claude: https://claude.ai/artifact/Ck4z7gkgkf71NtXQL5ZRez
