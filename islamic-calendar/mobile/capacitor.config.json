@@ -1,0 +1,15 @@
+{
+  "appId": "com.mohamedabdelnasser.islamiccalendar",
+  "appName": "التقويم الإسلامي",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0E4636",
+    "adjustMarginsForEdgeToEdge": "force"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_crescent",
+      "iconColor": "#0E4636"
+    }
+  }
+}
