@@ -21,5 +21,10 @@ window.VIDEOS = [
     title: { ar: 'كافيه سكون — الأقصر', en: 'Sukoon Café — Luxor' },
     note: { ar: 'إعلان فيديو بالذكاء الاصطناعي', en: 'AI video ad' },
     src: 'assets/videos/sukoon-cafe.mp4', webm: 'assets/videos/sukoon-cafe.webm', poster: 'assets/videos/sukoon-cafe.jpg', shape: 'tall'
+  },
+  {
+    title: { ar: 'كافيه سكون — اقفل على الدوشة', en: 'Sukoon Café — Shut Out the Noise' },
+    note: { ar: 'إعلان فيديو', en: 'Video ad' },
+    src: 'assets/videos/sukoon-cafe-2.mp4', webm: 'assets/videos/sukoon-cafe-2.webm', poster: 'assets/videos/sukoon-cafe-2.jpg', shape: 'tall'
   }
 ];
