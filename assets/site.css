@@ -111,7 +111,8 @@ svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-wi
 .ad-play svg { fill: currentColor; stroke: none; width: 1.5rem; height: 1.5rem; }
 .ad-play:hover span, .ad-play:focus-visible span { background: var(--accent); color: var(--accent-ink); }
 .ad-play span { transition: background .15s; }
-.ad-error { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 1rem; color: #fff; font-size: .9rem; }
+.ad-error { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8rem; text-align: center; padding: 1rem; color: #fff; font-size: .9rem; }
+.ad-error small { color: rgba(255, 255, 255, .55); font-size: .72rem; direction: ltr; }
 .ad-info { padding: .8rem 1rem 1rem; }
 .ad-info h3 { font-size: 1rem; font-weight: 600; }
 .ad-info p { color: var(--muted); font-size: .9rem; }

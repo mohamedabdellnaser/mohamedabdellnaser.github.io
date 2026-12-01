@@ -34,15 +34,29 @@
     } else if (ad.src) {
       var startVideo = function () {
         var v = document.createElement('video');
-        v.src = ad.src; v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto';
+        v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto';
         v.setAttribute('playsinline', ''); v.setAttribute('aria-label', title);
         if (ad.poster) v.poster = ad.poster;
-        v.addEventListener('play', function () { document.querySelectorAll('.ad video').forEach(function (o) { if (o !== v) o.pause(); }); });
-        v.addEventListener('error', function () {
-          var m = document.createElement('p'); m.className = 'ad-error';
-          m.textContent = lang === 'en' ? 'The video could not be loaded. Check your connection and try again.' : 'تعذّر تحميل الفيديو. تحقق من الاتصال وحاول مرة أخرى.';
-          media.textContent = ''; media.appendChild(m);
+        var list = [[ad.src, 'video/mp4']]; if (ad.webm) list.push([ad.webm, 'video/webm']);
+        var failed = 0, shown = false;
+        var fail = function (why) {
+          if (shown) return; shown = true;
+          var box = document.createElement('div'); box.className = 'ad-error';
+          var m = document.createElement('p');
+          m.textContent = lang === 'en' ? 'This browser could not play the video here.' : 'تعذّر تشغيل الفيديو داخل الصفحة في هذا المتصفح.';
+          var a = document.createElement('a'); a.href = ad.src; a.target = '_blank'; a.rel = 'noopener'; a.className = 'btn sm';
+          a.textContent = lang === 'en' ? 'Open the video' : 'افتح الفيديو مباشرة';
+          var c = document.createElement('small'); c.textContent = why;
+          box.appendChild(m); box.appendChild(a); box.appendChild(c);
+          media.textContent = ''; media.appendChild(box);
+        };
+        list.forEach(function (it) {
+          var so = document.createElement('source'); so.src = it[0]; so.type = it[1];
+          so.addEventListener('error', function () { if (++failed >= list.length) fail('no playable source (' + (navigator.onLine ? 'format or network' : 'offline') + ')'); });
+          v.appendChild(so);
         });
+        v.addEventListener('error', function () { var e = v.error; fail('media error ' + (e ? e.code : '?') + (e && e.message ? ': ' + e.message : '')); });
+        v.addEventListener('play', function () { document.querySelectorAll('.ad video').forEach(function (o) { if (o !== v) o.pause(); }); });
         media.textContent = ''; media.appendChild(v);
         var pr = v.play(); if (pr && pr.catch) pr.catch(function () { /* the visible controls remain */ });
       };
