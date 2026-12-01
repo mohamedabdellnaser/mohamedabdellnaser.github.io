@@ -209,13 +209,13 @@
       ]
     },
     {
-      id: 'qurandua', icon: 'book', name: ['أدعية من القرآن الكريم', 'Supplications from the Qur’an'],
+      id: 'qurandua', group: 'dua', icon: 'book', name: ['أدعية من القرآن الكريم', 'Supplications from the Qur’an'],
       hint: ['آيات الدعاء بنصّها من المصحف', 'Verses of supplication, quoted from the mushaf'],
       items: ['2:201', '2:286', '3:8', '3:16', '3:53', '3:147', '3:193-194', '7:23', '2:127-128', '2:250', '10:85-86', '14:40-41', '17:24', '17:80', '18:10', '20:25-28', '20:114',
         '21:83', '21:87', '21:89', '23:97-98', '23:109', '23:118', '25:65', '25:74', '26:83-85', '27:19', '28:16', '28:24', '46:15', '59:10', '71:28'].map(r => ({ q: r, n: 1, ref: true }))
     },
     {
-      id: 'sunnahdua', icon: 'heart', name: ['أدعية من السنة النبوية', 'Supplications from the Sunnah'],
+      id: 'sunnahdua', group: 'dua', icon: 'heart', name: ['أدعية من السنة النبوية', 'Supplications from the Sunnah'],
       hint: ['أدعية جامعة ثابتة عن النبي ﷺ', 'Comprehensive supplications authentically reported from the Prophet ﷺ'],
       items: [
         { t: ['اللَّهُمَّ رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً، وَفِي الآخِرَةِ حَسَنَةً، وَقِنَا عَذَابَ النَّارِ', 'O Allah, our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.'], s: src(B, 6389, M, 2690), n: 1, note: ['كان أكثر دعاء النبي ﷺ', 'The most frequent supplication of the Prophet ﷺ'] },
@@ -255,6 +255,75 @@
         },
         { t: ['اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ العَفْوَ فَاعْفُ عَنِّي', 'O Allah, You are Pardoning and love to pardon, so pardon me.'], s: src(T, 3513), n: 1 },
         { t: ['اللَّهُمَّ إِنِّي أَسْأَلُكَ الجَنَّةَ، وَأَعُوذُ بِكَ مِنَ النَّارِ', 'O Allah, I ask You for Paradise and I seek refuge in You from the Fire.'], s: src(AD, 792), n: 1 }
+      ]
+    }    ,
+    {
+      id: 'dailydua', group: 'dua', icon: 'sun', name: ['أدعية اليوم والليلة', 'Everyday Supplications'],
+      hint: ['الوضوء، المسجد، الأذان، الطعام، اللباس وغيرها', 'Wudu, the mosque, the adhan, food, clothing and more'],
+      items: [
+        { t: ['أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ', 'I bear witness that there is no god but Allah alone, with no partner, and I bear witness that Muhammad is His servant and Messenger.'], s: src(M, 234), n: 1, note: ['بعد الوضوء', 'After wudu'] },
+        { t: ['اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ', 'O Allah, open for me the gates of Your mercy.'], s: src(M, 713), n: 1, note: ['عند دخول المسجد', 'On entering the mosque'] },
+        { t: ['اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ', 'O Allah, I ask You of Your bounty.'], s: src(M, 713), n: 1, note: ['عند الخروج من المسجد', 'On leaving the mosque'] },
+        { t: ['اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ القَائِمَةِ، آتِ مُحَمَّدًا الوَسِيلَةَ وَالفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ', 'O Allah, Lord of this perfect call and of the prayer about to be established, grant Muhammad the means of nearness and excellence, and raise him to the praised station You have promised him.'], s: src(B, 614), n: 1, note: ['بعد الأذان', 'After the adhan'] },
+        { t: ['بِسْمِ اللهِ', 'In the name of Allah.'], s: src(B, 5376, M, 2022), n: 1, note: ['قبل الطعام', 'Before eating'] },
+        { t: ['الحَمْدُ للهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ', 'Praise be to Allah who fed me this and provided it for me without any power or strength of my own.'], s: src(AD, 4023, T, 3458), n: 1, note: ['بعد الطعام', 'After eating'] },
+        { t: ['الحَمْدُ للهِ الَّذِي كَسَانِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ', 'Praise be to Allah who clothed me with this and provided it for me without any power or strength of my own.'], s: src(AD, 4023), n: 1, note: ['عند لبس الثوب', 'When getting dressed'] },
+        { t: ['اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الخُبُثِ وَالخَبَائِثِ', 'O Allah, I seek refuge in You from the male and female devils.'], s: src(B, 142, M, 375), n: 1, note: ['عند دخول الخلاء', 'On entering the toilet'] },
+        { t: ['غُفْرَانَكَ', 'I ask Your forgiveness.'], s: src(AD, 30, T, 7), n: 1, note: ['عند الخروج من الخلاء', 'On leaving the toilet'] },
+        { t: ['الحَمْدُ للهِ — ويُقال له: يَرْحَمُكَ اللهُ — فيردّ: يَهْدِيكُمُ اللهُ وَيُصْلِحُ بَالَكُمْ', 'Praise be to Allah. — He is told: May Allah have mercy on you. — He replies: May Allah guide you and set your affairs right.'], s: src(B, 6224), n: 1, note: ['عند العطاس', 'When sneezing'] },
+        { t: ['جَزَاكَ اللهُ خَيْرًا', 'May Allah reward you with good.'], s: src(T, 2035), n: 1, note: ['لمن صنع إليك معروفاً', 'To one who does you a favour'] },
+        { t: ['سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ', 'Glory and praise be to You, O Allah. I bear witness that there is no god but You. I seek Your forgiveness and repent to You.'], s: src(T, 3433), n: 1, note: ['كفارة المجلس', 'At the end of a gathering'] }
+      ]
+    },
+    {
+      id: 'hardship', group: 'dua', icon: 'heart', name: ['أدعية الهم والكرب', 'Worry and Distress'],
+      hint: ['عند الحزن والضيق والدَّين والمصيبة', 'For grief, hardship, debt and calamity'],
+      items: [
+        { t: ['اللَّهُمَّ إِنِّي عَبْدُكَ، ابْنُ عَبْدِكَ، ابْنُ أَمَتِكَ، نَاصِيَتِي بِيَدِكَ، مَاضٍ فِيَّ حُكْمُكَ، عَدْلٌ فِيَّ قَضَاؤُكَ، أَسْأَلُكَ بِكُلِّ اسْمٍ هُوَ لَكَ، سَمَّيْتَ بِهِ نَفْسَكَ، أَوْ أَنْزَلْتَهُ فِي كِتَابِكَ، أَوْ عَلَّمْتَهُ أَحَدًا مِنْ خَلْقِكَ، أَوِ اسْتَأْثَرْتَ بِهِ فِي عِلْمِ الغَيْبِ عِنْدَكَ، أَنْ تَجْعَلَ القُرْآنَ رَبِيعَ قَلْبِي، وَنُورَ صَدْرِي، وَجَلَاءَ حُزْنِي، وَذَهَابَ هَمِّي', 'O Allah, I am Your servant, son of Your servant, son of Your maidservant. My forelock is in Your hand, Your command over me is ever executed and Your decree over me is just. I ask You by every name that is Yours, by which You named Yourself, or revealed in Your Book, or taught to any of Your creation, or kept with Yourself in the knowledge of the unseen, to make the Qur’an the spring of my heart, the light of my chest, the departure of my sorrow and the release of my worry.'], s: ['مسند أحمد (3712)، وصححه الألباني', 'Musnad Ahmad (3712); graded sahih by al-Albani'], n: 1, note: ['دعاء الهم والحزن', 'For worry and grief'] },
+        { t: ['اللَّهُمَّ رَحْمَتَكَ أَرْجُو، فَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لَا إِلَهَ إِلَّا أَنْتَ', 'O Allah, it is Your mercy I hope for, so do not leave me to myself even for the blink of an eye, and set right all my affairs. There is no god but You.'], s: src(AD, 5090), n: 1, note: ['دعاء المكروب', 'Supplication of the distressed'] },
+        { t: ['لَا إِلَهَ إِلَّا اللهُ العَظِيمُ الحَلِيمُ، لَا إِلَهَ إِلَّا اللهُ رَبُّ العَرْشِ العَظِيمِ، لَا إِلَهَ إِلَّا اللهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الأَرْضِ وَرَبُّ العَرْشِ الكَرِيمِ', 'There is no god but Allah, the Mighty, the Forbearing. There is no god but Allah, Lord of the Mighty Throne. There is no god but Allah, Lord of the heavens, Lord of the earth and Lord of the Noble Throne.'], s: src(B, 6346, M, 2730), n: 1, note: ['دعاء الكرب', 'In distress'] },
+        { q: '21:87', n: 1, ref: true },
+        { t: ['اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ', 'O Allah, suffice me with what You have made lawful against what You have made unlawful, and enrich me by Your bounty beyond need of anyone but You.'], s: src(T, 3563), n: 1, note: ['دعاء قضاء الدَّين', 'For settling a debt'] },
+        { t: ['إِنَّا للهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ، اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي، وَأَخْلِفْ لِي خَيْرًا مِنْهَا', 'To Allah we belong and to Him we return. O Allah, reward me in my calamity and replace it for me with something better.'], s: src(M, 918), n: 1, note: ['عند المصيبة', 'When calamity strikes'] },
+        { t: ['أَعُوذُ بِاللهِ مِنَ الشَّيْطَانِ الرَّجِيمِ', 'I seek refuge in Allah from Satan, the accursed.'], s: src(B, 3282, M, 2610), n: 1, note: ['عند الغضب', 'When angry'] }
+      ]
+    },
+    {
+      id: 'sickdua', group: 'dua', icon: 'shield', name: ['أدعية المرض والشفاء', 'Illness and Healing'],
+      hint: ['للمريض ولمن يزوره', 'For the sick and for those who visit them'],
+      items: [
+        { t: ['اللَّهُمَّ رَبَّ النَّاسِ، أَذْهِبِ البَاسَ، اشْفِ أَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا', 'O Allah, Lord of mankind, remove the harm and heal, for You are the Healer. There is no healing but Your healing, a healing that leaves no illness behind.'], s: src(B, 5743, M, 2191), n: 1, note: ['الدعاء للمريض', 'For the sick'] },
+        { t: ['أَسْأَلُ اللهَ العَظِيمَ، رَبَّ العَرْشِ العَظِيمِ، أَنْ يَشْفِيَكَ', 'I ask Allah the Mighty, Lord of the Mighty Throne, to heal you.'], s: src(AD, 3106, T, 2083), n: 7, note: ['عند عيادة المريض', 'When visiting the sick'] },
+        { t: ['لَا بَأْسَ، طَهُورٌ إِنْ شَاءَ اللهُ', 'No harm; it is a purification, if Allah wills.'], s: src(B, 3616), n: 1, note: ['يُقال للمريض', 'Said to the sick'] },
+        { t: ['بِسْمِ اللهِ (ثلاثاً)، ثم: أَعُوذُ بِاللهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ (سبعاً)', 'In the name of Allah (three times), then: I seek refuge in Allah and His power from the evil of what I feel and fear (seven times).'], s: src(M, 2202), n: 1, note: ['يضع يده على موضع الألم', 'Place your hand on the place of pain'] },
+        { q: '21:83', n: 1, ref: true }
+      ]
+    },
+    {
+      id: 'traveldua', group: 'dua', icon: 'compass', name: ['السفر والاستخارة', 'Travel and Istikharah'],
+      hint: ['دعاء السفر ودعاء الاستخارة', 'The travel supplication and the prayer for guidance'],
+      items: [
+        { t: ['اللهُ أَكْبَرُ، اللهُ أَكْبَرُ، اللهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا البِرَّ وَالتَّقْوَى، وَمِنَ العَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالخَلِيفَةُ فِي الأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ المَنْظَرِ، وَسُوءِ المُنْقَلَبِ فِي المَالِ وَالأَهْلِ', 'Allah is the Greatest (three times). Glory be to Him who subjected this to us, for we could not have done it ourselves, and to our Lord we shall return. O Allah, we ask You on this journey for righteousness and piety, and for deeds that please You. O Allah, make this journey easy for us and shorten its distance. O Allah, You are the Companion on the journey and the Guardian of the family. O Allah, I seek refuge in You from the hardship of travel, from a distressing sight and from an evil return in wealth and family.'], s: src(M, 1342), n: 1, note: ['دعاء السفر', 'When setting out on a journey'] },
+        { t: ['اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ العَظِيمِ، فَإِنَّكَ تَقْدِرُ وَلَا أَقْدِرُ، وَتَعْلَمُ وَلَا أَعْلَمُ، وَأَنْتَ عَلَّامُ الغُيُوبِ، اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الأَمْرَ خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثُمَّ بَارِكْ لِي فِيهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الأَمْرَ شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ، وَاقْدُرْ لِيَ الخَيْرَ حَيْثُ كَانَ ثُمَّ أَرْضِنِي بِهِ', 'O Allah, I seek Your guidance by Your knowledge and I seek ability by Your power, and I ask You of Your great bounty; for You have power and I have none, You know and I do not, and You are the Knower of the unseen. O Allah, if You know that this matter is good for me in my religion, my livelihood and the outcome of my affairs, then decree it for me, make it easy for me and bless it for me. And if You know that this matter is bad for me in my religion, my livelihood and the outcome of my affairs, then turn it away from me and turn me away from it, and decree for me what is good wherever it may be, then make me content with it.'], s: src(B, 1162), n: 1, note: ['دعاء الاستخارة — بعد صلاة ركعتين من غير الفريضة، ويسمّي حاجته عند «هذا الأمر»', 'Istikharah — after two voluntary rak‘ahs; name your matter at “this matter”'] }
+      ]
+    },
+    {
+      id: 'weatherdua', group: 'dua', icon: 'globe', name: ['المطر والريح', 'Rain and Wind'],
+      hint: ['عند نزول المطر وهبوب الريح', 'When rain falls and wind blows'],
+      items: [
+        { t: ['اللَّهُمَّ صَيِّبًا نَافِعًا', 'O Allah, make it a beneficial rain.'], s: src(B, 1032), n: 1, note: ['عند نزول المطر', 'When it rains'] },
+        { t: ['مُطِرْنَا بِفَضْلِ اللهِ وَرَحْمَتِهِ', 'We have been given rain by the bounty and mercy of Allah.'], s: src(B, 846, M, 71), n: 1, note: ['بعد نزول المطر', 'After rain'] },
+        { t: ['اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا، وَخَيْرَ مَا فِيهَا، وَخَيْرَ مَا أُرْسِلَتْ بِهِ، وَأَعُوذُ بِكَ مِنْ شَرِّهَا، وَشَرِّ مَا فِيهَا، وَشَرِّ مَا أُرْسِلَتْ بِهِ', 'O Allah, I ask You for its good, the good within it and the good it was sent with; and I seek refuge in You from its evil, the evil within it and the evil it was sent with.'], s: src(M, 899), n: 1, note: ['عند هبوب الريح', 'When the wind blows'] }
+      ]
+    },
+    {
+      id: 'occasiondua', group: 'dua', icon: 'user', name: ['الزواج والعزاء', 'Marriage and Condolence'],
+      hint: ['التهنئة بالزواج والدعاء للميت', 'Congratulating newlyweds and praying for the deceased'],
+      items: [
+        { t: ['بَارَكَ اللهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ', 'May Allah bless you, shower His blessings upon you and unite you both in goodness.'], s: src(AD, 2130, T, 1091), n: 1, note: ['للمتزوج', 'To the newly married'] },
+        { t: ['اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ، وَعَافِهِ وَاعْفُ عَنْهُ، وَأَكْرِمْ نُزُلَهُ، وَوَسِّعْ مُدْخَلَهُ، وَاغْسِلْهُ بِالمَاءِ وَالثَّلْجِ وَالبَرَدِ، وَنَقِّهِ مِنَ الخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الأَبْيَضَ مِنَ الدَّنَسِ', 'O Allah, forgive him and have mercy on him, grant him well-being and pardon him, honour his arrival and widen his entrance, wash him with water, snow and hail, and cleanse him of sins as a white garment is cleansed of dirt.'], s: ['من دعاء صلاة الجنازة — صحيح مسلم (963)', 'From the funeral prayer supplication — Sahih Muslim (963)'], n: 1, note: ['الدعاء للميت', 'For the deceased'] },
+        { q: '59:10', n: 1, ref: true },
+        { q: '71:28', n: 1, ref: true }
       ]
     }
   ];

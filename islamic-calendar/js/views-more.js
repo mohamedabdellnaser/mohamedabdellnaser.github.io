@@ -16,6 +16,7 @@
       ['between', 'days', L('الأيام بين تاريخين', 'Days between dates'), L('عدّاد الأيام', 'Day counter')],
       ['zakat', 'coins', L('حاسبة الزكاة', 'Zakat calculator'), L('المال والذهب والفضة', 'Cash, gold and silver')],
       ['tasks', 'tasks', L('عبادات اليوم', 'Daily worship'), L('قائمة المهام اليومية', 'Daily checklist')],
+      ['duas', 'heart', L('الأدعية', 'Supplications'), L('من القرآن والسنة', 'From Qur’an and Sunnah')],
       ['tasbih', 'beads', L('السبحة', 'Tasbih'), L('عدّاد التسبيح', 'Dhikr counter')],
       ['inbox', 'bell', L('التنبيهات', 'Reminders'), L('آخر التنبيهات', 'Recent alerts')],
       ['prefs', 'settings', L('الإعدادات', 'Settings'), L('اللغة والمظهر والحساب', 'Language, theme, methods')]

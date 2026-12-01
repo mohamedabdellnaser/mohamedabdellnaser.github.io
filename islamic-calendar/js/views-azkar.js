@@ -18,6 +18,22 @@
   }
   const doneCount = (cat, p) => cat.items.filter((it, i) => p.counts[i] >= it.n).length;
 
+  function catRow(c) {
+    const dua = c.group === 'dua', p = dua ? null : progressOf(c.id), d = dua ? 0 : doneCount(c, p);
+    return `<button class="item" data-act="open" data-id="${c.id}"><span class="lead ${dua ? 'gold' : ''}">${icon(c.icon)}</span>
+      <span class="grow"><span class="t">${esc(IC.tx(c.name))}</span><br><span class="sub">${esc(IC.tx(c.hint))}</span></span>
+      <span class="chip ${!dua && d === c.items.length ? 'on' : ''} num">${dua ? N(c.items.length) : N(d) + '/' + N(c.items.length)}</span>${icon('next', 'chev')}</button>`;
+  }
+  /* Supplications only: reached from the Home shortcut */
+  V.duas = function () {
+    const cats = IC.AZKAR.filter(c => c.group === 'dua'), total = cats.reduce((n, c) => n + c.items.length, 0);
+    return {
+      title: L('الأدعية', 'Supplications'),
+      html: `<section class="card"><div class="list">${cats.map(catRow).join('')}</div></section>
+        <p class="muted small center">${N(total)} ${L('دعاء من القرآن الكريم والسنة النبوية، مع ذكر المصدر بجوار كل دعاء.', 'supplications from the Qur’an and the Sunnah, each shown with its source.')}</p>`,
+      mount(root) { IC.bind(root, { click: { open: el => IC.go('azkarList', { id: el.dataset.id }) } }); }
+    };
+  };
   V.azkar = function () {
     const tb = IC.S.get('tasbih');
     const phrase = tb.phrase === -1 ? tb.custom : IC.TASBIH[tb.phrase][0];
@@ -27,12 +43,10 @@
         <span class="ar-text" style="display:block;font-size:1.5rem;line-height:1.8" lang="ar">${esc(phrase)}</span>
         <span class="hyear num">${N(tb.count)} / ${N(tb.target)} · ${L('الإجمالي ', 'Total ') + N(tb.total)}</span></span>
         ${icon('beads')}</button>
-      <section class="card"><div class="list">${IC.AZKAR.map(c => {
-        const p = progressOf(c.id), d = doneCount(c, p);
-        return `<button class="item" data-act="open" data-id="${c.id}"><span class="lead">${icon(c.icon)}</span>
-          <span class="grow"><span class="t">${esc(IC.tx(c.name))}</span><br><span class="sub">${esc(IC.tx(c.hint))}</span></span>
-          <span class="chip ${d === c.items.length ? 'on' : ''} num">${N(d)}/${N(c.items.length)}</span>${icon('next', 'chev')}</button>`;
-      }).join('')}</div></section>
+      <h2 class="section-title">${L('الأذكار', 'Adhkar')}</h2>
+      <section class="card"><div class="list">${IC.AZKAR.filter(c => c.group !== 'dua').map(catRow).join('')}</div></section>
+      <h2 class="section-title" id="duas-title">${L('الأدعية', 'Supplications')}</h2>
+      <section class="card"><div class="list">${IC.AZKAR.filter(c => c.group === 'dua').map(catRow).join('')}</div></section>
       <p class="muted small center">${L('النصوص مأخوذة من القرآن الكريم وكتب السنة المعتمدة مع ذكر المصدر. يُعاد ضبط العدّادات يومياً.', 'Texts are taken from the Qur’an and the recognised hadith collections, with sources shown. Counters reset daily.')}</p>`;
     return {
       title: L('الأذكار والأدعية', 'Adhkar & Duas'), html,
@@ -42,19 +56,20 @@
 
   V.azkarList = function (params) {
     const cat = IC.AZKAR.find(c => c.id === params.id) || IC.AZKAR[0];
-    const p = progressOf(cat.id);
+    const p = progressOf(cat.id), isDua = cat.group === 'dua';
+    const cnt = i => (isDua && cat.items[i].n === 1 ? null : p.counts[i]);
     const html = `
-      <section class="card flat tint"><div class="row between"><span class="small">${esc(IC.tx(cat.hint))}</span><button class="btn sm ghost" data-act="reset">${icon('reset')}${L('إعادة', 'Reset')}</button></div>
+      <section class="card flat tint" ${isDua ? 'hidden' : ''}><div class="row between"><span class="small">${esc(IC.tx(cat.hint))}</span><button class="btn sm ghost" data-act="reset">${icon('reset')}${L('إعادة', 'Reset')}</button></div>
         <div class="progress" style="margin-top:.6rem"><i id="az-bar" style="width:${doneCount(cat, p) / cat.items.length * 100}%"></i></div>
         <div class="small muted num" id="az-sum" style="margin-top:.3rem">${N(doneCount(cat, p))} / ${N(cat.items.length)}</div></section>
-      <div class="stack" id="az-list">${cat.items.map((it, i) => C.dhikr(it, i, p.counts[i])).join('')}</div>`;
+      <div class="stack" id="az-list">${cat.items.map((it, i) => C.dhikr(it, i, cnt(i))).join('')}</div>`;
     return {
       title: IC.tx(cat.name), html,
       mount(root) {
         const upd = i => {
           const old = IC.$(`.dhikr[data-i="${i}"]`, root);
           const tmp = document.createElement('div');
-          tmp.innerHTML = C.dhikr(cat.items[i], i, p.counts[i]);
+          tmp.innerHTML = C.dhikr(cat.items[i], i, cnt(i));
           old.replaceWith(tmp.firstElementChild);
           const d = doneCount(cat, p);
           IC.$('#az-bar', root).style.width = d / cat.items.length * 100 + '%';
@@ -71,7 +86,7 @@
               if (p.counts[i] >= it.n) {
                 const next = IC.$(`.dhikr[data-i="${i + 1}"]`, root);
                 if (next) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                else if (doneCount(cat, p) === cat.items.length) IC.toast(L('أتممت الأذكار، تقبّل الله منك', 'Completed — may Allah accept from you'));
+                else if (!isDua && doneCount(cat, p) === cat.items.length) IC.toast(L('أتممت الأذكار، تقبّل الله منك', 'Completed — may Allah accept from you'));
               }
             },
             copy: el => IC.copy(C.dhikrCopyText(cat.items[+el.dataset.i])),

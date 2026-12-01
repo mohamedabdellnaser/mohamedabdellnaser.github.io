@@ -59,9 +59,10 @@
       </section>
       <div class="quick">
         <button data-act="go" data-v="quran">${icon('book')}${L('القرآن', 'Qur’an')}</button>
+        <button data-act="go" data-v="duas">${icon('heart')}${L('الأدعية', 'Duas')}</button>
         <button data-act="go" data-v="tasbih">${icon('beads')}${L('السبحة', 'Tasbih')}</button>
         <button data-act="go" data-v="qibla">${icon('compass')}${L('القبلة', 'Qibla')}</button>
-        <button data-act="go" data-v="ramadan">${icon('crescent')}${L('رمضان', 'Ramadan')}</button>
+
       </div>
      </div>
     </div>`;
