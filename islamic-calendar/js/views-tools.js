@@ -104,23 +104,92 @@
     const c = IC.S.get('city'), q = P.qibla(c.lat, c.lng), km = P.distanceKm(c.lat, c.lng);
     const ticks = Array.from({ length: 72 }, (_, i) => `<line x1="100" y1="${i % 6 ? 14 : 10}" x2="100" y2="20" transform="rotate(${i * 5} 100 100)" stroke="var(--muted)" stroke-width="${i % 18 ? 1 : 2}"/>`).join('');
     const card = [[100, 38, L('ش', 'N')], [166, 105, L('ق', 'E')], [100, 172, L('ج', 'S')], [34, 105, L('غ', 'W')]].map((x, i) => `<text x="${x[0]}" y="${x[1]}" text-anchor="middle" font-size="13" font-weight="700" fill="${i === 0 ? 'var(--danger)' : 'var(--ink)'}">${x[2]}</text>`).join('');
-    const names = IC.isAr() ? ['الشمال', 'الشمال الشرقي', 'الشرق', 'الجنوب الشرقي', 'الجنوب', 'الجنوب الغربي', 'الغرب', 'الشمال الغربي'] : ['North', 'North-east', 'East', 'South-east', 'South', 'South-west', 'West', 'North-west'];
-    const dirName = names[Math.round(q / 45) % 8];
+    const dirName = (() => { const names = IC.isAr() ? ['الشمال', 'الشمال الشرقي', 'الشرق', 'الجنوب الشرقي', 'الجنوب', 'الجنوب الغربي', 'الغرب', 'الشمال الغربي'] : ['North', 'North-east', 'East', 'South-east', 'South', 'South-west', 'West', 'North-west']; return names[Math.round(q / 45) % 8]; })();
     return {
       title: L('اتجاه القبلة', 'Qibla direction'),
       html: `<section class="card stack center">
-        <div class="row between wrap"><button class="chip" data-act="city">${icon('pin')}${esc(IC.cityName(c))}</button><span class="chip gold num">${N(Math.round(km).toLocaleString('en-US'))} ${L('كم إلى الكعبة', 'km to the Ka‘bah')}</span></div>
-        <div class="compass" role="img" aria-label="${L('اتجاه القبلة بالنسبة إلى الشمال', 'Qibla direction relative to north')}">
+        <div class="row between"><button class="chip" data-act="city">${icon('pin')}${esc(IC.cityName(c))}</button><span class="chip gold num">${N(Math.round(km).toLocaleString('en-US'))} ${L('كم إلى الكعبة', 'km to the Ka‘bah')}</span></div>
+        <div class="compass" aria-label="${L('بوصلة القبلة', 'Qibla compass')}">
           <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="var(--surface-2)" stroke="var(--line)" stroke-width="2"/>
-            ${ticks}${card}
-            <g transform="rotate(${q.toFixed(1)} 100 100)"><line x1="100" y1="100" x2="100" y2="46" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>
-              <rect x="89" y="22" width="22" height="22" rx="3" fill="#1b1b1b" stroke="var(--gold)" stroke-width="1.5"/><rect x="89" y="28" width="22" height="4" fill="var(--gold)"/></g>
-            <circle cx="100" cy="100" r="5" fill="var(--green)"/></svg></div>
-        <div class="result"><div class="big num" dir="ltr">${N(q.toFixed(1))}°</div><div class="muted small">${L('من الشمال الحقيقي باتجاه عقارب الساعة — نحو ', 'clockwise from true north — towards ') + dirName}</div></div>
+            <g class="dial" id="qb-dial">${ticks}${card}
+              <g transform="rotate(${q.toFixed(1)} 100 100)"><line x1="100" y1="100" x2="100" y2="46" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>
+                <rect x="89" y="22" width="22" height="22" rx="3" fill="#1b1b1b" stroke="var(--gold)" stroke-width="1.5"/><rect x="89" y="28" width="22" height="4" fill="var(--gold)"/></g>
+            </g>
+            <circle cx="100" cy="100" r="5" fill="var(--green)"/><path d="M100 2 l6 10 h-12 z" fill="var(--green)"/></svg></div>
+        <div class="result" id="qb-box"><div class="big num" dir="ltr">${N(q.toFixed(1))}°</div><div class="muted small">${L('من الشمال الحقيقي باتجاه عقارب الساعة — نحو ', 'clockwise from true north — towards ') + dirName}</div><div class="small" id="qb-status" style="margin-top:.3rem"></div></div>
         ${km < 20 ? `<div class="note">${icon('info')}<span>${L('أنت في مكة المكرمة أو قريب جداً منها؛ اتجه مباشرة نحو المسجد الحرام.', 'You are in or very near Makkah; face al-Masjid al-Haram directly.')}</span></div>` : ''}
-        <p class="muted small">${L('الرسم يوضّح اتجاه القبلة والشمال إلى أعلى. لتحديد الاتجاه في مكانك: افتح بوصلة الهاتف أو أي بوصلة، وحدّد الشمال، ثم اتجه إلى الزاوية المذكورة. الزاوية محسوبة من إحداثيات المدينة المختارة، فاختر مدينتك أو فعّل موقعك للحصول على أدق نتيجة.', 'The dial shows the Qibla with north at the top. To find it where you are: open your phone’s compass or any compass, find north, then turn to the bearing shown. The bearing is calculated from the selected city’s coordinates, so choose your city or use your location for the most accurate result.')}</p>
+        <button class="btn block" data-act="start" id="qb-start">${icon('compass')}${L('تشغيل البوصلة', 'Start compass')}</button>
+        ${c.gps ? '' : `<div class="note">${icon('pin')}<span>${L('الاتجاه محسوب لمدينة ', 'The direction is calculated for ') + esc(IC.cityName(c)) + L('. لدقة أعلى فعّل موقعك الحالي. ', '. For better accuracy, use your current location. ')}<button class="link" data-act="gps">${L('تحديد موقعي', 'Use my location')}</button></span></div>`}
+        <p class="muted small">${L('ضع الهاتف أفقياً بعيداً عن المعادن، وحرّكه على شكل ∞ لمعايرة البوصلة. عند تطابق رمز الكعبة مع السهم العلوي تكون متجهاً إلى القبلة. بدون بوصلة: استخدم الزاوية أعلاه مع اتجاه الشمال.', 'Hold the phone flat, away from metal, and move it in a figure-8 to calibrate. When the Ka‘bah marker lines up with the top arrow you are facing the Qibla. Without a compass, use the bearing above from true north.')}</p>
       </section>`,
-      mount(root) { IC.bind(root, { click: { city: () => C.cityPicker() } }); }
+      mount(root) {
+        const dial = IC.$('#qb-dial', root), status = IC.$('#qb-status', root), box = IC.$('#qb-box', root);
+        let got = false, aligned = false, smooth = null;
+        const apply = hd => {
+          got = true;
+          if (smooth == null) smooth = hd;
+          const diff = ((hd - smooth + 540) % 360) - 180;
+          smooth = (smooth + diff * 0.25 + 360) % 360;
+          dial.style.transform = `rotate(${-smooth}deg)`;
+          const off = ((q - smooth + 540) % 360) - 180, ok = Math.abs(off) < 4;
+          status.textContent = ok ? L('أنت متجه إلى القبلة', 'You are facing the Qibla') : off > 0 ? L(`أدر الهاتف ${N(Math.round(off))}° نحو اليمين`, `Turn ${Math.round(off)}° to the right`) : L(`أدر الهاتف ${N(Math.round(-off))}° نحو اليسار`, `Turn ${Math.round(-off)}° to the left`);
+          box.style.outline = ok ? '2px solid var(--gold)' : 'none';
+          if (ok && !aligned) IC.vibrate(60);
+          aligned = ok;
+          const btn = IC.$('#qb-start', root); if (btn) btn.hidden = true;
+        };
+        const onOri = e => {
+          let hd = null;
+          if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)) hd = e.webkitCompassHeading;
+          else if (e.absolute && e.alpha != null) hd = 360 - e.alpha;
+          if (hd != null) apply(hd);
+        };
+        const noCompass = () => { if (!got && root.isConnected) status.textContent = L('لم يُعثر على بوصلة (مستشعر مغناطيسي) في هذا الجهاز. استخدم زاوية الاتجاه أعلاه.', 'No compass (magnetic sensor) was found on this device. Use the bearing above.'); };
+        const native = IC.Notify.native;
+        let nativeSub = null, listening = false;
+        const listen = () => {
+          if (listening) return;
+          listening = true;
+          status.textContent = L('جارٍ قراءة البوصلة…', 'Reading the compass…');
+          if (native) {
+            /* Android app: read the device sensors directly (true north, corrected for magnetic declination) */
+            try { nativeSub = window.Capacitor.addListener('Compass', 'heading', d => { if (d && typeof d.heading === 'number') apply(d.heading); }); } catch (e) { nativeSub = null; }
+            window.Capacitor.nativePromise('Compass', 'start', { lat: c.lat, lng: c.lng }).then(r => { if (r && r.available === false) { got = false; noCompass(); } }, () => {
+              window.addEventListener('deviceorientationabsolute', onOri, true); window.addEventListener('deviceorientation', onOri, true);
+            });
+          } else {
+            window.addEventListener('deviceorientationabsolute', onOri, true);
+            window.addEventListener('deviceorientation', onOri, true);
+          }
+          setTimeout(noCompass, 4000);
+        };
+        this.unmount = () => {
+          window.removeEventListener('deviceorientationabsolute', onOri, true); window.removeEventListener('deviceorientation', onOri, true);
+          if (native) { try { if (nativeSub) nativeSub.remove(); } catch (e) { /* ignore */ } window.Capacitor.nativePromise('Compass', 'stop', {}).catch(() => null); }
+        };
+        const DOE = window.DeviceOrientationEvent;
+        /* Start automatically where no permission prompt is needed (Android); iOS requires a tap */
+        if (native || (DOE && typeof DOE.requestPermission !== 'function')) listen();
+        else if (DOE) {
+          /* Browsers that expose a permission call: listen anyway and ask quietly; iPhone still needs the button tap */
+          window.addEventListener('deviceorientationabsolute', onOri, true); window.addEventListener('deviceorientation', onOri, true);
+          try { DOE.requestPermission().then(r => { if (r === 'granted') listen(); }, () => null); } catch (e) { /* needs a tap */ }
+        }
+        IC.bind(root, {
+          click: {
+            city: () => C.cityPicker(),
+            gps: () => C.locate(),
+            start() {
+              if (native) { listening = false; listen(); return; }
+              if (!DOE) { status.textContent = L('هذا المتصفح لا يدعم مستشعر الاتجاه. استخدم زاوية الاتجاه أعلاه.', 'This browser has no orientation sensor support. Use the bearing above.'); return; }
+              if (typeof DOE.requestPermission === 'function') {
+                DOE.requestPermission().then(r => { if (r === 'granted') listen(); else status.textContent = L('لم يُسمح باستخدام مستشعر الحركة.', 'Motion sensor permission was not granted.'); })
+                  .catch(() => { status.textContent = L('تعذّر تشغيل البوصلة.', 'Could not start the compass.'); });
+              } else { listening = false; listen(); }
+            }
+          }
+        });
+      }
     };
   };
 
@@ -249,7 +318,7 @@
   V.about = function () {
     return {
       title: L('عن التطبيق', 'About'),
-      html: `<section class="card hero center"><div class="hmonth">${L('التقويم الإسلامي', 'Islamic Calendar')}</div><div class="hyear">Islamic Calendar · ${L('الإصدار', 'Version')} ${N('1.3')}</div></section>
+      html: `<section class="card hero center"><div class="hmonth">${L('التقويم الإسلامي', 'Islamic Calendar')}</div><div class="hyear">Islamic Calendar · ${L('الإصدار', 'Version')} ${N('1.4')}</div></section>
         <section class="card prose"><h2>${L('المصادر', 'Sources')}</h2><ul>
           <li>${L('التاريخ الهجري: تقويم أم القرى (جداول يونيكود CLDR/ICU المضمّنة في المتصفح)، مع الحساب الجدولي كبديل، وإمكانية التعديل اليدوي بحسب الرؤية.', 'Hijri dates: the Umm al-Qura calendar (Unicode CLDR/ICU tables built into the browser), with tabular arithmetic as an alternative and a manual adjustment for local sighting.')}</li>
           <li>${L('مواقيت الصلاة: حساب فلكي لموضع الشمس وفق زوايا الهيئات المعتمدة (أم القرى، رابطة العالم الإسلامي، الهيئة المصرية، وغيرها).', 'Prayer times: astronomical solar-position calculation using the angles of recognised authorities (Umm al-Qura, Muslim World League, Egyptian Authority and others).')}</li>

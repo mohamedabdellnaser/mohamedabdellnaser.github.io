@@ -10,7 +10,7 @@
       ['prayer', 'mosque', L('مواقيت الصلاة', 'Prayer times'), L('المواقيت والتنبيهات', 'Times and alerts')],
       ['quran', 'book', L('القرآن الكريم', 'The Qur’an'), L('١١٤ سورة مع العلامات', '114 surahs, bookmarks')],
       ['ramadan', 'crescent', L('رمضان', 'Ramadan'), L('الإمساكية والختمة والعبادات', 'Timetable, khatmah, tracker')],
-      ['qibla', 'compass', L('اتجاه القبلة', 'Qibla direction'), L('زاوية الاتجاه والمسافة', 'Bearing and distance')],
+      ['qibla', 'compass', L('اتجاه القبلة', 'Qibla direction'), L('بوصلة وزاوية الاتجاه', 'Compass and bearing')],
       ['converter', 'swap', L('تحويل التاريخ', 'Date converter'), L('هجري ⇄ ميلادي', 'Hijri ⇄ Gregorian')],
       ['age', 'cake', L('حساب العمر', 'Age calculator'), L('بالهجري والميلادي', 'Hijri and Gregorian')],
       ['between', 'days', L('الأيام بين تاريخين', 'Days between dates'), L('عدّاد الأيام', 'Day counter')],

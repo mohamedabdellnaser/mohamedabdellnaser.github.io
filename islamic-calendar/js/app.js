@@ -83,11 +83,28 @@
   IC.refresh = function (resetScroll) { if (!resetScroll) remember(); render(!!resetScroll); };
   IC.onInbox = function () { if (stack[stack.length - 1].name === 'home' || stack[stack.length - 1].name === 'inbox') IC.refresh(); };
 
+  function splash(done) {
+    const el = document.createElement('div');
+    el.id = 'splash';
+    el.innerHTML = `<div class="splash-in"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M330 356a124 124 0 1 1-52-236 100 100 0 0 0 52 236z" fill="#E3C57C"/><path d="M352 170l12 28 30 3-23 20 7 30-26-16-26 16 7-30-23-20 30-3z" fill="#F7F1DF"/></svg>
+      <h1>${L('التقويم الإسلامي', 'Islamic Calendar')}</h1><p>${L('Islamic Calendar', 'التقويم الإسلامي')}</p></div>
+      <div class="splash-sign"><span>${L('تصميم وتطوير', 'Designed & developed by')}</span><b lang="ar">محمد عبدالناصر</b></div>`;
+    document.body.appendChild(el);
+    let gone = false;
+    const hide = () => { if (gone) return; gone = true; el.classList.add('out'); setTimeout(() => { el.remove(); done(); }, 350); };
+    el.addEventListener('click', hide);
+    setTimeout(hide, 2200);
+  }
   function start() {
     IC.applySettings();
     shell();
     lastDay = IC.D.ymd(IC.today());
     render(true);
+    splash(() => {
+      /* Location is automatic: ask once on first launch, then refresh quietly on later launches */
+      if (!IC.S.get('locAsked')) { IC.S.set('locAsked', true); IC.cmp.locate(); }
+      else if (IC.S.get('locMode') === 'auto' && IC.S.get('saveLocation') !== false) IC.cmp.locate(null, true);
+    });
     window.addEventListener('popstate', () => { const m = IC.$('.modal-wrap'); if (m) m.remove(); pop(); });
     let n = 0;
     setInterval(() => {

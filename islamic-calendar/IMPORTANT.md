@@ -11,7 +11,7 @@
 ## بيانات التطبيق
 - الاسم: التقويم الإسلامي
 - معرّف الحزمة: `com.mohamedabdelnasser.islamiccalendar`
-- الإصدار: 1.3 (versionCode 4) — Android 6 فما فوق — 4.6 ميجا
+- الإصدار: 1.4 (versionCode 5) — Android 6 فما فوق — 4.6 ميجا
 - بصمة شهادة التوقيع SHA-256: `0d30b73b4862e524055b0fd1c3c95fffc8c776fc23cf11786364cb66f8c36432`
 
 ## التثبيت على الموبايل

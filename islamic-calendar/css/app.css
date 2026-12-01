@@ -344,3 +344,13 @@ tr.odd-night td:first-child { color: var(--gold-strong); font-weight: 700; }
 
 .prose h2 { font-size: 1rem; font-weight: 700; }
 @media (max-width: 420px) { table { font-size: .8rem; } }
+
+/* Launch screen */
+#splash { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; background: linear-gradient(160deg, #0C3A2D, #155A45); color: #F7F1DF; text-align: center; transition: opacity .35s; padding: calc(env(safe-area-inset-top, 0px) + 2rem) 1.5rem calc(env(safe-area-inset-bottom, 0px) + 2rem); }
+#splash.out { opacity: 0; pointer-events: none; }
+#splash .splash-in { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; }
+#splash svg { width: 7.5rem; height: 7.5rem; }
+#splash h1 { font-family: var(--f-display); font-size: 2rem; font-weight: 700; }
+#splash p { color: #B9CDBF; font-size: 1rem; }
+.splash-sign { display: flex; flex-direction: column; align-items: center; font-size: .82rem; color: #B9CDBF; }
+.splash-sign b { font-family: 'Aref Ruqaa', 'Amiri', 'Traditional Arabic', serif; font-size: 2rem; line-height: 1.5; color: #E3C57C; font-weight: 700; }

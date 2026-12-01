@@ -109,9 +109,9 @@
     if (!silent) IC.toast(L('تم اختيار ', 'Location set: ') + IC.cityName(c));
     IC.refresh();
   };
-  C.locate = function (done) {
-    if (!navigator.geolocation) { IC.toast(L('تحديد الموقع غير مدعوم في هذا المتصفح. اختر المدينة يدوياً.', 'Location is not supported here. Choose your city manually.'), 4200); return; }
-    IC.toast(L('جارٍ تحديد موقعك…', 'Finding your location…'));
+  C.locate = function (done, silent) {
+    if (!navigator.geolocation) { if (!silent) IC.toast(L('تحديد الموقع غير مدعوم في هذا المتصفح. اختر المدينة يدوياً.', 'Location is not supported here. Choose your city manually.'), 4200); return; }
+    if (!silent) IC.toast(L('جارٍ تحديد موقعك…', 'Finding your location…'));
     navigator.geolocation.getCurrentPosition(pos => {
       const lat = +pos.coords.latitude.toFixed(4), lng = +pos.coords.longitude.toFixed(4);
       const near = IC.nearestCity(lat, lng);
@@ -123,13 +123,16 @@
         cc: near.km < 400 ? near.city.cc : '', lat, lng, tz: tz || near.city.tz, gps: true
       };
       IC.S.set('locMode', 'auto');
-      C.setCity(c);
+      const old = IC.S.get('city');
+      /* background refresh: keep the current place unless the device really moved */
+      if (silent && old.gps && Math.hypot(old.lat - lat, old.lng - lng) < 0.05) return;
+      C.setCity(c, silent);
       if (done) done();
     }, err => {
       const msg = err && err.code === 1
         ? L('لم يُسمح بالوصول إلى الموقع. اختر المدينة يدوياً.', 'Location permission was not granted. Choose your city manually.')
         : L('تعذّر تحديد الموقع. تحقق من الاتصال أو اختر المدينة يدوياً.', 'Could not determine location. Check your connection or choose a city manually.');
-      IC.toast(msg, 4500);
+      if (!silent) IC.toast(msg, 4500);
     }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 6e5 });
   };
   C.cityPicker = function () {
