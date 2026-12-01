@@ -3,7 +3,7 @@
 
 Run from the repository root:  python3 _build/build_site.py
 Outputs: index.html, en.html, apps.html, apps-en.html
-Shared files edited by hand: assets/site.css, assets/site.js, assets/ads.js
+Shared files edited by hand: assets/site.css, assets/site.js, assets/videos.js
 """
 from html import escape as e
 from pathlib import Path
@@ -25,7 +25,7 @@ T = {
         lang='ar', dir='rtl', home='./', apps='apps.html', other='en.html', other_apps='apps-en.html', other_label='English',
         title='Mohamed Abdellnaser | دعم عملاء Dynamics 365 وإعلانات بالذكاء الاصطناعي',
         desc='محمد عبدالناصر من الأقصر: قائد فريق دعم العملاء لأنظمة Microsoft Dynamics 365، وصانع إعلانات فيديو بالذكاء الاصطناعي.',
-        nav=[('#about', 'عنّي'), ('#ads', 'الإعلانات'), ('#apps', 'تطبيقاتي'), ('#experience', 'الخبرات'), ('#contact', 'تواصل')],
+        nav=[('#about', 'عنّي'), ('#videos', 'الإعلانات'), ('#apps', 'تطبيقاتي'), ('#experience', 'الخبرات'), ('#contact', 'تواصل')],
         skip='تخطَّ إلى المحتوى', theme='تبديل المظهر',
         eyebrow='الأقصر، مصر',
         roles=['قائد فريق دعم العملاء · Microsoft Dynamics 365', 'إعلانات فيديو بالذكاء الاصطناعي'],
@@ -84,7 +84,7 @@ T = {
         lang='en', dir='ltr', home='en.html', apps='apps-en.html', other='./', other_apps='apps.html', other_label='العربية',
         title='Mohamed Abdellnaser | Dynamics 365 Support Lead and AI Video Ads',
         desc='Mohamed Abdellnaser from Luxor: customer support team lead for Microsoft Dynamics 365 and maker of AI video ads.',
-        nav=[('#about', 'About'), ('#ads', 'AI Ads'), ('#apps', 'Apps'), ('#experience', 'Experience'), ('#contact', 'Contact')],
+        nav=[('#about', 'About'), ('#videos', 'AI Ads'), ('#apps', 'Apps'), ('#experience', 'Experience'), ('#contact', 'Contact')],
         skip='Skip to content', theme='Toggle theme',
         eyebrow='Luxor, Egypt',
         roles=['Customer Support Team Lead · Microsoft Dynamics 365', 'AI video ads'],
@@ -172,7 +172,7 @@ def head(t, title, desc, page):
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=5">
 <script>try{{var m=localStorage.getItem('theme');if(m)document.documentElement.dataset.theme=m}}catch(e){{}}</script>
 </head>
 <body>
@@ -201,8 +201,8 @@ def header(t, page):
 
 def footer(t):
     return f'''<footer class="site-foot"><div class="wrap foot-row"><span>{e(t['foot'])}</span><a href="#top">{e(t['top'])}</a></div></footer>
-<script src="assets/ads.js?v=4"></script>
-<script src="assets/site.js?v=4"></script>
+<script src="assets/videos.js?v=5"></script>
+<script src="assets/site.js?v=5"></script>
 </body>
 </html>
 '''
@@ -224,7 +224,7 @@ def index(t):
     <ul class="roles">{li(t['roles'])}</ul>
     <p class="lead">{e(t['lead'])}</p>
     <div class="actions">
-      <a class="btn" href="#ads">{ICON['play']}{e(t['cta_ads'])}</a>
+      <a class="btn" href="#videos">{ICON['play']}{e(t['cta_ads'])}</a>
       <a class="btn ghost" href="CV_Mohamed_Abdellnaser.pdf" download>{ICON['download']}{e(t['cta_cv'])}</a>
     </div>
   </div>
@@ -247,10 +247,10 @@ def index(t):
   </div>
 </section>
 
-<section class="wrap section" id="ads">
+<section class="wrap section" id="videos">
   <div class="section-head"><div><h2>{e(t['ads_h'])}</h2><p class="sub">{e(t['ads_sub'])}</p></div>
     <a class="btn ghost sm" href="#contact">{e(t['ads_cta'])}</a></div>
-  <div class="ads-grid" id="ads-grid" data-lang="{t['lang']}">
+  <div class="reels" id="reels" data-lang="{t['lang']}">
     <div class="empty"><span class="empty-icon">{ICON['play']}</span><h3>{e(t['ads_empty_h'])}</h3><p>{e(t['ads_empty_p'])}</p></div>
   </div>
 </section>

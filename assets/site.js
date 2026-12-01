@@ -1,5 +1,6 @@
-/* Theme toggle and the ads gallery */
+/* Theme toggle and the video gallery */
 (function () {
+  if (location.hash === '#ads') location.hash = '#videos';
   var root = document.documentElement, btn = document.getElementById('theme');
   if (btn) btn.addEventListener('click', function () {
     var dark = root.dataset.theme ? root.dataset.theme === 'dark' : !window.matchMedia('(prefers-color-scheme: light)').matches;
@@ -7,7 +8,7 @@
     try { localStorage.setItem('theme', root.dataset.theme); } catch (e) { /* not persisted */ }
   });
 
-  var grid = document.getElementById('ads-grid'), ads = window.ADS || [];
+  var grid = document.getElementById('reels'), ads = window.VIDEOS || [];
   if (!grid || !ads.length) return;
   var lang = grid.dataset.lang === 'en' ? 'en' : 'ar';
   var pick = function (v) { return !v ? '' : typeof v === 'string' ? v : (v[lang] || v.ar || v.en || ''); };
@@ -15,13 +16,13 @@
   grid.textContent = '';
   ads.forEach(function (ad) {
     var card = document.createElement('article');
-    card.className = 'ad' + (ad.shape === 'wide' ? ' wide' : ad.shape === 'square' ? ' square' : '');
-    var media = document.createElement('div'); media.className = 'ad-media';
+    card.className = 'reel' + (ad.shape === 'wide' ? ' wide' : ad.shape === 'square' ? ' square' : '');
+    var media = document.createElement('div'); media.className = 'reel-media';
     var title = pick(ad.title);
     if (ad.youtube && /^[\w-]{6,20}$/.test(ad.youtube)) {
       var img = document.createElement('img');
       img.src = ad.poster || 'https://i.ytimg.com/vi/' + ad.youtube + '/hqdefault.jpg'; img.alt = ''; img.loading = 'lazy';
-      var play = document.createElement('button'); play.type = 'button'; play.className = 'ad-play';
+      var play = document.createElement('button'); play.type = 'button'; play.className = 'reel-play';
       play.setAttribute('aria-label', (lang === 'en' ? 'Play: ' : 'تشغيل: ') + title);
       play.innerHTML = '<span>' + PLAY + '</span>';
       play.addEventListener('click', function () {
@@ -41,7 +42,7 @@
         var failed = 0, shown = false;
         var fail = function (why) {
           if (shown) return; shown = true;
-          var box = document.createElement('div'); box.className = 'ad-error';
+          var box = document.createElement('div'); box.className = 'reel-error';
           var m = document.createElement('p');
           m.textContent = lang === 'en' ? 'This browser could not play the video here.' : 'تعذّر تشغيل الفيديو داخل الصفحة في هذا المتصفح.';
           var a = document.createElement('a'); a.href = ad.src; a.target = '_blank'; a.rel = 'noopener'; a.className = 'btn sm';
@@ -56,13 +57,13 @@
           v.appendChild(so);
         });
         v.addEventListener('error', function () { var e = v.error; fail('media error ' + (e ? e.code : '?') + (e && e.message ? ': ' + e.message : '')); });
-        v.addEventListener('play', function () { document.querySelectorAll('.ad video').forEach(function (o) { if (o !== v) o.pause(); }); });
+        v.addEventListener('play', function () { document.querySelectorAll('.reel video').forEach(function (o) { if (o !== v) o.pause(); }); });
         media.textContent = ''; media.appendChild(v);
         var pr = v.play(); if (pr && pr.catch) pr.catch(function () { /* the visible controls remain */ });
       };
       if (ad.poster) {
         var cover = document.createElement('img'); cover.src = ad.poster; cover.alt = ''; cover.loading = 'lazy';
-        var go = document.createElement('button'); go.type = 'button'; go.className = 'ad-play';
+        var go = document.createElement('button'); go.type = 'button'; go.className = 'reel-play';
         go.setAttribute('aria-label', (lang === 'en' ? 'Play: ' : 'تشغيل: ') + title);
         go.innerHTML = '<span>' + PLAY + '</span>';
         go.addEventListener('click', startVideo);
@@ -71,7 +72,7 @@
     } else return;
     card.appendChild(media);
     if (title || ad.note) {
-      var info = document.createElement('div'); info.className = 'ad-info';
+      var info = document.createElement('div'); info.className = 'reel-info';
       if (title) { var h = document.createElement('h3'); h.textContent = title; info.appendChild(h); }
       if (ad.note) { var p = document.createElement('p'); p.textContent = pick(ad.note); info.appendChild(p); }
       card.appendChild(info);
