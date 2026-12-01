@@ -32,6 +32,8 @@ T = {
         lead='أقود فريق دعم العملاء في NCS، وأصنع إعلانات فيديو وصوراً ومواقع بأدوات الذكاء الاصطناعي.',
         cta_cv='تحميل السيرة الذاتية', cta_contact='تواصل معي', cta_ads='شاهد الإعلانات',
         portrait_alt='محمد عبدالناصر بقميص أبيض',
+        banner_alt='مكتب عمل عند الغروب: شاشة مونتاج فيديو، لوحة بيانات، وهاتف، وخلفها معابد الأقصر والنيل',
+        banner_cap='صورة مولّدة بالذكاء الاصطناعي.',
         work_h='ما أعمل عليه',
         work=[('support', 'دعم Microsoft Dynamics 365', 'أقود فريق دعم العملاء في NCS لنظامي Finance & Operations وSupply Chain Management.'),
               ('film', 'إعلانات فيديو بالذكاء الاصطناعي', 'أصنع الإعلان من الفكرة إلى المونتاج بأدوات الذكاء الاصطناعي.'),
@@ -89,6 +91,8 @@ T = {
         lead='I lead the customer support team at NCS, and I make video ads, images and websites with AI tools.',
         cta_cv='Download CV', cta_contact='Get in touch', cta_ads='Watch the ads',
         portrait_alt='Mohamed Abdellnaser in a white shirt',
+        banner_alt='A desk at dusk: a video editing screen, a dashboard and a phone, with Luxor’s temples and the Nile behind',
+        banner_cap='AI-generated image.',
         work_h='What I work on',
         work=[('support', 'Microsoft Dynamics 365 support', 'I lead the customer support team at NCS for Finance & Operations and Supply Chain Management.'),
               ('film', 'AI video ads', 'I make the ad from concept to final edit with AI tools.'),
@@ -163,7 +167,7 @@ def head(t, title, desc, page):
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="{SITE}preview.jpg">
+<meta property="og:image" content="{SITE}assets/workspace.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap">
@@ -225,6 +229,11 @@ def index(t):
   </div>
   <img class="portrait" src="assets/mohamed.jpg" width="560" height="747" alt="{e(t['portrait_alt'])}">
 </section>
+
+<figure class="wrap band">
+  <img src="assets/workspace.webp" width="1376" height="768" alt="{e(t['banner_alt'])}">
+  <figcaption>{e(t['banner_cap'])}</figcaption>
+</figure>
 
 <section class="wrap work" aria-label="{e(t['work_h'])}">
   {work}
