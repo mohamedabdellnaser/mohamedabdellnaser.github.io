@@ -57,11 +57,34 @@
 بيروت|Beirut|LB|33.8938|35.5018|Asia/Beirut
 طرابلس (لبنان)|Tripoli (Lebanon)|LB|34.4367|35.8497|Asia/Beirut
 القاهرة|Cairo|EG|30.0444|31.2357|Africa/Cairo
-الإسكندرية|Alexandria|EG|31.2001|29.9187|Africa/Cairo
 الجيزة|Giza|EG|30.0131|31.2089|Africa/Cairo
+الإسكندرية|Alexandria|EG|31.2001|29.9187|Africa/Cairo
+الأقصر|Luxor|EG|25.6872|32.6396|Africa/Cairo
 أسوان|Aswan|EG|24.0889|32.8998|Africa/Cairo
-المنصورة|Mansoura|EG|31.0409|31.3785|Africa/Cairo
+قنا|Qena|EG|26.1551|32.7160|Africa/Cairo
+سوهاج|Sohag|EG|26.5591|31.6957|Africa/Cairo
 أسيوط|Asyut|EG|27.1809|31.1837|Africa/Cairo
+المنيا|Minya|EG|28.0871|30.7618|Africa/Cairo
+بني سويف|Beni Suef|EG|29.0661|31.0994|Africa/Cairo
+الفيوم|Faiyum|EG|29.3084|30.8428|Africa/Cairo
+بنها (القليوبية)|Banha (Qalyubia)|EG|30.4660|31.1848|Africa/Cairo
+شبين الكوم (المنوفية)|Shibin El Kom (Monufia)|EG|30.5545|31.0124|Africa/Cairo
+طنطا (الغربية)|Tanta (Gharbia)|EG|30.7865|31.0004|Africa/Cairo
+المحلة الكبرى|El Mahalla El Kubra|EG|30.9697|31.1669|Africa/Cairo
+الزقازيق (الشرقية)|Zagazig (Sharqia)|EG|30.5877|31.5020|Africa/Cairo
+المنصورة (الدقهلية)|Mansoura (Dakahlia)|EG|31.0409|31.3785|Africa/Cairo
+دمنهور (البحيرة)|Damanhur (Beheira)|EG|31.0341|30.4682|Africa/Cairo
+كفر الشيخ|Kafr El Sheikh|EG|31.1107|30.9388|Africa/Cairo
+دمياط|Damietta|EG|31.4165|31.8133|Africa/Cairo
+بورسعيد|Port Said|EG|31.2653|32.3019|Africa/Cairo
+الإسماعيلية|Ismailia|EG|30.5965|32.2715|Africa/Cairo
+السويس|Suez|EG|29.9668|32.5498|Africa/Cairo
+العريش (شمال سيناء)|Arish (North Sinai)|EG|31.1316|33.7984|Africa/Cairo
+الطور (جنوب سيناء)|El Tor (South Sinai)|EG|28.2364|33.6254|Africa/Cairo
+شرم الشيخ|Sharm El Sheikh|EG|27.9158|34.3300|Africa/Cairo
+الغردقة (البحر الأحمر)|Hurghada (Red Sea)|EG|27.2579|33.8116|Africa/Cairo
+الخارجة (الوادي الجديد)|Kharga (New Valley)|EG|25.4390|30.5586|Africa/Cairo
+مرسى مطروح|Marsa Matruh|EG|31.3543|27.2373|Africa/Cairo
 الخرطوم|Khartoum|SD|15.5007|32.5599|Africa/Khartoum
 طرابلس|Tripoli|LY|32.8872|13.1913|Africa/Tripoli
 بنغازي|Benghazi|LY|32.1167|20.0667|Africa/Tripoli
