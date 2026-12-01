@@ -32,12 +32,28 @@
       });
       media.appendChild(img); media.appendChild(play);
     } else if (ad.src) {
-      var v = document.createElement('video');
-      v.src = ad.src; v.controls = true; v.preload = ad.poster ? 'none' : 'metadata'; v.playsInline = true;
-      if (ad.poster) v.poster = ad.poster;
-      v.setAttribute('aria-label', title);
-      v.addEventListener('play', function () { document.querySelectorAll('.ad video').forEach(function (o) { if (o !== v) o.pause(); }); });
-      media.appendChild(v);
+      var startVideo = function () {
+        var v = document.createElement('video');
+        v.src = ad.src; v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto';
+        v.setAttribute('playsinline', ''); v.setAttribute('aria-label', title);
+        if (ad.poster) v.poster = ad.poster;
+        v.addEventListener('play', function () { document.querySelectorAll('.ad video').forEach(function (o) { if (o !== v) o.pause(); }); });
+        v.addEventListener('error', function () {
+          var m = document.createElement('p'); m.className = 'ad-error';
+          m.textContent = lang === 'en' ? 'The video could not be loaded. Check your connection and try again.' : 'تعذّر تحميل الفيديو. تحقق من الاتصال وحاول مرة أخرى.';
+          media.textContent = ''; media.appendChild(m);
+        });
+        media.textContent = ''; media.appendChild(v);
+        var pr = v.play(); if (pr && pr.catch) pr.catch(function () { /* the visible controls remain */ });
+      };
+      if (ad.poster) {
+        var cover = document.createElement('img'); cover.src = ad.poster; cover.alt = ''; cover.loading = 'lazy';
+        var go = document.createElement('button'); go.type = 'button'; go.className = 'ad-play';
+        go.setAttribute('aria-label', (lang === 'en' ? 'Play: ' : 'تشغيل: ') + title);
+        go.innerHTML = '<span>' + PLAY + '</span>';
+        go.addEventListener('click', startVideo);
+        media.appendChild(cover); media.appendChild(go);
+      } else startVideo();
     } else return;
     card.appendChild(media);
     if (title || ad.note) {
