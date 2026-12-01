@@ -26,5 +26,10 @@ window.VIDEOS = [
     title: { ar: 'كافيه سكون — اقفل على الدوشة', en: 'Sukoon Café — Shut Out the Noise' },
     note: { ar: 'إعلان فيديو', en: 'Video ad' },
     src: 'assets/videos/sukoon-cafe-2.mp4', webm: 'assets/videos/sukoon-cafe-2.webm', poster: 'assets/videos/sukoon-cafe-2.jpg', shape: 'tall'
+  },
+  {
+    title: { ar: 'رماله — كل كوباية ليها حكاية', en: 'Rmallah Specialty Coffee — Every Cup Has a Story' },
+    note: { ar: 'إعلان فيديو', en: 'Video ad' },
+    src: 'assets/videos/rmallah-coffee.mp4', webm: 'assets/videos/rmallah-coffee.webm', poster: 'assets/videos/rmallah-coffee.jpg', shape: 'tall'
   }
 ];
