@@ -48,7 +48,7 @@ T = {
         apps_h='تطبيقاتي', apps_sub='تطبيقات صمّمتها وطوّرتها، متاحة مجاناً.',
         app_name='التقويم الإسلامي', app_tag='أندرويد وويب · مجاني',
         app_desc='تقويم هجري مع مواقيت الصلاة والأذكار والقرآن الكريم ووضع رمضان، بالعربية والإنجليزية وبدون إعلانات.',
-        app_dl='تحميل للأندرويد', app_more='تفاصيل التطبيق', app_web='نسخة الويب',
+        app_dl='تحميل للأندرويد', app_more='تفاصيل التطبيق', app_web='iPhone والويب',
         exp_h='الخبرات العملية',
         exp=[('أغسطس 2025 – حتى الآن', 'قائد فريق دعم العملاء', 'NCS · Next Consulting Solutions',
               'أقود دعم العملاء لنظامي Microsoft Dynamics 365 Finance & Operations وSupply Chain Management: استقبال استفسارات العملاء، وتسجيل طلبات الدعم ومتابعتها حتى حلّها، والتنسيق مع الفرق الداخلية.'),
@@ -75,9 +75,9 @@ T = {
         a_dl='تحميل للأندرويد (APK)', a_web='فتح نسخة الويب', a_meta=['الإصدار 1.2', '4.6 ميجابايت', 'أندرويد 6 فما فوق', 'مجاني'],
         a_i1='التثبيت على أندرويد',
         a_steps=['اضغط «تحميل للأندرويد» وافتح الملف بعد اكتمال التحميل.', 'اسمح بالتثبيت من هذا المصدر عندما يطلب الهاتف ذلك.', 'إذا ظهر تنبيه Play Protect اختر «تثبيت على أي حال».', 'افتح التطبيق ووافق على الإشعارات والموقع لتصلك تنبيهات الصلاة.'],
-        a_i2='على iPhone أو الحاسوب',
-        a_ios=['افتح نسخة الويب من المتصفح.', 'على iPhone: من زر المشاركة اختر «إضافة إلى الشاشة الرئيسية».', 'نسخة الويب تعمل على أي جهاز دون تثبيت.'],
-        a_note='التطبيق غير منشور على Google Play، لذلك يطلب الهاتف إذناً بالتثبيت من خارج المتجر. التواريخ الهجرية ومواقيت الصلاة محسوبة فلكياً وقد تختلف قليلاً عن التقويم الرسمي في بلدك. بياناتك تبقى على جهازك فقط.',
+        a_iphone='للـ iPhone', a_i2='التثبيت على iPhone',
+        a_ios=['اضغط «للـ iPhone» لفتح التطبيق في متصفح Safari.', 'اضغط زر المشاركة (المربع والسهم) أسفل الشاشة.', 'اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».', 'افتح التطبيق من أيقونته على الشاشة الرئيسية.'],
+        a_note='التطبيق غير منشور على Google Play، لذلك يطلب الهاتف إذناً بالتثبيت من خارج المتجر. التواريخ الهجرية ومواقيت الصلاة محسوبة فلكياً وقد تختلف قليلاً عن التقويم الرسمي في بلدك. على iPhone تظهر التنبيهات والتطبيق مفتوح فقط. نسخة الويب تعمل أيضاً على الحاسوب من أي متصفح. بياناتك تبقى على جهازك فقط.',
         a_alt=['الرئيسية', 'التقويم', 'مواقيت الصلاة', 'القرآن الكريم'], a_shots='لقطات من التطبيق',
     ),
     'en': dict(
@@ -107,7 +107,7 @@ T = {
         apps_h='Apps', apps_sub='Apps I designed and built, free to use.',
         app_name='Islamic Calendar', app_tag='Android and web · Free',
         app_desc='A Hijri calendar with prayer times, adhkar, the Qur’an and a Ramadan mode, in Arabic and English and with no ads.',
-        app_dl='Download for Android', app_more='App details', app_web='Web version',
+        app_dl='Download for Android', app_more='App details', app_web='iPhone and web',
         exp_h='Experience',
         exp=[('Aug 2025 – Present', 'Customer Support Team Lead', 'NCS · Next Consulting Solutions',
               'Leading customer support for Microsoft Dynamics 365 Finance & Operations and Supply Chain Management: handling client inquiries, logging and tracking support tickets through to resolution, and coordinating with internal teams.'),
@@ -133,9 +133,9 @@ T = {
         a_dl='Download for Android (APK)', a_web='Open the web version', a_meta=['Version 1.2', '4.6 MB', 'Android 6 and later', 'Free'],
         a_i1='Install on Android',
         a_steps=['Tap “Download for Android” and open the file once it finishes.', 'Allow installing from this source when your phone asks.', 'If Play Protect shows a warning, choose “Install anyway”.', 'Open the app and allow notifications and location to receive prayer alerts.'],
-        a_i2='On iPhone or a computer',
-        a_ios=['Open the web version in your browser.', 'On iPhone: tap Share, then “Add to Home Screen”.', 'The web version works on any device with nothing to install.'],
-        a_note='The app is not on Google Play, so your phone asks for permission to install from outside the store. Hijri dates and prayer times are calculated and may differ slightly from your country’s official calendar. Your data stays on your device.',
+        a_iphone='For iPhone', a_i2='Install on iPhone',
+        a_ios=['Tap “For iPhone” to open the app in Safari.', 'Tap the Share button (the square with an arrow) at the bottom.', 'Choose “Add to Home Screen”, then “Add”.', 'Open the app from its icon on your Home Screen.'],
+        a_note='The app is not on Google Play, so your phone asks for permission to install from outside the store. Hijri dates and prayer times are calculated and may differ slightly from your country’s official calendar. On iPhone, reminders appear only while the app is open. The web version also works on a computer in any browser. Your data stays on your device.',
         a_alt=['Home', 'Calendar', 'Prayer times', 'The Qur’an'], a_shots='App screenshots',
     ),
 }
@@ -147,6 +147,7 @@ ICON = {
     'theme': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>',
     'support': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13v-1a7 7 0 0 1 14 0v1"/><rect x="3.5" y="13" width="4" height="6" rx="1.5"/><rect x="16.5" y="13" width="4" height="6" rx="1.5"/><path d="M18.500 19c0 1.500-1.500 2.500-4 2.500h-1.500"/></svg>',
     'film': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M10 9.500v5l4.500-2.500z"/><path d="M7 5v14M17 5v14"/></svg>',
+    'phone': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg>',
     'apps': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg>',
 }
 APP_ICON = '<svg class="app-icon" viewBox="0 0 512 512" role="img" aria-label="Islamic Calendar"><rect width="512" height="512" fill="#0E4636"/><path d="M330 356a124 124 0 1 1-52-236 100 100 0 0 0 52 236z" fill="#E3C57C"/><path d="M352 170l12 28 30 3-23 20 7 30-26-16-26 16 7-30-23-20 30-3z" fill="#F7F1DF"/></svg>'
@@ -232,7 +233,6 @@ def index(t):
 
 <figure class="wrap band">
   <img src="assets/workspace.webp" width="1376" height="768" alt="{e(t['banner_alt'])}">
-  <figcaption>{e(t['banner_cap'])}</figcaption>
 </figure>
 
 <section class="wrap work" aria-label="{e(t['work_h'])}">
@@ -303,11 +303,12 @@ def apps(t):
       <p class="lead">{e(t['app_desc'])}</p>
       <ul class="chips">{li(t['a_chips'])}</ul>
       <div class="actions"><a class="btn" href="islamic-calendar/islamic-calendar.apk" download="islamic-calendar.apk">{ICON['download']}{e(t['a_dl'])}</a>
+        <a class="btn" href="islamic-calendar/">{ICON['phone']}{e(t['a_iphone'])}</a>
         <a class="btn ghost" href="islamic-calendar/">{e(t['a_web'])}</a></div>
       <ul class="meta">{li(t['a_meta'])}</ul>
     </div>
     <div class="shots" tabindex="0" aria-label="{e(t['a_shots'])}">{shots}</div>
-    <div class="howto"><div><h3>{e(t['a_i1'])}</h3><ol>{li(t['a_steps'])}</ol></div><div><h3>{e(t['a_i2'])}</h3><ul>{li(t['a_ios'])}</ul></div></div>
+    <div class="howto"><div><h3>{e(t['a_i1'])}</h3><ol>{li(t['a_steps'])}</ol></div><div id="iphone"><h3>{e(t['a_i2'])}</h3><ol>{li(t['a_ios'])}</ol></div></div>
     <p class="note">{e(t['a_note'])}</p>
   </article>
 </section>

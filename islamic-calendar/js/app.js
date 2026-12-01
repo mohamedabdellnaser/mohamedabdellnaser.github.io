@@ -101,6 +101,17 @@
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { IC.Notify.tick(); if (current && current.tick) IC.refresh(); } });
     window.addEventListener('online', () => IC.toast(L('عاد الاتصال بالإنترنت', 'Back online')));
     window.addEventListener('offline', () => IC.toast(L('لا يوجد اتصال — الوظائف الأساسية تعمل دون إنترنت', 'Offline — core features still work'), 3500));
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (ios && standalone && !navigator.standalone && !IC.S.get('iosHint')) {
+      setTimeout(() => {
+        IC.S.set('iosHint', true);
+        IC.modal({
+          title: L('تثبيت التطبيق على iPhone', 'Install on iPhone'),
+          html: `<ol class="prose" style="padding-inline-start:1.2rem;margin:0"><li>${L('اضغط زر المشاركة أسفل Safari (المربع والسهم).', 'Tap the Share button at the bottom of Safari (the square with an arrow).')}</li><li>${L('اختر «إضافة إلى الشاشة الرئيسية».', 'Choose “Add to Home Screen”.')}</li><li>${L('اضغط «إضافة»، ثم افتح التطبيق من أيقونته.', 'Tap “Add”, then open the app from its icon.')}</li></ol><p class="muted small">${L('بعد التثبيت يفتح التطبيق بملء الشاشة ويعمل دون إنترنت.', 'Once installed, the app opens full screen and works offline.')}</p>`,
+          footer: `<button class="btn" data-act="close">${L('فهمت', 'Got it')}</button>`
+        });
+      }, 2500);
+    }
     if (IC.Notify.native) {
       IC.Notify.initNative();
       document.addEventListener('visibilitychange', () => { if (!document.hidden) IC.Notify.syncNative(); });
