@@ -14,4 +14,10 @@
      { title: { ar: 'إعلان عطر', en: 'Perfume ad' }, src: 'assets/ads/perfume.mp4', poster: 'assets/ads/perfume.jpg', shape: 'tall' },
      { title: { ar: 'إعلان مطعم', en: 'Restaurant ad' }, youtube: 'VIDEO_ID', shape: 'wide' },
 */
-window.ADS = [];
+window.ADS = [
+  {
+    title: { ar: 'كافيه سكون — الأقصر', en: 'Sukoon Café — Luxor' },
+    note: { ar: 'إعلان فيديو بالذكاء الاصطناعي', en: 'AI video ad' },
+    src: 'assets/ads/sukoon-cafe.mp4', poster: 'assets/ads/sukoon-cafe.jpg', shape: 'tall'
+  }
+];
