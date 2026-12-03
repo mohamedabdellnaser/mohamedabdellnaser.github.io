@@ -229,9 +229,12 @@ async function fetchMatchesForDate(dateStr, force = false) {
     r.value.forEach(m => { if (!seen.has(m.id)) { seen.add(m.id); matches.push(m); } });
   });
   matches = matches.filter(m => m.dateStr === dateStr);
+  const espnOk = results.some(r => r.status === "fulfilled" && r.value.length);
+  const espnAnyOk = results.some(r => r.status === "fulfilled");
   // curated Egyptian matches for this date
   matches = matches.concat(curatedMatchesForDate(dateStr));
   matches.sort((a, b) => (a.dateISO || "").localeCompare(b.dateISO || ""));
+  matches.espnDown = !espnAnyOk;
   state.matchesCache[dateStr] = matches;
   return matches;
 }
@@ -508,7 +511,7 @@ async function renderMatches(force = false) {
       return;
     }
     const favs = matches.filter(isFavMatch);
-    let html = "";
+    let html = matches.espnDown ? `<div class="error-note">مصدر النتائج العالمية مش متاح دلوقتي — المعروض ماتشات مصر بس، وهرجع أجرب تلقائياً.</div>` : "";
     if (favs.length) html += `<div class="league-head"><span class="lg-dot"></span>ماتشات ${esc(favorite().name)}<span class="lg-count">${favs.length}</span></div>` + favs.map(matchCard).join("");
     groupByLeague(matches.filter(m => !isFavMatch(m))).forEach(g => {
       html += `<div class="league-head"><span class="lg-dot"></span>${esc(g.league.name)}<span class="lg-count">${g.matches.length} ماتش</span></div>` + g.matches.map(matchCard).join("");
