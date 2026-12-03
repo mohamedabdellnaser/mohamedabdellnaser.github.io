@@ -743,9 +743,9 @@
         <h1>⚽ ماتشات الأسبوع</h1>
         <p>مواعيد ونتائج مباريات الدوري المصري والسعودي والدوريات الأوروبية الكبرى ودوري الأبطال وكأس مصر والكونفدرالية — بتوقيت القاهرة، مع ترتيب كامل لكل الدوريات من تبويب «ترتيب الدوريات».</p>
         <div class="hero-meta">
-          <span id="todayLine">📅 السبت 28 نوفمبر 2026</span>
-          <span class="live-count" id="liveCount">● 6 ماتشات شغالة دلوقتي</span>
-          <span id="lastUpdated">آخر تحديث: السبت 28 نوفمبر 2026 — 11:28 مساءً</span>
+          <span id="todayLine">📅</span>
+          <span class="live-count" id="liveCount">● جارٍ التحقق من الماتشات الشغالة…</span>
+          <span id="lastUpdated">آخر تحديث: جارٍ التحديث…</span>
           <button type="button" class="refresh-btn" id="refreshBtn"><span class="spin">↻</span> <span id="refreshLabel">حدّث الآن</span></button>
           <span class="refresh-msg" id="refreshMsg" role="status" aria-live="polite"></span>
         </div>
@@ -824,7 +824,7 @@
 
       <section class="day" data-date="2026-11-28">
         <div class="day-head">
-          <h2>السبت</h2><span class="today-tag">اليوم</span>
+          <h2>السبت</h2>
           <span class="date">السبت 28 نوفمبر 2026</span>
         </div>
         <div class="league">
@@ -2613,15 +2613,9 @@
             </div>
             <div class="fx">
               <div class="team"><span class="crest">ب</span><span class="name">بريميرو دي أجوستو</span></div>
-              <div class="center"><div class="fx-tbd">الموعد يُحدد لاحقاً</div></div>
-              <div class="team away"><span class="crest">ر</span><span class="name">الرجاء</span></div>
-              <div class="fx-meta">القناة: beIN Sports</div>
-            </div>
-            <div class="fx">
-              <div class="team"><span class="crest">ب</span><span class="name">بريميرو دي أجوستو</span></div>
               <div class="center"><div class="fx-tbd">التوقيت يُحدد</div></div>
               <div class="team away"><span class="crest">ر</span><span class="name">الرجاء</span></div>
-              <div class="fx-meta">أنجولا</div>
+              <div class="fx-meta">أنجولا · القناة: beIN Sports</div>
             </div>
           </div>
 
@@ -3204,6 +3198,7 @@
         var liveCountEl = document.getElementById("liveCount");
         var updatedEl = document.getElementById("lastUpdated");
         var refreshing = false;
+        var refreshRetries = 0;
 
         // Feed values (scores, clock) are unauthored third-party data: they are
         // only ever written via textContent / createTextNode, never innerHTML,
@@ -3351,9 +3346,15 @@
             btn.disabled = false;
           }
           if (anyData) {
+            refreshRetries = 0;
             setBtnLabel("✓ تم التحديث");
             if (msgEl) msgEl.textContent = "";
             setTimeout(function () { if (!refreshing) setBtnLabel("حدّث الآن"); }, 2600);
+          } else if (refreshRetries < 1) {
+            refreshRetries++;
+            setBtnLabel("جاري إعادة المحاولة…");
+            setTimeout(function () { refresh(true); }, 4000);
+            return;
           } else {
             setBtnLabel("حدّث الآن");
             if (msgEl) {
@@ -3655,6 +3656,13 @@
         var todayLineEl = $("todayLine");
         if (todayLineEl) {
           todayLineEl.textContent = "📅 " + new Intl.DateTimeFormat("ar-EG-u-nu-latn", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Cairo" }).format(new Date());
+        }
+        var todayHead = document.querySelector('.day[data-date="' + todayStr + '"] .day-head h2');
+        if (todayHead && !todayHead.parentNode.querySelector(".today-tag")) {
+          var tt = document.createElement("span");
+          tt.className = "today-tag";
+          tt.textContent = "اليوم";
+          todayHead.after(tt);
         }
         function isFinished(row) {
           var st = row.querySelector(".center .status");
