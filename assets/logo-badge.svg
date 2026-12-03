@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <circle cx="500" cy="500" r="430" fill="#14264C"/>
+  <g transform="translate(215,255) scale(0.57)">
+    <path d="M180 760 L180 240 L500 540 L820 240 L820 760 L700 760 L700 480 L500 660 L300 480 L300 760 Z" fill="#F6F1E7"/>
+    <path d="M458 452 L458 588 L578 520 Z" fill="#14B8A6"/>
+  </g>
+</svg>
