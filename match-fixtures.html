@@ -3292,7 +3292,7 @@
           var ctrl = ("AbortController" in window) ? new AbortController() : null;
           var timer = null;
           if (ctrl) {
-            timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 8000);
+            timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 20000);
           }
           return fetch(url, ctrl ? { signal: ctrl.signal } : undefined)
             .then(function (res) { return res.ok ? res.json() : null; })
@@ -3357,6 +3357,8 @@
             return;
           } else {
             setBtnLabel("حدّث الآن");
+            if (liveCountEl) liveCountEl.textContent = "● تعذّر التحقق من الماتشات الشغالة";
+            if (updatedEl) updatedEl.textContent = "آخر تحديث: تعذّر الاتصال بمصدر النتائج — المعروض آخر نسخة محفوظة";
             if (msgEl) {
               msgEl.textContent = "تعذّر التحديث دلوقتي — اتأكد من اتصالك بالإنترنت ودوس «حدّث الآن» تاني. النتائج المعروضة هي آخر نسخة وصلت للصفحة.";
             }
@@ -4140,7 +4142,7 @@
         function fetchJSON(url) {
           var ctrl = ("AbortController" in window) ? new AbortController() : null;
           var timer = null;
-          if (ctrl) timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 8000);
+          if (ctrl) timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 20000);
           return fetch(url, ctrl ? { signal: ctrl.signal } : undefined)
             .then(function (r) { return r.ok ? r.json() : null; })
             .catch(function () { return null; })
@@ -4755,6 +4757,15 @@
               basePos: order.length + 1
             };
             rec.cur = { p: rec.base.p, w: rec.base.w, d: rec.base.d, l: rec.base.l, gf: rec.base.gf, ga: rec.base.ga, pts: rec.base.pts };
+            if (colIdx["له"] == null && colIdx["فارق"] != null && cells[colIdx["فارق"]]) {
+              var gdVal = parseInt(cells[colIdx["فارق"]].textContent.replace(/−/g, "-"), 10);
+              if (!isNaN(gdVal)) {
+                rec.base.gf = gdVal > 0 ? gdVal : 0;
+                rec.base.ga = gdVal < 0 ? -gdVal : 0;
+                rec.cur.gf = rec.base.gf;
+                rec.cur.ga = rec.base.ga;
+              }
+            }
             teams[name] = rec;
             order.push(rec);
           });
