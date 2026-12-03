@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14264C">
+<title>مدير مالي — Mohamed Abdellnaser</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 1000 1000" aria-hidden="true"><circle cx="500" cy="500" r="430" fill="#14264C"/><g transform="translate(215,255) scale(0.57)"><path d="M180 760 L180 240 L500 540 L820 240 L820 760 L700 760 L700 480 L500 660 L300 480 L300 760 Z" fill="#F6F1E7"/><path d="M458 452 L458 588 L578 520 Z" fill="#14B8A6"/></g></svg>
+    <div>
+      <div class="app-name">مدير مالي</div>
+      <div class="app-sub">Mohamed Abdellnaser</div>
+    </div>
+  </div>
+  <button id="themeBtn" class="icon-btn" aria-label="الوضع الليلي">🌙</button>
+</header>
+
+<main id="app">
+  <!-- Dashboard -->
+  <section id="view-home" class="view active">
+    <div class="month-nav">
+      <button id="prevMonth" class="icon-btn" aria-label="الشهر السابق">›</button>
+      <div id="monthLabel" class="month-label"></div>
+      <button id="nextMonth" class="icon-btn" aria-label="الشهر التالي">‹</button>
+    </div>
+    <div class="balance-card">
+      <div class="balance-label">رصيدك الحالي</div>
+      <div id="balance" class="balance">0</div>
+      <div class="balance-row">
+        <div><span class="dot in"></span>دخل الشهر <b id="mIn">0</b></div>
+        <div><span class="dot out"></span>مصاريف الشهر <b id="mOut">0</b></div>
+        <div>الصافي <b id="mNet">0</b></div>
+      </div>
+    </div>
+    <div class="debt-cards">
+      <button class="debt-card lent" data-goto="debts">
+        <div class="dc-label">فلوس ليا عند الناس</div>
+        <div id="lentTotal" class="dc-value">0</div>
+        <div id="lentCount" class="dc-sub"></div>
+      </button>
+      <button class="debt-card owed" data-goto="debts">
+        <div class="dc-label">فلوس عليا</div>
+        <div id="owedTotal" class="dc-value">0</div>
+        <div id="owedCount" class="dc-sub"></div>
+      </button>
+    </div>
+    <div class="quick-actions">
+      <button id="qaExpense" class="qa out">＋ مصروف</button>
+      <button id="qaIncome" class="qa in">＋ دخل</button>
+      <button id="qaLoan" class="qa loan">＋ سلفة</button>
+    </div>
+    <h3 class="sec-title">آخر الحركات</h3>
+    <div id="recentList" class="list"></div>
+  </section>
+
+  <!-- Transactions -->
+  <section id="view-tx" class="view">
+    <div class="filters">
+      <input id="txSearch" type="search" placeholder="ابحث في الحركات…">
+      <select id="txFilterType">
+        <option value="all">الكل</option>
+        <option value="in">دخل</option>
+        <option value="out">مصاريف</option>
+      </select>
+      <select id="txFilterCat"><option value="all">كل التصنيفات</option></select>
+    </div>
+    <div id="txList" class="list"></div>
+  </section>
+
+  <!-- Debts -->
+  <section id="view-debts" class="view">
+    <div class="seg">
+      <button id="segLent" class="seg-btn active">مستلفين مني</button>
+      <button id="segOwed" class="seg-btn">عليا ديون</button>
+    </div>
+    <div id="debtList" class="list"></div>
+    <button id="addDebtBtn" class="primary-btn">＋ إضافة</button>
+  </section>
+
+  <!-- Insights -->
+  <section id="view-insights" class="view">
+    <h3 class="sec-title">مصاريفك بتروح فين؟</h3>
+    <div class="card"><div id="donutWrap"></div><div id="donutLegend" class="legend"></div></div>
+    <h3 class="sec-title">الدخل والمصاريف — آخر 6 شهور</h3>
+    <div class="card"><div id="barsWrap"></div></div>
+    <h3 class="sec-title">مقارنة بالشهر اللي فات</h3>
+    <div class="card" id="compareCard"></div>
+    <h3 class="sec-title">الميزانيات الشهرية</h3>
+    <div class="card"><div id="budgetList"></div>
+      <button id="addBudgetBtn" class="ghost-btn">＋ ميزانية لتصنيف</button>
+    </div>
+  </section>
+
+  <!-- More -->
+  <section id="view-more" class="view">
+    <h3 class="sec-title">حركات متكررة</h3>
+    <div class="card"><div id="recList"></div>
+      <button id="addRecBtn" class="ghost-btn">＋ حركة متكررة (قبض / إيجار / اشتراك)</button>
+    </div>
+    <h3 class="sec-title">الإعدادات</h3>
+    <div class="card settings">
+      <label>العملة
+        <select id="setCurrency">
+          <option value="EGP">جنيه مصري (ج.م)</option>
+          <option value="USD">دولار ($)</option>
+          <option value="EUR">يورو (€)</option>
+          <option value="SAR">ريال سعودي (ر.س)</option>
+          <option value="AED">درهم إماراتي (د.إ)</option>
+        </select>
+      </label>
+      <label>رصيد البداية
+        <input id="setStart" type="number" inputmode="decimal" step="any">
+      </label>
+      <button id="saveSettings" class="primary-btn">حفظ الإعدادات</button>
+    </div>
+    <h3 class="sec-title">بياناتك</h3>
+    <div class="card settings">
+      <button id="exportCsv" class="ghost-btn">تصدير الحركات CSV</button>
+      <button id="exportJson" class="ghost-btn">نسخة احتياطية JSON</button>
+      <label class="ghost-btn file-label">استيراد نسخة احتياطية
+        <input id="importJson" type="file" accept="application/json" hidden>
+      </label>
+      <button id="resetData" class="danger-btn">مسح كل البيانات</button>
+      <p class="hint">بياناتك محفوظة على جهازك بس. خد نسخة احتياطية كل فترة.</p>
+    </div>
+    <div class="about">
+      <svg class="logo small" viewBox="0 0 1000 1000" aria-hidden="true"><circle cx="500" cy="500" r="430" fill="#14264C"/><g transform="translate(215,255) scale(0.57)"><path d="M180 760 L180 240 L500 540 L820 240 L820 760 L700 760 L700 480 L500 660 L300 480 L300 760 Z" fill="#F6F1E7"/><path d="M458 452 L458 588 L578 520 Z" fill="#14B8A6"/></g></svg>
+      <span>مدير مالي · Mohamed Abdellnaser<br>AI Video Ads · Apps &amp; Websites</span>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button data-view="home" class="nav-btn active"><span>🏠</span>الرئيسية</button>
+  <button data-view="tx" class="nav-btn"><span>🧾</span>الحركات</button>
+  <button data-view="debts" class="nav-btn"><span>🤝</span>الديون</button>
+  <button data-view="insights" class="nav-btn"><span>📊</span>تحليلات</button>
+  <button data-view="more" class="nav-btn"><span>⚙️</span>المزيد</button>
+</nav>
+
+<button id="fab" aria-label="إضافة حركة">＋</button>
+
+<!-- Transaction sheet -->
+<div id="txSheet" class="sheet-backdrop" hidden>
+  <div class="sheet">
+    <div class="sheet-head"><b id="txSheetTitle">حركة جديدة</b><button class="icon-btn" data-close>✕</button></div>
+    <div class="seg">
+      <button id="txTypeOut" class="seg-btn active">مصروف</button>
+      <button id="txTypeIn" class="seg-btn">دخل</button>
+    </div>
+    <input id="txAmount" class="amount-input" type="number" inputmode="decimal" step="any" placeholder="0">
+    <div id="txCats" class="chips"></div>
+    <div class="row2">
+      <input id="txDate" type="date">
+      <select id="txMethod">
+        <option>كاش</option><option>كارت</option><option>محفظة</option><option>تحويل</option>
+      </select>
+    </div>
+    <input id="txNote" type="text" placeholder="ملحوظة (اختياري)">
+    <button id="txSave" class="primary-btn">حفظ</button>
+    <button id="txDelete" class="danger-btn" hidden>حذف الحركة</button>
+  </div>
+</div>
+
+<!-- Debt sheet -->
+<div id="debtSheet" class="sheet-backdrop" hidden>
+  <div class="sheet">
+    <div class="sheet-head"><b id="debtSheetTitle">سلفة جديدة</b><button class="icon-btn" data-close>✕</button></div>
+    <div class="seg">
+      <button id="debtDirLent" class="seg-btn active">سلّفت حد</button>
+      <button id="debtDirOwed" class="seg-btn">استلفت من حد</button>
+    </div>
+    <input id="debtPerson" type="text" placeholder="اسم الشخص">
+    <input id="debtAmount" class="amount-input" type="number" inputmode="decimal" step="any" placeholder="المبلغ">
+    <div class="row2">
+      <label class="fld">التاريخ<input id="debtDate" type="date"></label>
+      <label class="fld">معاد السداد<input id="debtDue" type="date"></label>
+    </div>
+    <input id="debtNote" type="text" placeholder="ملحوظة (اختياري)">
+    <label class="check"><input id="debtLinked" type="checkbox" checked> تأثر على الرصيد (تتسجل كحركة)</label>
+    <button id="debtSave" class="primary-btn">حفظ</button>
+    <div id="repayBox" hidden>
+      <h4>السدادات</h4>
+      <div id="repayList" class="list"></div>
+      <div class="row2">
+        <input id="repayAmount" type="number" inputmode="decimal" step="any" placeholder="مبلغ السداد">
+        <input id="repayDate" type="date">
+      </div>
+      <button id="repayAdd" class="ghost-btn">＋ تسجيل سداد</button>
+      <button id="debtDelete" class="danger-btn">حذف السلفة</button>
+    </div>
+  </div>
+</div>
+
+<!-- Budget sheet -->
+<div id="budgetSheet" class="sheet-backdrop" hidden>
+  <div class="sheet">
+    <div class="sheet-head"><b>ميزانية شهرية</b><button class="icon-btn" data-close>✕</button></div>
+    <select id="budgetCat"></select>
+    <input id="budgetAmount" class="amount-input" type="number" inputmode="decimal" step="any" placeholder="الحد الشهري">
+    <button id="budgetSave" class="primary-btn">حفظ</button>
+  </div>
+</div>
+
+<!-- Recurring sheet -->
+<div id="recSheet" class="sheet-backdrop" hidden>
+  <div class="sheet">
+    <div class="sheet-head"><b>حركة متكررة</b><button class="icon-btn" data-close>✕</button></div>
+    <div class="seg">
+      <button id="recTypeIn" class="seg-btn active">دخل (قبض)</button>
+      <button id="recTypeOut" class="seg-btn">مصروف</button>
+    </div>
+    <input id="recAmount" class="amount-input" type="number" inputmode="decimal" step="any" placeholder="المبلغ">
+    <div id="recCats" class="chips"></div>
+    <label class="fld">يوم الشهر<input id="recDay" type="number" min="1" max="31" value="1"></label>
+    <input id="recNote" type="text" placeholder="ملحوظة (مثال: قبض الشغل)">
+    <button id="recSave" class="primary-btn">حفظ</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
