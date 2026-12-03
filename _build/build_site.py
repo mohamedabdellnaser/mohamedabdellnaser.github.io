@@ -172,7 +172,7 @@ def head(t, title, desc, page):
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=7">
+<link rel="stylesheet" href="assets/site.css?v=8">
 <script>try{{var m=localStorage.getItem('theme');if(m)document.documentElement.dataset.theme=m}}catch(e){{}}</script>
 </head>
 <body>
@@ -188,7 +188,7 @@ def header(t, page):
     other = t['other'] if page == 'index' else t['other_apps']
     return f'''<header class="site-head">
   <div class="wrap head-row">
-    <a class="brand" href="{t['home']}"><span class="mark" aria-hidden="true">MA</span><span>Mohamed Abdellnaser</span></a>
+    <a class="brand" href="{t['home']}"><img class="mark-img" src="assets/logo-badge.svg" alt="" width="34" height="34"><span>Mohamed Abdellnaser</span></a>
     <nav class="nav" aria-label="{'أقسام الموقع' if t['lang'] == 'ar' else 'Site sections'}">{links}</nav>
     <div class="head-tools">
       <a class="lang" href="{other}" lang="{'en' if t['lang'] == 'ar' else 'ar'}">{e(t['other_label'])}</a>
