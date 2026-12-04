@@ -1,8 +1,8 @@
 {
  "version": 1,
- "updatedAt": "2026-12-03T22:42:32+02:00",
+ "updatedAt": "2026-12-04T08:08:00+02:00",
  "egyptianLeague": {
-  "note": "الدوري متوقف بعد الجولة 9 — الجولة 10 من 8 لـ10 ديسمبر 2026",
+  "note": "الدوري متوقف بعد الجولة 9 — الجولة 10 من الثلاثاء 8 لـالخميس 10 ديسمبر 2026 على قنوات ON Sport",
   "standings": [
    {
     "pos": 1,
@@ -274,26 +274,99 @@
   ],
   "fixtures": [
    {
+    "date": "2026-12-08",
+    "time": "17:00",
+    "home": "طلائع الجيش",
+    "away": "وادي دجلة",
+    "channel": "ON Sport",
+    "venue": "استاد جهاز الرياضة",
+    "status": "scheduled"
+   },
+   {
+    "date": "2026-12-08",
+    "time": "17:00",
+    "home": "البنك الأهلي",
+    "away": "الجونة",
+    "channel": "ON Sport",
+    "venue": "استاد السويس",
+    "status": "scheduled"
+   },
+   {
+    "date": "2026-12-08",
+    "time": "20:00",
+    "home": "الاتحاد السكندري",
+    "away": "إنبي",
+    "channel": "ON Sport",
+    "venue": "استاد الإسكندرية",
+    "status": "scheduled"
+   },
+   {
+    "date": "2026-12-08",
+    "time": "20:00",
+    "home": "سيراميكا كليوباترا",
+    "away": "المقاولون العرب",
+    "channel": "ON Sport",
+    "venue": "استاد برج العرب",
+    "status": "scheduled"
+   },
+   {
+    "date": "2026-12-09",
+    "time": "17:00",
+    "home": "بتروجت",
+    "away": "بيراميدز",
+    "channel": "ON Sport",
+    "venue": "استاد السويس",
+    "status": "scheduled"
+   },
+   {
+    "date": "2026-12-09",
+    "time": "20:00",
+    "home": "مودرن سبورت",
+    "away": "القناة",
+    "channel": "ON Sport",
+    "venue": "استاد السلام",
+    "status": "scheduled"
+   },
+   {
+    "date": "2026-12-09",
+    "time": "20:00",
+    "home": "الزمالك",
+    "away": "المصري",
+    "channel": "ON Sport",
+    "venue": "استاد برج العرب",
+    "status": "scheduled"
+   },
+   {
+    "date": "2026-12-10",
+    "time": "17:00",
+    "home": "بترول أسيوط",
+    "away": "زد",
+    "channel": "ON Sport",
+    "venue": "استاد برج العرب",
+    "status": "scheduled"
+   },
+   {
+    "date": "2026-12-10",
+    "time": "20:00",
+    "home": "أبو قير للأسمدة",
+    "away": "سموحة",
+    "channel": "ON Sport",
+    "venue": "استاد الإسكندرية",
+    "status": "scheduled"
+   },
+   {
     "date": "2026-12-10",
     "time": "20:00",
     "home": "غزل المحلة",
     "away": "الأهلي",
     "channel": "ON Sport",
-    "status": "scheduled"
-   },
-   {
-    "date": null,
-    "dateNote": "بين 8 و10 ديسمبر",
-    "time": null,
-    "home": "الزمالك",
-    "away": "المصري",
-    "channel": "ON Sport",
+    "venue": "استاد غزل المحلة",
     "status": "scheduled"
    }
   ]
  },
  "capitalCup": {
-  "note": "كأس عاصمة مصر — 4 مجموعات، الأول والتاني من كل مجموعة لربع النهائي (ذهاب وإياب). الترتيب بعد اكتمال الجولة الثالثة يوم الخميس 3 ديسمبر 2026.",
+  "note": "كأس عاصمة مصر — 4 مجموعات، الأول والتاني من كل مجموعة لربع النهائي (ذهاب وإياب). الترتيب بعد اكتمال الجولة الثالثة يوم الخميس 3 ديسمبر 2026، ومواعيد الجولة الرابعة لسه ما اتعلنتش رسميًا.",
   "groups": [
    {
     "name": "المجموعة 1",
@@ -637,24 +710,140 @@
  },
  "channels": [
   {
-   "date": "2026-12-03",
-   "homeId": 367,
-   "awayId": 370,
+   "date": "2026-12-04",
+   "homeId": 7501,
+   "awayId": 8392,
+   "channel": "beIN Sports 2",
+   "commentator": "خليل البلوشي"
+  },
+  {
+   "date": "2026-12-04",
+   "homeId": 817,
+   "awayId": 22022,
+   "channel": "Thmanyah 1",
+   "commentator": "مدحت شلبي"
+  },
+  {
+   "date": "2026-12-04",
+   "homeId": 21829,
+   "awayId": 2276,
+   "channel": "Thmanyah 1",
+   "commentator": "راشد الدوسري"
+  },
+  {
+   "date": "2026-12-04",
+   "homeId": 8346,
+   "awayId": 21446,
+   "channel": "Thmanyah 2",
+   "commentator": "سعد يحيى"
+  },
+  {
+   "date": "2026-12-04",
+   "homeId": 179,
+   "awayId": 160,
    "channel": "beIN Sports 1",
-   "commentator": "أحمد البلوشي"
+   "commentator": "حسن العيدروس"
   },
   {
-   "date": "2026-12-03",
-   "homeId": 111,
-   "awayId": 3997,
-   "channel": "MBC Action",
-   "commentator": "غازي العمري"
+   "date": "2026-12-04",
+   "homeId": 96,
+   "awayId": 88,
+   "channel": "beIN Sports 3",
+   "commentator": "عبدالله الغامدي"
   },
   {
-   "date": "2026-12-03",
-   "homeId": 929,
-   "awayId": 131746,
-   "channel": "Thmanyah"
+   "date": "2026-12-04",
+   "homeId": 107,
+   "awayId": 104,
+   "channel": "stc tv",
+   "commentator": "عيسى الحربي"
+  },
+  {
+   "date": "2026-12-04",
+   "homeId": 132,
+   "awayId": 3307,
+   "channel": "MBC Shahid Sports",
+   "commentator": "محمد حسين"
+  },
+  {
+   "date": "2026-12-05",
+   "homeId": 363,
+   "awayId": 364,
+   "channel": "beIN Sports 1"
+  },
+  {
+   "date": "2026-12-05",
+   "homeId": 337,
+   "awayId": 382,
+   "channel": "beIN Sports",
+   "note": "القناة بالضبط لسه ما اتعلنتش"
+  },
+  {
+   "date": "2026-12-05",
+   "homeId": 360,
+   "awayId": 388,
+   "channel": "beIN Sports",
+   "note": "القناة بالضبط لسه ما اتعلنتش"
+  },
+  {
+   "date": "2026-12-05",
+   "homeId": 83,
+   "awayId": 85,
+   "channel": "beIN Sports 3"
+  },
+  {
+   "date": "2026-12-05",
+   "homeId": 102,
+   "awayId": 89,
+   "channel": "beIN Sports",
+   "note": "القناة بالضبط لسه ما اتعلنتش"
+  },
+  {
+   "date": "2026-12-05",
+   "homeId": 114,
+   "awayId": 113,
+   "channel": "stc tv"
+  },
+  {
+   "date": "2026-12-05",
+   "homeId": 4057,
+   "awayId": 110,
+   "channel": "stc tv"
+  },
+  {
+   "date": "2026-12-06",
+   "homeId": 367,
+   "awayId": 359,
+   "channel": "beIN Sports",
+   "note": "القناة بالضبط لسه ما اتعلنتش"
+  },
+  {
+   "date": "2026-12-06",
+   "homeId": 361,
+   "awayId": 366,
+   "channel": "beIN Sports",
+   "note": "القناة بالضبط لسه ما اتعلنتش"
+  },
+  {
+   "date": "2026-12-06",
+   "homeId": 93,
+   "awayId": 86,
+   "channel": "beIN Sports",
+   "note": "القناة بالضبط لسه ما اتعلنتش"
+  },
+  {
+   "date": "2026-12-06",
+   "homeId": 1068,
+   "awayId": 244,
+   "channel": "beIN Sports",
+   "note": "القناة بالضبط لسه ما اتعلنتش"
+  },
+  {
+   "date": "2026-12-06",
+   "homeId": 18822,
+   "awayId": 20220,
+   "channel": "beIN Sports",
+   "note": "القناة بالضبط لسه ما اتعلنتش"
   },
   {
    "date": "2026-12-06",
@@ -662,6 +851,18 @@
    "awayId": 10207,
    "channel": "beIN Sports",
    "note": "القناة بالضبط لسه ما اتعلنتش"
+  },
+  {
+   "date": "2026-12-06",
+   "homeId": 103,
+   "awayId": 115,
+   "channel": "stc tv"
+  },
+  {
+   "date": "2026-12-06",
+   "homeId": 133,
+   "awayId": 124,
+   "channel": "MBC Shahid Sports"
   }
  ],
  "ahly": {
