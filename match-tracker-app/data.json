@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-05T08:06:29+02:00",
+ "updatedAt": "2026-12-06T08:07:21+02:00",
  "egyptianLeague": {
   "note": "الدوري متوقف بعد الجولة 9 — الجولة 10 من الثلاثاء 8 لـالخميس 10 ديسمبر 2026 على قنوات ON Sport",
   "standings": [
@@ -366,7 +366,7 @@
   ]
  },
  "capitalCup": {
-  "note": "كأس عاصمة مصر — 4 مجموعات، الأول والتاني من كل مجموعة لربع النهائي (ذهاب وإياب). الترتيب بعد اكتمال الجولة الثالثة يوم الخميس 3 ديسمبر 2026، ومواعيد الجولة الرابعة لسه ما اتعلنتش رسميًا.",
+  "note": "كأس عاصمة مصر — 4 مجموعات، الأول والتاني من كل مجموعة لربع النهائي (ذهاب وإياب). الترتيب بعد اكتمال الجولة الثالثة يوم الخميس 3 ديسمبر 2026، والجولة الرابعة من الثلاثاء 12 لـالخميس 14 يناير 2027 على ON Sport (الملاعب لسه ما اتعلنتش).",
   "groups": [
    {
     "name": "المجموعة 1",
@@ -629,7 +629,80 @@
     ]
    }
   ],
-  "fixtures": [],
+  "fixtures": [
+   {
+    "date": "2027-01-12",
+    "time": "17:00",
+    "home": "البنك الأهلي",
+    "away": "بيراميدز",
+    "channel": "ON Sport",
+    "status": "scheduled",
+    "group": "المجموعة 2"
+   },
+   {
+    "date": "2027-01-12",
+    "time": "20:00",
+    "home": "الزمالك",
+    "away": "الاتحاد السكندري",
+    "channel": "ON Sport",
+    "status": "scheduled",
+    "group": "المجموعة 1"
+   },
+   {
+    "date": "2027-01-12",
+    "time": "20:00",
+    "home": "سموحة",
+    "away": "القناة",
+    "channel": "ON Sport",
+    "status": "scheduled",
+    "group": "المجموعة 2"
+   },
+   {
+    "date": "2027-01-13",
+    "time": "17:00",
+    "home": "الجونة",
+    "away": "بترول أسيوط",
+    "channel": "ON Sport",
+    "status": "scheduled",
+    "group": "المجموعة 3"
+   },
+   {
+    "date": "2027-01-13",
+    "time": "20:00",
+    "home": "الشرقية إنبي",
+    "away": "الأهلي",
+    "channel": "ON Sport",
+    "status": "scheduled",
+    "group": "المجموعة 3"
+   },
+   {
+    "date": "2027-01-14",
+    "time": "17:00",
+    "home": "أبو قير للأسمدة",
+    "away": "المصري",
+    "channel": "ON Sport",
+    "status": "scheduled",
+    "group": "المجموعة 4"
+   },
+   {
+    "date": "2027-01-14",
+    "time": "20:00",
+    "home": "وادي دجلة",
+    "away": "طلائع الجيش",
+    "channel": "ON Sport",
+    "status": "scheduled",
+    "group": "المجموعة 1"
+   },
+   {
+    "date": "2027-01-14",
+    "time": "20:00",
+    "home": "غزل المحلة",
+    "away": "بتروجت",
+    "channel": "ON Sport",
+    "status": "scheduled",
+    "group": "المجموعة 4"
+   }
+  ],
   "results": [
    {
     "date": "2026-12-01",
@@ -710,236 +783,11 @@
  },
  "channels": [
   {
-   "date": "2026-12-05",
-   "homeId": 363,
-   "awayId": 364,
-   "channel": "beIN Sports 1",
-   "commentator": "حفيظ دراجي"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 360,
-   "awayId": 388,
-   "channel": "beIN Sports 1",
-   "commentator": "علي سعيد الكعبي"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 362,
-   "awayId": 384,
-   "channel": "beIN Sports 3",
-   "commentator": "منتصر الأزهري"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 357,
-   "awayId": 373,
-   "channel": "beIN Sports 5",
-   "commentator": "محمد بركات"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 349,
-   "awayId": 306,
-   "channel": "beIN Sports 6",
-   "commentator": "محمد نضال"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 393,
-   "awayId": 331,
-   "channel": "beIN Sports 1",
-   "commentator": "عامر الخوذيري"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 337,
-   "awayId": 382,
-   "channel": "beIN Sports 1",
-   "commentator": "خليل البلوشي"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 83,
-   "awayId": 85,
-   "channel": "beIN Sports 3",
-   "commentator": "أحمد البلوشي"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 102,
-   "awayId": 89,
-   "channel": "beIN Sports 3",
-   "commentator": "حسن العيدروس"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 87,
-   "awayId": 90,
-   "channel": "beIN Sports 4",
-   "commentator": "محمد السعدي"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 101,
-   "awayId": 1538,
-   "channel": "beIN XTRA 1",
-   "commentator": "بكر علوان"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 114,
-   "awayId": 113,
-   "channel": "stc tv",
-   "commentator": "فيصل الهندي"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 4057,
-   "awayId": 110,
-   "channel": "stc tv",
-   "commentator": "محمد الشامسي"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 4007,
-   "awayId": 2572,
-   "channel": "stc tv"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 166,
-   "awayId": 172,
-   "channel": "beIN Sports 8",
-   "commentator": "عبدالله الغامدي"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 175,
-   "awayId": 3236,
-   "channel": "beIN Sports 8",
-   "commentator": "أحمد سوكو"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 174,
-   "awayId": 7868,
-   "channel": "beIN Sports 6",
+   "date": "2026-12-06",
+   "homeId": 22425,
+   "awayId": 7517,
+   "channel": "beIN Sports 2",
    "commentator": "محمد المبروكي"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 6851,
-   "awayId": 2697,
-   "channel": "beIN Sports 4",
-   "commentator": "أحمد عبده"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 180,
-   "awayId": 273,
-   "channel": "beIN Sports 5",
-   "commentator": "جواد بدة"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 131,
-   "awayId": 268,
-   "channel": "MBC Shahid Sports",
-   "commentator": "فهد الدريبي"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 3841,
-   "awayId": 122,
-   "channel": "MBC Shahid Sports"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 126,
-   "awayId": 7911,
-   "channel": "MBC Shahid Sports"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 11420,
-   "awayId": 2950,
-   "channel": "MBC Shahid Sports"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 598,
-   "awayId": 127,
-   "channel": "MBC Shahid Sports"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 125,
-   "awayId": 137,
-   "channel": "MBC Shahid Sports"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 21827,
-   "awayId": 13033,
-   "channel": "Thmanyah 1",
-   "commentator": "راشد الدوسري"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 21965,
-   "awayId": 21964,
-   "channel": "Thmanyah 1",
-   "commentator": "ماهر المصطفى"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 7085,
-   "awayId": 19221,
-   "channel": "beIN Sports 2",
-   "commentator": "جواد بدة"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 18816,
-   "awayId": 19223,
-   "channel": "beIN Sports 2",
-   "commentator": "عصام الشوالي"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 132912,
-   "awayId": 18832,
-   "channel": "beIN Sports 2",
-   "commentator": "محمد بركات"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 131549,
-   "awayId": 20853,
-   "channel": "beIN Sports 9",
-   "commentator": "محمد المبروكي"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 8062,
-   "awayId": 22429,
-   "channel": "beIN XTRA 1",
-   "commentator": "أحمد سوكو"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 19159,
-   "awayId": 8618,
-   "channel": "beIN Sports 9",
-   "commentator": "أحمد عبده"
-  },
-  {
-   "date": "2026-12-05",
-   "homeId": 18827,
-   "awayId": 21801,
-   "channel": "beIN Sports 9",
-   "commentator": "نوفل باشي"
   },
   {
    "date": "2026-12-06",
@@ -950,9 +798,17 @@
   },
   {
    "date": "2026-12-06",
+   "homeId": 21800,
+   "awayId": 8380,
+   "channel": "beIN Sports 8",
+   "commentator": "عصام الشوالي"
+  },
+  {
+   "date": "2026-12-06",
    "homeId": 18822,
    "awayId": 20220,
-   "channel": "beIN Sports 7"
+   "channel": "beIN Sports 7",
+   "commentator": "أحمد عبده"
   },
   {
    "date": "2026-12-06",
@@ -964,123 +820,134 @@
    "date": "2026-12-06",
    "homeId": 132911,
    "awayId": 19414,
-   "channel": "beIN XTRA 3"
+   "channel": "beIN XTRA 3",
+   "commentator": "محمد بركات"
   },
   {
    "date": "2026-12-06",
    "homeId": 20219,
    "awayId": 8377,
-   "channel": "beIN Sports 2"
-  },
-  {
-   "date": "2026-12-06",
-   "homeId": 367,
-   "awayId": 359,
-   "channel": "beIN Sports 1"
+   "channel": "beIN Sports 2",
+   "commentator": "جواد بدة"
   },
   {
    "date": "2026-12-06",
    "homeId": 361,
    "awayId": 366,
-   "channel": "beIN Sports 1"
+   "channel": "beIN Sports 1",
+   "commentator": "عامر الخوذيري"
   },
   {
    "date": "2026-12-06",
    "homeId": 368,
    "awayId": 370,
-   "channel": "beIN Sports 5"
+   "channel": "beIN Sports 5",
+   "commentator": "محمد السعدي"
   },
   {
    "date": "2026-12-06",
-   "homeId": 93,
-   "awayId": 86,
-   "channel": "beIN Sports",
-   "note": "القناة بالضبط لسه ما اتعلنتش"
-  },
-  {
-   "date": "2026-12-06",
-   "homeId": 1068,
-   "awayId": 244,
-   "channel": "beIN Sports 1"
+   "homeId": 367,
+   "awayId": 359,
+   "channel": "beIN Sports 1",
+   "commentator": "حسن العيدروس"
   },
   {
    "date": "2026-12-06",
    "homeId": 97,
    "awayId": 3751,
-   "channel": "beIN Sports 4"
+   "channel": "beIN Sports 4",
+   "commentator": "محمد نضال"
+  },
+  {
+   "date": "2026-12-06",
+   "homeId": 93,
+   "awayId": 86,
+   "channel": "beIN Sports 3",
+   "commentator": "حفيظ دراجي"
   },
   {
    "date": "2026-12-06",
    "homeId": 2922,
    "awayId": 94,
-   "channel": "beIN Sports 4"
+   "channel": "beIN Sports 4",
+   "commentator": "محمد المبروكي"
   },
   {
    "date": "2026-12-06",
-   "homeId": 103,
-   "awayId": 115,
-   "channel": "stc tv"
-  },
-  {
-   "date": "2026-12-06",
-   "homeId": 111,
-   "awayId": 118,
-   "channel": "stc tv"
-  },
-  {
-   "date": "2026-12-06",
-   "homeId": 112,
-   "awayId": 105,
-   "channel": "stc tv"
+   "homeId": 1068,
+   "awayId": 244,
+   "channel": "beIN Sports 1",
+   "commentator": "أحمد البلوشي"
   },
   {
    "date": "2026-12-06",
    "homeId": 3263,
    "awayId": 239,
-   "channel": "stc tv"
+   "channel": "stc tv",
+   "commentator": "فيصل الهندي"
+  },
+  {
+   "date": "2026-12-06",
+   "homeId": 112,
+   "awayId": 105,
+   "channel": "stc tv",
+   "commentator": "عامر عبدالله"
+  },
+  {
+   "date": "2026-12-06",
+   "homeId": 111,
+   "awayId": 118,
+   "channel": "stc tv",
+   "commentator": "عبدالله السعدي"
+  },
+  {
+   "date": "2026-12-06",
+   "homeId": 103,
+   "awayId": 115,
+   "channel": "stc tv",
+   "commentator": "فارس عوض"
   },
   {
    "date": "2026-12-06",
    "homeId": 133,
    "awayId": 124,
-   "channel": "MBC Shahid Sports"
+   "channel": "MBC Shahid Sports",
+   "commentator": "عصام عبده"
   },
   {
    "date": "2026-12-06",
    "homeId": 10388,
    "awayId": 134,
-   "channel": "MBC Shahid Sports"
+   "channel": "MBC Shahid Sports",
+   "commentator": "عبدالعزيز السبر"
   },
   {
    "date": "2026-12-06",
    "homeId": 170,
    "awayId": 167,
-   "channel": "beIN XTRA"
+   "channel": "beIN XTRA 1",
+   "commentator": "جواد بدة"
   },
   {
    "date": "2026-12-06",
    "homeId": 169,
    "awayId": 6997,
-   "channel": "beIN Sports 5"
+   "channel": "beIN Sports 5",
+   "commentator": "محمد نضال"
   },
   {
    "date": "2026-12-06",
    "homeId": 176,
    "awayId": 2502,
-   "channel": "beIN Sports English"
+   "channel": "beIN Sports 3",
+   "commentator": "نوفل باشي"
   },
   {
    "date": "2026-12-07",
-   "homeId": 243,
-   "awayId": 99,
-   "channel": "beIN Sports",
+   "homeId": 21833,
+   "awayId": 22028,
+   "channel": "Thmanyah",
    "note": "القناة بالضبط لسه ما اتعلنتش"
-  },
-  {
-   "date": "2026-12-07",
-   "homeId": 109,
-   "awayId": 2925,
-   "channel": "stc tv"
   },
   {
    "date": "2026-12-07",
@@ -1090,9 +957,78 @@
   },
   {
    "date": "2026-12-07",
-   "homeId": 21833,
-   "awayId": 22028,
-   "channel": "Thmanyah",
+   "homeId": 109,
+   "awayId": 2925,
+   "channel": "stc tv"
+  },
+  {
+   "date": "2026-12-07",
+   "homeId": 243,
+   "awayId": 99,
+   "channel": "beIN Sports",
+   "note": "القناة بالضبط لسه ما اتعلنتش"
+  },
+  {
+   "date": "2026-12-08",
+   "homeId": 510,
+   "awayId": 142,
+   "channel": "beIN Sports",
+   "note": "القناة بالضبط لسه ما اتعلنتش"
+  },
+  {
+   "date": "2026-12-08",
+   "homeId": 102,
+   "awayId": 21922,
+   "channel": "beIN Sports",
+   "note": "القناة بالضبط لسه ما اتعلنتش"
+  },
+  {
+   "date": "2026-12-08",
+   "homeId": 887,
+   "awayId": 432,
+   "channel": "beIN Sports",
+   "note": "القناة بالضبط لسه ما اتعلنتش"
+  },
+  {
+   "date": "2026-12-08",
+   "homeId": 104,
+   "awayId": 2250,
+   "channel": "beIN Sports",
+   "note": "القناة بالضبط لسه ما اتعلنتش"
+  },
+  {
+   "date": "2026-12-08",
+   "homeId": 362,
+   "awayId": 160,
+   "channel": "beIN Sports",
+   "note": "القناة بالضبط لسه ما اتعلنتش"
+  },
+  {
+   "date": "2026-12-08",
+   "homeId": 132,
+   "awayId": 494,
+   "channel": "beIN Sports",
+   "note": "القناة بالضبط لسه ما اتعلنتش"
+  },
+  {
+   "date": "2026-12-08",
+   "homeId": 83,
+   "awayId": 382,
+   "channel": "beIN Sports",
+   "note": "القناة بالضبط لسه ما اتعلنتش"
+  },
+  {
+   "date": "2026-12-08",
+   "homeId": 360,
+   "awayId": 11420,
+   "channel": "beIN Sports",
+   "note": "القناة بالضبط لسه ما اتعلنتش"
+  },
+  {
+   "date": "2026-12-08",
+   "homeId": 114,
+   "awayId": 570,
+   "channel": "beIN Sports",
    "note": "القناة بالضبط لسه ما اتعلنتش"
   }
  ],
