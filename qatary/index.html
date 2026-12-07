@@ -161,7 +161,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:Cairo,system-ui,sans-
  </div>
 </div>
 <div class="ov" id="ovNote"><div class="ovc"><h3>قبل ما تبدأ</h3><p>الأرقام تقديرية من الـ GPS. المحطة اللي بتظهر هي أقرب محطة جاية على الخط، وممكن القطر ما يقفش فيها. التنبيه مساعد وبس: ما تعتمدش عليه لوحده، وخلّي بالك من إعلانات القطر وسؤال الركاب.</p><p>لازم تسمح للتطبيق بالموقع الدقيق والإشعارات، وتشغّل GPS، وتسيب التطبيق شغال.</p><button class="cta" id="noteOk">تمام</button></div></div>
-<div class="ov" id="ovAbout"><div class="ovc about"><h3>عن قطاري</h3><div class="ver">الإصدار 1.1 · صُنع بواسطة محمد عبدالناصر · بيانات الشبكة: ديسمبر 2026</div><p>قطاري رفيقك في قطارات مصر: اختر محطة النزول، وسيتتبع التطبيق موقعك ويُسقطه على خط السكة الحديد ليحسب المسافة والوقت المتبقيين، ويرنّ منبهًا قبل وصولك.</p><div class="honest">يعمل دون إنترنت أثناء الرحلة — يعتمد على GPS هاتفك، والأرقام تقديرية. المنبه مساعد فقط ولا يغني عن متابعة إعلانات القطار. الموقع بيتحسب على الموبايل ومش بيتبعت لأي حد.</div><p>بيانات الخطوط والمحطات من OpenStreetMap (openstreetmap.org/copyright)، مرخّصة بـ ODbL، ومضمّنة داخل التطبيق. بعض المحطات الصغيرة قد لا تكون مسجلة، وبعض المواقع تقريبية.</p><p>للتواصل والملاحظات: <a href="mailto:mohamedabdellnaser1@gmail.com">mohamedabdellnaser1@gmail.com</a></p><button class="cta" id="aboutOk">تمام</button></div></div>
+<div class="ov" id="ovAbout"><div class="ovc about"><h3>عن قطاري</h3><div class="ver">الإصدار 1.2 · صُنع بواسطة محمد عبدالناصر · بيانات الشبكة: ديسمبر 2026</div><p>قطاري رفيقك في قطارات مصر: اختر محطة النزول، وسيتتبع التطبيق موقعك ويُسقطه على خط السكة الحديد ليحسب المسافة والوقت المتبقيين، ويرنّ منبهًا قبل وصولك.</p><div class="honest">يعمل دون إنترنت أثناء الرحلة — يعتمد على GPS هاتفك، والأرقام تقديرية. المنبه مساعد فقط ولا يغني عن متابعة إعلانات القطار. الموقع بيتحسب على الموبايل ومش بيتبعت لأي حد.</div><p>بيانات الخطوط والمحطات من OpenStreetMap (openstreetmap.org/copyright)، مرخّصة بـ ODbL، ومضمّنة داخل التطبيق. بعض المحطات الصغيرة قد لا تكون مسجلة، وبعض المواقع تقريبية.</p><p>للتواصل والملاحظات: <a href="mailto:mohamedabdellnaser1@gmail.com">mohamedabdellnaser1@gmail.com</a></p><button class="cta" id="aboutOk">تمام</button></div></div>
 <div class="ov" id="ovArrive"><div class="ovc" style="text-align:center"><div class="big">🚉✨</div><h3 id="arH">وصلت</h3>
  <div style="display:flex;gap:10px;margin:12px 0"><div class="stat" style="flex:1"><div class="k">وقت الوصول</div><div class="v" id="arT">—</div></div><div class="stat" style="flex:1"><div class="k">مدة الرحلة</div><div class="v" id="arD">—</div></div></div>
  <p id="arP"></p><div class="sig" style="padding:2px 0 8px">صُنع بواسطة محمد عبدالناصر</div>
@@ -253,7 +253,9 @@ function update(){
   if(sheetState===1&&Math.random()<.2)renderRoute();
   dirty=true}
 const CLOSE=['الحمد لله على السلامة، وسفر سعيد، وشكراً إنك استخدمت قطاري'];
-function doArrive(passed){if(arrived||destId==null)return;arrived=true;al.fired=true;const s=S[destId];
+let passedArr=false;
+function doArrive(passed){if(arrived||destId==null)return;arrived=true;passedArr=!!passed;al.fired=true;const s=S[destId];
+  $('arNew').textContent=passed?'اختار محطة تانية':'رحلة جديدة';
   const tm=new Date().toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
   const dur=tripT0?Math.max(1,Math.round((Date.now()-tripT0)/60000)):null;
   const ds=dur==null?'':dur<60?nf(dur)+' دقيقة':nf(Math.floor(dur/60))+' ساعة'+(dur%60?' و'+nf(dur%60)+' دقيقة':'');
@@ -275,7 +277,8 @@ function endTrip(){
   $('ovArrive').classList.remove('show');$('ovAlarm').classList.remove('show');$('ovEnd').classList.remove('show');
   setSheet(0);openSetup();dirty=true}
 $('arOk').onclick=endTrip;
-$('arNew').onclick=endTrip;
+$('arNew').onclick=()=>{if(passedArr){$('ovArrive').classList.remove('show');arrived=false;arrCnt=0;minRem=1e9;passedArr=false;openSetup()}else endTrip()};
+window.__nativeStopped=()=>{if(mode==='live')endTrip()};
 $('endBtn').onclick=()=>$('ovEnd').classList.add('show');
 $('endNo').onclick=()=>$('ovEnd').classList.remove('show');
 $('endYes').onclick=endTrip;
