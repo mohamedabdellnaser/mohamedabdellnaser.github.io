@@ -142,6 +142,16 @@
     cache[key] = out;
     return out;
   };
+  /* One row per day of a Gregorian month: { date, hijri, times } for the selected city/method */
+  P.monthTable = function (y, m) {
+    const rows = [];
+    const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    for (let d = 1; d <= last; d++) {
+      const date = IC.D.make(y, m, d);
+      rows.push({ date, hijri: IC.H.fromG(date), times: P.times(date) });
+    }
+    return rows;
+  };
   /* Next and previous prayer relative to now */
   P.next = function (now) {
     now = now || new Date();
