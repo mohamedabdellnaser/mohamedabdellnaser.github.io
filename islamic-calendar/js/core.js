@@ -14,9 +14,15 @@ window.IC = window.IC || {};
     notif: {
       enabled: true, sound: true,
       prayers: { fajr: true, sunrise: false, dhuhr: true, asr: true, maghrib: true, isha: true },
+      /* Per-prayer sound at the prayer time: 'adhan' (full call), 'chime' (short tone) or 'off' */
+      prayerSound: { fajr: 'adhan', sunrise: 'chime', dhuhr: 'adhan', asr: 'adhan', maghrib: 'adhan', isha: 'adhan' },
+      adhanVoice: 'adhan1',
       before: 10, atTime: true,
-      azkarM: true, azkarMTime: '06:30', azkarE: true, azkarETime: '17:00',
+      /* Azkar reminders: mode 'fajr'/'asr' = minutes after that prayer; mode 'time' = fixed clock time */
+      azkarM: true, azkarMMode: 'fajr', azkarMOffset: 30, azkarMTime: '06:30',
+      azkarE: true, azkarEMode: 'asr', azkarEOffset: 30, azkarETime: '17:00',
       whiteDays: true, monThu: true, arafah: true, ashura: true, events: true, ramadan: true,
+      eidFitr: true, eidAdha: true, eventLead: 1,
       suhoor: true, suhoorBefore: 45, iftar: true, dayTime: '20:00'
     },
     tasbih: { phrase: 0, custom: '', target: 33, count: 0, total: 0, vibrate: true, rounds: 0 },
@@ -75,6 +81,11 @@ window.IC = window.IC || {};
     ok() { return storageOk; }
   };
   load();
+  /* Migration: users who had customised a fixed azkar clock time keep it (new default is prayer-relative) */
+  if (mem.notif && typeof mem.notif === 'object') {
+    if (mem.notif.azkarMMode === undefined && mem.notif.azkarMTime && mem.notif.azkarMTime !== '06:30') mem.notif.azkarMMode = 'time';
+    if (mem.notif.azkarEMode === undefined && mem.notif.azkarETime && mem.notif.azkarETime !== '17:00') mem.notif.azkarEMode = 'time';
+  }
 
   /* ---------- Language & numbers ---------- */
   IC.lang = () => IC.S.get('lang');

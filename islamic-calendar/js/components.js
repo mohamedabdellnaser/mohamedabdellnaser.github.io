@@ -106,43 +106,70 @@
       if (m) IC.S.set('method', m);
       IC.S.set('asr', IC.P.HANAFI_COUNTRIES.includes(c.cc) ? 'hanafi' : 'shafi');
     }
-    if (!silent) IC.toast(L('تم اختيار ', 'Location set: ') + IC.cityName(c));
+    if (!silent) {
+      /* Confirm with the new city's actual times, so a location
+         change is visibly reflected in the prayer times. */
+      let extra = '';
+      try {
+        const t = IC.P.times(IC.today());
+        if (t.fajr && t.maghrib) extra = ' · ' + L('الفجر ', 'Fajr ') + IC.fmtTime(t.fajr) + ' · ' + L('المغرب ', 'Maghrib ') + IC.fmtTime(t.maghrib);
+      } catch (e) { /* times unavailable; city name alone is fine */ }
+      IC.toast(L('تم اختيار ', 'Location set: ') + IC.cityName(c) + extra, 4200);
+    }
     IC.refresh();
   };
+  /* Fresh position: native plugin inside the Android app (the
+     WebView geolocation returned stale fixes on some devices),
+     navigator.geolocation on the web. Always a fresh fix. */
+  function getPosition() {
+    if (IC.Notify.native && window.Capacitor && window.Capacitor.nativePromise) {
+      return window.Capacitor.nativePromise('Location', 'getCurrentPosition', { timeout: 15000 })
+        .then(r => ({ lat: r.latitude, lng: r.longitude, acc: r.accuracy }))
+        .catch(e => { throw { code: e && e.code === 'denied' ? 1 : 2 }; });
+    }
+    return new Promise((resolve, reject) => {
+      if (!navigator.geolocation) { reject({ code: 0 }); return; }
+      navigator.geolocation.getCurrentPosition(
+        pos => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy }),
+        err => reject(err),
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+    });
+  }
   C.locate = function (done, silent) {
-    if (!navigator.geolocation) { if (!silent) IC.toast(L('تحديد الموقع غير مدعوم في هذا المتصفح. اختر المدينة يدوياً.', 'Location is not supported here. Choose your city manually.'), 4200); return; }
     if (!silent) IC.toast(L('جارٍ تحديد موقعك…', 'Finding your location…'));
-    navigator.geolocation.getCurrentPosition(pos => {
-      const lat = +pos.coords.latitude.toFixed(4), lng = +pos.coords.longitude.toFixed(4);
+    getPosition().then(p => {
+      const lat = +p.lat.toFixed(4), lng = +p.lng.toFixed(4);
       const near = IC.nearestCity(lat, lng);
       let tz;
       try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { tz = near.city.tz; }
       const close = near.km < 60;
       const c = {
         ar: close ? near.city.ar : 'موقعي الحالي', en: close ? near.city.en : 'My location',
-        cc: near.km < 400 ? near.city.cc : '', lat, lng, tz: tz || near.city.tz, gps: true
+        cc: near.km < 400 ? near.city.cc : '', lat, lng, tz: tz || near.city.tz, gps: true,
+        gov: close ? (near.city.gov || '') : '', govEn: close ? (near.city.govEn || '') : ''
       };
       IC.S.set('locMode', 'auto');
+      IC.S.set('lastFixAt', Date.now());
       const old = IC.S.get('city');
-      /* background refresh: keep the current place unless the device really moved */
-      if (silent && old.gps && Math.hypot(old.lat - lat, old.lng - lng) < 0.05) return;
+      /* background refresh: keep the current place unless the device really moved (~3 km) */
+      if (silent && old.gps && Math.hypot(old.lat - lat, (old.lng - lng) * Math.cos(lat * Math.PI / 180)) * 111 < 3) return;
       C.setCity(c, silent);
       if (done) done();
-    }, err => {
+    }).catch(err => {
       const msg = err && err.code === 1
         ? L('لم يُسمح بالوصول إلى الموقع. اختر المدينة يدوياً.', 'Location permission was not granted. Choose your city manually.')
-        : L('تعذّر تحديد الموقع. تحقق من الاتصال أو اختر المدينة يدوياً.', 'Could not determine location. Check your connection or choose a city manually.');
+        : L('تعذّر تحديد الموقع. تأكد أن خدمة الموقع (GPS) مفعّلة، أو اختر المدينة يدوياً.', 'Could not determine location. Make sure device location (GPS) is on, or choose a city manually.');
       if (!silent) IC.toast(msg, 4500);
-    }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 6e5 });
+    });
   };
   C.cityPicker = function () {
     const cur = IC.S.get('city');
     const norm = s => String(s).toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[ً-ْ]/g, '');
     const list = (q, cc) => {
       const nq = norm(q || '');
-      const rows = IC.CITIES.filter(c => (!cc || c.cc === cc) && (!nq || norm(c.ar).includes(nq) || norm(c.en).includes(nq) || norm(IC.COUNTRIES[c.cc][0]).includes(nq) || norm(IC.COUNTRIES[c.cc][1]).includes(nq)));
+      const rows = IC.CITIES.filter(c => (!cc || c.cc === cc) && (!nq || norm(c.ar).includes(nq) || norm(c.en).includes(nq) || norm(c.gov || '').includes(nq) || norm(c.govEn || '').includes(nq) || norm(IC.COUNTRIES[c.cc][0]).includes(nq) || norm(IC.COUNTRIES[c.cc][1]).includes(nq)));
       if (!rows.length) return IC.ui.empty('pin', L('لا توجد مدينة مطابقة. يمكنك إدخال الإحداثيات يدوياً بالأسفل.', 'No matching city. You can enter coordinates below.'));
-      return '<div class="list">' + rows.map(c => `<button class="item" data-act="pick" data-i="${IC.CITIES.indexOf(c)}"><span class="lead">${IC.icon('pin')}</span><span class="grow"><span class="t">${esc(IC.cityName(c))}</span><br><span class="sub">${esc(IC.countryName(c.cc))}</span></span>${c.ar === cur.ar && c.lat === cur.lat ? IC.icon('check') : ''}</button>`).join('') + '</div>';
+      return '<div class="list">' + rows.map(c => `<button class="item" data-act="pick" data-i="${IC.CITIES.indexOf(c)}"><span class="lead">${IC.icon('pin')}</span><span class="grow"><span class="t">${esc(IC.L(c.ar, c.en))}</span><br><span class="sub">${esc([IC.L(c.gov || '', c.govEn || ''), IC.countryName(c.cc)].filter(Boolean).join(IC.L('، ', ', ')))}</span></span>${c.ar === cur.ar && c.lat === cur.lat ? IC.icon('check') : ''}</button>`).join('') + '</div>';
     };
     const countries = Object.keys(IC.COUNTRIES).filter(cc => IC.CITIES.some(c => c.cc === cc)).sort((a, b) => IC.countryName(a).localeCompare(IC.countryName(b), IC.lang()));
     const m = IC.modal({

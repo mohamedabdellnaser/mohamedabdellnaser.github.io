@@ -396,4 +396,10 @@
     }
     return { ar: it.t[0], en: it.t[1] };
   };
+  /* Extended dua library (2.1.0): extra categories from data-duas-extra.js */
+  if (Array.isArray(window.DUAS_EXTRA)) {
+    for (const cat of window.DUAS_EXTRA) {
+      if (cat && cat.id && !IC.AZKAR.some(c => c.id === cat.id)) IC.AZKAR.push(cat);
+    }
+  }
 })(window.IC);

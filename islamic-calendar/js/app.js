@@ -16,7 +16,7 @@
     root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
     if (theme === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', theme);
     root.style.setProperty('--scale', IC.S.get('fontScale'));
-    document.title = L('التقويم الإسلامي', 'Islamic Calendar');
+    document.title = L('نور: التقويم الإسلامي', 'Noor: Islamic Calendar');
   };
 
   function shell() {
@@ -87,7 +87,7 @@
     const el = document.createElement('div');
     el.id = 'splash';
     el.innerHTML = `<div class="splash-in"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M330 356a124 124 0 1 1-52-236 100 100 0 0 0 52 236z" fill="#E3C57C"/><path d="M352 170l12 28 30 3-23 20 7 30-26-16-26 16 7-30-23-20 30-3z" fill="#F7F1DF"/></svg>
-      <h1>${L('التقويم الإسلامي', 'Islamic Calendar')}</h1><p>${L('Islamic Calendar', 'التقويم الإسلامي')}</p></div>
+      <h1>${L('نور: التقويم الإسلامي', 'Noor: Islamic Calendar')}</h1><p>${L('Noor: Islamic Calendar', 'نور: التقويم الإسلامي')}</p></div>
       <div class="splash-sign"><span>${L('تصميم وتطوير', 'Designed & developed by')}</span><b lang="ar">محمد عبدالناصر</b></div>`;
     document.body.appendChild(el);
     let gone = false;
@@ -116,6 +116,14 @@
     }, 1000);
     setTimeout(() => IC.Notify.tick(), 1500);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { IC.Notify.tick(); if (current && current.tick) IC.refresh(); } });
+    /* Travelling with automatic location: re-check the position on
+       resume when the last fix is stale, so prayer times follow the
+       user to the new city without a manual refresh. */
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) return;
+      if (IC.S.get('locMode') === 'auto' && IC.S.get('saveLocation') !== false
+        && Date.now() - (+IC.S.get('lastFixAt') || 0) > 30 * 60000) IC.cmp.locate(null, true);
+    });
     window.addEventListener('online', () => IC.toast(L('عاد الاتصال بالإنترنت', 'Back online')));
     window.addEventListener('offline', () => IC.toast(L('لا يوجد اتصال — الوظائف الأساسية تعمل دون إنترنت', 'Offline — core features still work'), 3500));
     const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
