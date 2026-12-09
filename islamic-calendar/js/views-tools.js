@@ -117,6 +117,12 @@
             </g>
             <circle cx="100" cy="100" r="5" fill="var(--green)"/><path d="M100 2 l6 10 h-12 z" fill="var(--green)"/></svg></div>
         <div class="result" id="qb-box"><div class="big num" dir="ltr">${N(q.toFixed(1))}°</div><div class="muted small">${L('من الشمال الحقيقي باتجاه عقارب الساعة — نحو ', 'clockwise from true north — towards ') + dirName}</div><div class="small" id="qb-status" style="margin-top:.3rem"></div></div>
+        <div class="stats">
+          <div class="stat"><b>${N(Math.round(km).toLocaleString('en-US'))} ${L('كم', 'km')}</b><span>${L('المسافة إلى الكعبة', 'Distance to the Ka‘bah')}</span></div>
+          <div class="stat"><b>${esc(dirName)}</b><span>${L('الاتجاه العام', 'General direction')}</span></div>
+          <div class="stat"><b class="num" dir="ltr">${N(q.toFixed(1))}°</b><span>${L('زاوية القبلة', 'Qibla bearing')}</span></div>
+        </div>
+        <div class="note">${icon('compass')}<span><b>${L('معايرة البوصلة:', 'Compass calibration:')}</b> ${L('١) ضع الهاتف أفقياً على سطح مستوٍ. ٢) ابتعد عن المعادن والأجهزة الكهربائية وأغطية الهاتف المغناطيسية. ٣) حرّك الهاتف على شكل ∞ عدة مرات. ٤) أعد المعايرة إذا تغيّرت القراءة فجأة أو بعد تغيير مكانك.', '1) Hold the phone flat on a level surface. 2) Move away from metal, electrical devices and magnetic phone covers. 3) Move the phone in a figure-8 a few times. 4) Recalibrate if the reading jumps or after changing location.')}</span></div>
         ${km < 20 ? `<div class="note">${icon('info')}<span>${L('أنت في مكة المكرمة أو قريب جداً منها؛ اتجه مباشرة نحو المسجد الحرام.', 'You are in or very near Makkah; face al-Masjid al-Haram directly.')}</span></div>` : ''}
         <button class="btn block" data-act="start" id="qb-start">${icon('compass')}${L('تشغيل البوصلة', 'Start compass')}</button>
         ${c.gps ? '' : `<div class="note">${icon('pin')}<span>${L('الاتجاه محسوب لمدينة ', 'The direction is calculated for ') + esc(IC.cityName(c)) + L('. لدقة أعلى فعّل موقعك الحالي. ', '. For better accuracy, use your current location. ')}<button class="link" data-act="gps">${L('تحديد موقعي', 'Use my location')}</button></span></div>`}
@@ -186,6 +192,44 @@
                 DOE.requestPermission().then(r => { if (r === 'granted') listen(); else status.textContent = L('لم يُسمح باستخدام مستشعر الحركة.', 'Motion sensor permission was not granted.'); })
                   .catch(() => { status.textContent = L('تعذّر تشغيل البوصلة.', 'Could not start the compass.'); });
               } else { listening = false; listen(); }
+            }
+          }
+        });
+      }
+    };
+  };
+
+  /* ---------- 99 Names of Allah ---------- */
+  V.names = function () {
+    const list = IC.NAMES99 || [];
+    const card = (n, i) => `<div class="name-card" data-search="${esc((n[0] + ' ' + n[1] + ' ' + n[2]).toLowerCase())}">
+      <span class="name-num num">${N(i + 1)}</span>
+      <div class="name-ar" lang="ar">${esc(n[0])}</div>
+      <div class="name-tr">${esc(n[1])}</div>
+      <div class="name-mean">${esc(IC.isAr() ? n[3] : n[2])}</div>
+      <button class="icon-btn" data-act="cp" data-i="${i}" aria-label="${L('نسخ الاسم', 'Copy name')}">${icon('copy')}</button>
+    </div>`;
+    return {
+      title: L('أسماء الله الحسنى', '99 Names of Allah'),
+      html: `<section class="card stack">
+        <p class="muted small">${L('«ولله الأسماء الحسنى فادعوه بها» — الأعراف 180. وقال ﷺ: «إن لله تسعة وتسعين اسماً، من أحصاها دخل الجنة» — متفق عليه.', '“And to Allah belong the most beautiful names, so call upon Him by them” — Al-A‘raf 180. The Prophet ﷺ said: “Allah has ninety-nine names; whoever learns them by heart will enter Paradise.” — agreed upon.')}</p>
+        <label class="field"><span>${L('بحث بالاسم أو المعنى', 'Search by name or meaning')}</span><input class="input" type="search" id="nm-search" placeholder="${L('مثال: الرحمن، النور، الرزاق', 'e.g. Ar-Rahman, An-Nur, Ar-Razzaq')}" autocomplete="off"></label>
+        <div class="names-grid" id="nm-grid">${list.map(card).join('')}</div>
+        <div class="empty" id="nm-empty" hidden>${icon('search')}<p>${L('لا توجد أسماء مطابقة لبحثك.', 'No names match your search.')}</p></div>
+      </section>`,
+      mount(root) {
+        const grid = IC.$('#nm-grid', root), empty = IC.$('#nm-empty', root);
+        IC.$('#nm-search', root).addEventListener('input', e => {
+          const q = e.target.value.trim().toLowerCase();
+          let shown = 0;
+          IC.$$('.name-card', grid).forEach(c => { const hit = !q || c.dataset.search.includes(q); c.hidden = !hit; if (hit) shown++; });
+          empty.hidden = shown > 0;
+        });
+        IC.bind(root, {
+          click: {
+            cp(el) {
+              const n = list[+el.dataset.i];
+              IC.copy(IC.isAr() ? `${n[0]} — ${n[3]}` : `${n[0]} (${n[1]}) — ${n[2]}`);
             }
           }
         });
@@ -318,12 +362,19 @@
   V.about = function () {
     return {
       title: L('عن التطبيق', 'About'),
-      html: `<section class="card hero center"><div class="hmonth">${L('التقويم الإسلامي', 'Islamic Calendar')}</div><div class="hyear">Islamic Calendar · ${L('الإصدار', 'Version')} ${N('1.5')}</div></section>
+      html: `<section class="card hero center"><div class="hmonth">${L('نور: التقويم الإسلامي', 'Noor: Islamic Calendar')}</div><div class="hyear">Noor: Islamic Calendar · ${L('الإصدار', 'Version')} ${N('2.1.0')}</div></section>
         <section class="card prose"><h2>${L('المصادر', 'Sources')}</h2><ul>
           <li>${L('التاريخ الهجري: تقويم أم القرى (جداول يونيكود CLDR/ICU المضمّنة في المتصفح)، مع الحساب الجدولي كبديل، وإمكانية التعديل اليدوي بحسب الرؤية.', 'Hijri dates: the Umm al-Qura calendar (Unicode CLDR/ICU tables built into the browser), with tabular arithmetic as an alternative and a manual adjustment for local sighting.')}</li>
           <li>${L('مواقيت الصلاة: حساب فلكي لموضع الشمس وفق زوايا الهيئات المعتمدة (أم القرى، رابطة العالم الإسلامي، الهيئة المصرية، وغيرها).', 'Prayer times: astronomical solar-position calculation using the angles of recognised authorities (Umm al-Qura, Muslim World League, Egyptian Authority and others).')}</li>
           <li>${L('نص المصحف: الرسم العثماني برواية حفص من «موسوعة القرآن الكريم» (quranenc.com)، والترجمة الإنجليزية «صحيح إنترناشيونال».', 'Qur’an text: Uthmani script (Hafs) from The Noble Qur’an Encyclopedia (quranenc.com); English translation: Saheeh International.')}</li>
           <li>${L('الأذكار والأحاديث: من صحيحي البخاري ومسلم والسنن، مع ذكر المصدر ورقم الحديث عند كل نص.', 'Adhkar and hadith: from Sahih al-Bukhari, Sahih Muslim and the Sunan collections, with the source and number shown beside each text.')}</li></ul></section>
+        <section class="card prose"><h2>${L('أصوات الأذان — الحقوق والتراخيص', 'Adhan recordings — credits & licences')}</h2><ul>
+          <li>${L('أذان المدينة المنورة (الصوت الافتراضي): تسجيل ejaz215، برخصة CC BY 3.0، عبر Wikimedia Commons (حُوّل إلى MP3 وقُصّ الصمت من طرفيه).', 'Madinah adhan recording (default voice): ejaz215, CC BY 3.0, via Wikimedia Commons (converted to MP3, silence trimmed).')} <span class="small" dir="ltr">https://creativecommons.org/licenses/by/3.0/</span></li>
+          <li>${L('أذان مكة المكرمة (الحرم): تسجيل Seyfula Islam، برخصة CC BY 3.0، عبر Wikimedia Commons (حُوّل إلى MP3 وقُصّ الصمت من طرفيه).', 'Makkah adhan recording: Seyfula Islam, CC BY 3.0, via Wikimedia Commons (converted to MP3, silence trimmed).')} <span class="small" dir="ltr">https://creativecommons.org/licenses/by/3.0/</span></li>
+          <li>${L('أذان الاستوديو: تسجيل Aaqib Azeez / Atcovi، برخصة CC BY-SA 4.0، عبر Wikimedia Commons (حُوّل إلى MP3 وقُصّ الصمت من طرفيه).', 'Studio adhan recording: Aaqib Azeez / Atcovi, CC BY-SA 4.0, via Wikimedia Commons (converted to MP3, silence trimmed).')} <span class="small" dir="ltr">https://creativecommons.org/licenses/by-sa/4.0/</span></li></ul></section>
+        <section class="card prose"><h2>${L('صور شاشة الأذان — الحقوق والتراخيص', 'Adhan screen photos — credits & licences')}</h2><ul>
+          <li>${L('صورة المسجد النبوي: Adli Wahid، برخصة CC BY-SA 4.0، عبر Wikimedia Commons (قُصّت لتناسب الشاشة).', 'Prophet’s Mosque photo: Adli Wahid, CC BY-SA 4.0, via Wikimedia Commons (cropped to fit the screen).')} <span class="small" dir="ltr">https://creativecommons.org/licenses/by-sa/4.0/</span></li>
+          <li>${L('صورة الكعبة المشرفة: Shahin Olakara، برخصة CC BY 2.0، عبر Wikimedia Commons (قُصّت لتناسب الشاشة).', 'Kaaba photo: Shahin Olakara, CC BY 2.0, via Wikimedia Commons (cropped to fit the screen).')} <span class="small" dir="ltr">https://creativecommons.org/licenses/by/2.0/</span></li></ul></section>
         <section class="card prose"><h2>${L('تنبيهات مهمة', 'Important notes')}</h2><ul>
           <li>${L('بدايات الشهور الهجرية تثبت شرعاً برؤية الهلال، والتواريخ المعروضة حسابية قد تختلف يوماً.', 'Hijri months are confirmed by moon sighting; the dates shown are calculated and may differ by a day.')}</li>
           <li>${L('المواقيت تقريبية بدقة دقائق؛ والمرجع هو التقويم المعتمد في بلدك.', 'Prayer times are accurate to within minutes; your local official timetable takes precedence.')}</li>

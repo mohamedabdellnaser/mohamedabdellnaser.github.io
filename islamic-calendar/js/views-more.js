@@ -8,7 +8,9 @@
   V.more = function () {
     const items = [
       ['prayer', 'mosque', L('مواقيت الصلاة', 'Prayer times'), L('المواقيت والتنبيهات', 'Times and alerts')],
+      ['timetable', 'days', L('جدول الصلاة الشهري', 'Monthly timetable'), L('مواقيت الشهر للمشاركة', 'Share the month’s times')],
       ['quran', 'book', L('القرآن الكريم', 'The Qur’an'), L('١١٤ سورة مع العلامات', '114 surahs, bookmarks')],
+      ['names', 'star', L('أسماء الله الحسنى', '99 Names of Allah'), L('٩٩ اسماً بالمعاني', '99 names with meanings')],
       ['ramadan', 'crescent', L('رمضان', 'Ramadan'), L('الإمساكية والختمة والعبادات', 'Timetable, khatmah, tracker')],
       ['qibla', 'compass', L('اتجاه القبلة', 'Qibla direction'), L('بوصلة وزاوية الاتجاه', 'Compass and bearing')],
       ['converter', 'swap', L('تحويل التاريخ', 'Date converter'), L('هجري ⇄ ميلادي', 'Hijri ⇄ Gregorian')],
@@ -17,6 +19,8 @@
       ['zakat', 'coins', L('حاسبة الزكاة', 'Zakat calculator'), L('المال والذهب والفضة', 'Cash, gold and silver')],
       ['tasks', 'tasks', L('عبادات اليوم', 'Daily worship'), L('قائمة المهام اليومية', 'Daily checklist')],
       ['duas', 'heart', L('الأدعية', 'Supplications'), L('من القرآن والسنة', 'From Qur’an and Sunnah')],
+      ['seerah', 'crescent', L('سيرة النبي ﷺ', 'Seerah of the Prophet ﷺ'), L('من المولد إلى الوفاة', 'From birth to passing')],
+      ['prophets', 'star', L('قصص الأنبياء', 'Stories of the Prophets'), L('٢٥ نبياً في القرآن', '25 prophets in the Qur’an')],
       ['tasbih', 'beads', L('السبحة', 'Tasbih'), L('عدّاد التسبيح', 'Dhikr counter')],
       ['inbox', 'bell', L('التنبيهات', 'Reminders'), L('آخر التنبيهات', 'Recent alerts')],
       ['prefs', 'settings', L('الإعدادات', 'Settings'), L('اللغة والمظهر والحساب', 'Language, theme, methods')]
@@ -64,6 +68,7 @@
         <div class="field"><span>${L('وقت العصر', 'Asr time')}</span>${IC.ui.seg('asr', IC.S.get('asr'), [['shafi', L('الجمهور (شافعي، مالكي، حنبلي)', 'Standard (Shafi‘i, Maliki, Hanbali)')], ['hanafi', L('حنفي', 'Hanafi')]])}</div>
         <div class="row between"><span>${L('تنبيه قبل الصلاة بـ', 'Alert before prayer')}</span>${IC.ui.select('before', n.before, [[0, L('بدون', 'Off')], [5, N(5) + L(' دقائق', ' min')], [10, N(10) + L(' دقائق', ' min')], [15, N(15) + L(' دقيقة', ' min')], [20, N(20) + L(' دقيقة', ' min')], [30, N(30) + L(' دقيقة', ' min')]], 'pt-before').replace('class="input"', 'class="input" style="width:auto"')}</div>
         <button class="btn ghost block" data-act="notifs">${icon('bell')}${L('كل إعدادات التنبيهات', 'All reminder settings')}</button>
+        <button class="btn ghost block" data-act="timetable">${icon('days')}${L('جدول الصلاة الشهري', 'Monthly prayer timetable')}</button>
       </section>
       <p class="muted small center">${L('المواقيت محسوبة فلكياً بحسب إحداثيات المدينة وطريقة الحساب، وقد تختلف دقائق عن التقويم المحلي المعتمد.', 'Times are calculated astronomically from the city coordinates and chosen method, and may differ by a few minutes from your local official timetable.')}</p>
       </div></div>`;
@@ -83,7 +88,8 @@
             },
             asr: el => { IC.S.set('asr', el.dataset.v); IC.refresh(); },
             perm: () => IC.Notify.request().then(() => IC.refresh()),
-            notifs: () => IC.go('notifs')
+            notifs: () => IC.go('notifs'),
+            timetable: () => IC.go('timetable')
           },
           change: {
             method: el => { IC.S.set('method', el.value); IC.S.set('autoMethod', false); IC.refresh(); },
@@ -97,6 +103,104 @@
         if (cur && cur.next.key !== this.state.k) { IC.refresh(); return; }
         const el = IC.$('#pt-count', root);
         if (el && cur) el.textContent = IC.dur(cur.next.time.getTime() - Date.now());
+      }
+    };
+  };
+
+  /* ============================ MONTHLY TIMETABLE ============================ */
+  const tt = { y: 0, m: 0 };
+  V.timetable = function () {
+    const today = IC.today(), tp = D.parts(today);
+    if (!tt.y) { tt.y = tp.y; tt.m = tp.m; }
+    const city = IC.S.get('city');
+    const rows = P.monthTable(tt.y, tt.m);
+    const hasRamadan = rows.some(r => r.hijri.m === 9);
+    const cols = (hasRamadan ? ['imsak'] : []).concat(P.KEYS);
+    const monthName = IC.gm(tt.m) + ' ' + N(tt.y);
+    const cell = v => esc(IC.fmtTime(v));
+    const tableHtml = `<div class="table-wrap tt-wrap"><table><thead><tr>
+      <th>${L('اليوم', 'Day')}</th><th>${L('هجري', 'Hijri')}</th>${cols.map(k => `<th>${P.name(k)}</th>`).join('')}
+      </tr></thead><tbody>
+      ${rows.map(r => { const p = D.parts(r.date); return `<tr class="${D.diff(r.date, today) === 0 ? 'today' : ''}"><td>${N(p.d)} ${IC.wd(D.dow(r.date), true)}</td><td>${N(r.hijri.d)} ${IC.hm(r.hijri.m)}</td>${cols.map(k => `<td>${cell(r.times[k])}</td>`).join('')}</tr>`; }).join('')}
+      </tbody></table></div>`;
+    const asText = () => {
+      const head = [L('جدول مواقيت الصلاة', 'Prayer timetable') + ' — ' + IC.cityName(city) + ' — ' + monthName,
+        [L('اليوم', 'Day'), L('هجري', 'Hijri')].concat(cols.map(k => P.name(k))).join(' | ')];
+      const lines = rows.map(r => {
+        const p = D.parts(r.date);
+        return [`${p.d} ${IC.wd(D.dow(r.date), true)}`, `${r.hijri.d} ${IC.hm(r.hijri.m)}`].concat(cols.map(k => IC.fmtTime(r.times[k]))).join(' | ');
+      });
+      return head.concat(lines).join('\n');
+    };
+    const shareImage = () => {
+      const W = 1240, rowH = 44, headH = 170;
+      const Hh = headH + (rows.length + 1) * rowH + 70;
+      const cv = document.createElement('canvas'); cv.width = W; cv.height = Hh;
+      const ctx = cv.getContext('2d');
+      const ar = IC.isAr();
+      ctx.fillStyle = '#FFFCF4'; ctx.fillRect(0, 0, W, Hh);
+      ctx.fillStyle = '#0E4636'; ctx.fillRect(0, 0, W, 120);
+      ctx.fillStyle = '#F7F1DF'; ctx.textAlign = 'center';
+      ctx.font = '700 44px "Reem Kufi", "IBM Plex Sans Arabic", sans-serif';
+      ctx.fillText(L('جدول مواقيت الصلاة', 'Prayer Timetable'), W / 2, 58);
+      ctx.font = '500 30px "IBM Plex Sans Arabic", sans-serif';
+      ctx.fillText(IC.cityName(city) + ' — ' + monthName, W / 2, 100);
+      const headers = [L('اليوم', 'Day'), L('هجري', 'Hijri')].concat(cols.map(k => P.name(k)));
+      const colW = W / headers.length;
+      ctx.direction = ar ? 'rtl' : 'ltr';
+      const drawRow = (cells, y, bold, bg) => {
+        if (bg) { ctx.fillStyle = bg; ctx.fillRect(0, y, W, rowH); }
+        ctx.fillStyle = '#1D2A24'; ctx.font = (bold ? '700 ' : '500 ') + '26px "IBM Plex Sans Arabic", sans-serif';
+        cells.forEach((c, i) => {
+          const x = ar ? W - colW * (i + 0.5) : colW * (i + 0.5);
+          ctx.fillText(String(c), x, y + rowH / 2 + 9);
+        });
+      };
+      drawRow(headers, 130, true, '#EDE4CE');
+      rows.forEach((r, i) => {
+        const p = D.parts(r.date);
+        const cells = [`${p.d} ${IC.wd(D.dow(r.date), true)}`, `${r.hijri.d} ${IC.hm(r.hijri.m)}`].concat(cols.map(k => IC.fmtTime(r.times[k])));
+        drawRow(cells, 130 + (i + 1) * rowH, D.diff(r.date, today) === 0, i % 2 ? '#F4EEDF' : null);
+      });
+      ctx.fillStyle = '#667066'; ctx.font = '400 22px "IBM Plex Sans Arabic", sans-serif';
+      ctx.fillText(L('التقويم الإسلامي — Noor: Islamic Calendar', 'Noor: Islamic Calendar'), W / 2, Hh - 24);
+      cv.toBlob(blob => {
+        if (!blob) { IC.toast(L('تعذّر إنشاء الصورة', 'Could not create the image')); return; }
+        const file = new File([blob], 'prayer-timetable-' + tt.y + '-' + tt.m + '.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], title: L('جدول مواقيت الصلاة', 'Prayer timetable') }).catch(() => null);
+        } else {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob); a.download = file.name;
+          document.body.appendChild(a); a.click(); a.remove();
+          IC.toast(L('تم تنزيل صورة الجدول', 'Timetable image downloaded'));
+        }
+      }, 'image/png');
+    };
+    return {
+      title: L('جدول الصلاة الشهري', 'Monthly timetable'),
+      html: `<section class="card">
+        <div class="cal-nav"><button class="icon-btn" data-act="prev" aria-label="${L('الشهر السابق', 'Previous month')}">${icon('prev', 'flip')}</button>
+          <div class="title"><b style="font-size:1.05rem">${monthName}</b><small>${esc(IC.cityName(city))}${city.cc ? L('، ', ', ') + esc(IC.countryName(city.cc)) : ''}</small></div>
+          <button class="icon-btn" data-act="next" aria-label="${L('الشهر التالي', 'Next month')}">${icon('next', 'flip')}</button></div>
+        ${tableHtml}
+        <div class="row wrap" style="gap:.5rem;margin-top:.8rem">
+          <button class="btn sm" data-act="share">${icon('save')}${L('مشاركة كصورة', 'Share as image')}</button>
+          <button class="btn ghost sm" data-act="cp">${icon('copy')}${L('نسخ كنص', 'Copy as text')}</button>
+          <button class="btn ghost sm" data-act="city">${icon('pin')}${L('تغيير المدينة', 'Change city')}</button>
+        </div>
+        <p class="muted small" style="margin-top:.6rem">${L('المواقيت محسوبة لمدينتك وطريقة الحساب المختارة، وقد تختلف دقائق عن التقويم المحلي المعتمد.', 'Times use your city and chosen calculation method, and may differ by a few minutes from your local official timetable.')}</p>
+      </section>`,
+      mount(root) {
+        IC.bind(root, {
+          click: {
+            prev: () => { tt.m--; if (tt.m < 1) { tt.m = 12; tt.y--; } IC.refresh(); },
+            next: () => { tt.m++; if (tt.m > 12) { tt.m = 1; tt.y++; } IC.refresh(); },
+            share: () => shareImage(),
+            cp: () => IC.copy(asText()),
+            city: () => C.cityPicker()
+          }
+        });
       }
     };
   };
@@ -142,22 +246,28 @@
     };
   }
 
+  let qtab = 'surahs';
   V.quran = function () {
     if (!Q.data) return loadingView(L('القرآن الكريم', 'The Qur’an'));
     const qs = IC.S.get('quran'), last = qs.last, marks = qs.bookmarks || [];
     const row = (s, i) => {
       const p = Q.pos(i + 1, 1);
-      return `<button class="item" data-act="open" data-s="${i + 1}"><span class="lead num">${N(i + 1)}</span>
-        <span class="grow"><span class="t">${IC.isAr() ? 'سورة ' + esc(s.n) : esc(s.t) + ' · ' + esc(s.e)}</span><br><span class="sub">${s.m ? L('مكية', 'Meccan') : L('مدنية', 'Medinan')} · ${N(s.v.length)} ${L('آية', 'verses')} · ${L('الجزء ', 'Juz ') + N(p.juz)} · ${L('ص ', 'p. ') + N(p.page)}</span></span>
-        ${IC.isAr() ? '' : `<span class="ar-text" lang="ar" style="font-size:1.2rem;line-height:1.4">${esc(s.n)}</span>`}</button>`;
+      return `<button class="surah-row" data-act="open" data-s="${i + 1}"><span class="surah-medal"><span class="num">${N(i + 1)}</span></span>
+        <span class="grow"><span class="surah-name" lang="ar">${IC.isAr() ? 'سورة ' + esc(s.n) : esc(s.n)}</span>${IC.isAr() ? '' : `<br><span class="small">${esc(s.t)} · ${esc(s.e)}</span>`}
+        <span class="surah-meta"><span class="tag">${s.m ? L('مكية', 'Meccan') : L('مدنية', 'Medinan')}</span><span class="tag num">${N(s.v.length)} ${L('آية', 'verses')}</span><span class="tag num">${L('الجزء ', 'Juz ') + N(p.juz)}</span><span class="tag num">${L('صفحة ', 'Page ') + N(p.page)}</span></span></span>
+        ${icon('next', 'chev')}</button>`;
     };
+    const juzStart = j => { const id = Q.data.juz[j]; let s = 0; while (s < 113 && Q.offsets[s + 1] < id) s++; return { s: s + 1, a: id - Q.offsets[s] }; };
+    const juzHtml = `<div class="juz-grid">${Q.data.juz.map((_, j) => { const st = juzStart(j); return `<button class="juz-btn" data-act="openAt" data-s="${st.s}" data-a="${st.a}">${L('الجزء ', 'Juz ')}<span class="num">${N(j + 1)}</span><small>${esc(Q.name(st.s))} · ${N(st.a)}</small></button>`; }).join('')}</div>`;
     const html = `
       ${last ? `<button class="card hero row" data-act="resume" style="text-align:start"><span class="grow"><span class="hyear">${L('متابعة القراءة', 'Continue reading')}</span><br><span class="hmonth">${esc(Q.name(last.s))}</span><br><span class="hyear">${L('الآية ', 'Verse ') + N(last.a)} · ${Q.posLabel(Q.pos(last.s, last.a))}</span></span>${icon('book')}</button>` : ''}
       <label class="field"><span>${L('بحث عن سورة أو آية', 'Search surah or verse')}</span><input class="input" type="search" id="q-search" placeholder="${L('اسم السورة، رقمها، أو كلمات من آية', 'Surah name, number, or words from a verse')}" autocomplete="off"></label>
       <div id="q-results" hidden></div>
       <div id="q-main" class="stack">
       ${marks.length ? `<section class="card"><div class="card-title"><h2>${L('العلامات المرجعية', 'Bookmarks')}</h2></div><div class="list">${marks.map(b => `<div class="item"><button class="row grow" data-act="openAt" data-s="${b.s}" data-a="${b.a}" style="text-align:start"><span class="lead gold">${icon('bookmark')}</span><span class="grow"><span class="t">${esc(Q.name(b.s))} · ${L('الآية ', 'Verse ') + N(b.a)}</span><br><span class="sub">${Q.posLabel(Q.pos(b.s, b.a))}</span></span></button><button class="icon-btn" data-act="unmark" data-s="${b.s}" data-a="${b.a}" aria-label="${L('حذف العلامة', 'Remove bookmark')}">${icon('trash')}</button></div>`).join('')}</div></section>` : ''}
-      <section class="card"><div class="list">${Q.data.s.map(row).join('')}</div></section>
+      ${IC.ui.seg('qtab', qtab, [['surahs', L('السور', 'Surahs')], ['juz', L('الأجزاء', 'Juz')]])}
+      <div id="q-surahs" ${qtab === 'juz' ? 'hidden' : ''}>${Q.data.s.map(row).join('')}</div>
+      <div id="q-juz" ${qtab === 'juz' ? '' : 'hidden'}>${juzHtml}</div>
       <p class="muted small center">${L('نص المصحف بالرسم العثماني (رواية حفص عن عاصم) من «موسوعة القرآن الكريم»، وترقيم الأجزاء والأحزاب والصفحات وفق مصحف المدينة.', 'Uthmani text (Hafs ‘an ‘Asim) from The Noble Qur’an Encyclopedia; juz, hizb and page numbering follow the Madinah mushaf. English: Saheeh International.')}</p>
       </div>`;
     return {
@@ -193,6 +303,7 @@
         IC.$('#q-search', root).addEventListener('input', e => { clearTimeout(tmr); const v = e.target.value; tmr = setTimeout(() => search(v), 220); });
         IC.bind(root, {
           click: {
+            qtab: el => { qtab = el.dataset.v; IC.refresh(); },
             open: el => IC.go('surah', { s: +el.dataset.s }),
             openAt: el => IC.go('surah', { s: +el.dataset.s, a: +el.dataset.a }),
             resume: () => IC.go('surah', { s: last.s, a: last.a }),
@@ -209,13 +320,25 @@
     const qs = IC.S.get('quran');
     const showTr = !IC.isAr() && qs.translation && Q.en;
     const isMark = a => (IC.S.get('quran.bookmarks') || []).some(b => b.s === sN && b.a === a);
-    let prevPage = null, body = '';
+    /* Mushaf-style pages: ayahs flow continuously inside a framed
+       page (like the printed Madinah mushaf), grouped by mushaf page. */
+    let body = '', curPage = null, pageBuf = '', pageJuz = 1;
+    const flushPage = () => {
+      if (curPage === null) return;
+      body += `<div class="mushaf-page"><div class="mushaf-top"><span>${esc(Q.name(sN))}</span><span>${L('الجزء ', 'Juz ') + N(pageJuz)}</span></div><div class="mushaf-text" lang="ar">${pageBuf}</div><div class="mushaf-foot"><span class="pnum num">${N(curPage)}</span></div></div>`;
+      pageBuf = '';
+    };
     s.v.forEach((t, i) => {
       const p = Q.pos(sN, i + 1);
-      if (prevPage !== null && p.page !== prevPage) body += `<div class="pagemark">${L('صفحة ', 'Page ') + N(p.page)}</div>`;
-      prevPage = p.page;
-      body += `<div class="ayah ${isMark(i + 1) ? 'mark' : ''}" id="ay-${i + 1}" data-act="ayah" data-a="${i + 1}" tabindex="0" role="button"><div class="qt" lang="ar">${esc(t)}<span class="an num">${N(i + 1)}</span></div>${showTr ? `<div class="tr-text">${esc(Q.en[sN - 1][i])}</div>` : ''}</div>`;
+      if (curPage !== null && p.page !== curPage) flushPage();
+      if (curPage !== p.page) { curPage = p.page; pageJuz = p.juz; }
+      if (i === 0) {
+        pageBuf += `<div class="surah-band"><h2 lang="ar">سورة ${esc(s.n)}</h2><div class="smeta">${IC.isAr() ? '' : esc(s.t) + ' · ' + esc(s.e) + ' · '}${s.m ? L('مكية', 'Meccan') : L('مدنية', 'Medinan')} · ${N(s.v.length)} ${L('آية', 'verses')}</div></div>`;
+        if (sN !== 1 && sN !== 9) pageBuf += `<div class="mushaf-basmala" lang="ar">${esc(Q.data.s[0].v[0])}</div>`;
+      }
+      pageBuf += `<span class="ayah ${isMark(i + 1) ? 'mark' : ''}" id="ay-${i + 1}" data-act="ayah" data-a="${i + 1}" tabindex="0" role="button">${esc(t)}<span class="an num">${N(i + 1)}</span></span>${showTr ? `<span class="tr-text">${esc(Q.en[sN - 1][i])}</span>` : ' '}`;
     });
+    flushPage();
     const p0 = Q.pos(sN, params.a || 1);
     const html = `
       <div class="reader-bar"><span class="pos" id="rd-pos">${Q.posLabel(p0)}</span>
@@ -225,9 +348,7 @@
           <button class="icon-btn" data-act="night" aria-pressed="${!!qs.night}" aria-label="${L('الوضع الليلي للقراءة', 'Night reading mode')}">${icon(qs.night ? 'sun' : 'moon')}</button>
           ${IC.isAr() ? '' : `<button class="icon-btn" data-act="tr" aria-pressed="${!!qs.translation}" aria-label="Translation">${icon('globe')}</button>`}
         </span></div>
-      <div class="surah-head"><h2 lang="ar">سورة ${esc(s.n)}</h2><div class="small">${IC.isAr() ? '' : esc(s.t) + ' · ' + esc(s.e) + ' · '}${s.m ? L('مكية', 'Meccan') : L('مدنية', 'Medinan')} · ${N(s.v.length)} ${L('آية', 'verses')}</div></div>
-      <div class="reader" id="reader" style="font-size:${qs.font}rem">
-        ${sN !== 1 && sN !== 9 ? `<div class="basmala" lang="ar">${esc(Q.data.s[0].v[0])}</div>` : ''}
+      <div id="reader" style="font-size:${qs.font}rem">
         ${body}</div>
       <div class="row between">
         ${sN > 1 ? `<button class="btn ghost sm" data-act="goS" data-s="${sN - 1}">${icon('prev', 'flip')}${esc(L(Q.data.s[sN - 2].n, Q.data.s[sN - 2].t))}</button>` : '<span></span>'}
@@ -291,6 +412,55 @@
         });
         root.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('ayah')) e.target.click(); });
       }
+    };
+  };
+
+  /* ============================ SEERAH & PROPHETS ============================ */
+  V.seerah = function () {
+    const list = window.SEERAH || [];
+    return {
+      title: L('سيرة النبي ﷺ', 'Seerah of the Prophet ﷺ'),
+      html: `<section class="card hero center"><div class="hmonth">${L('سيرة سيدنا محمد ﷺ', 'The Life of Prophet Muhammad ﷺ')}</div><div class="hyear">${L('فصول مرتبة من المولد إلى الوفاة، مع دروس مستفادة', 'Chapters from birth to passing, with lessons')}</div></section>
+        <div class="stack">${list.map((c, i) => `<button class="card seerah-card" data-act="open" data-i="${i}"><span class="seerah-era">${esc(IC.tx(c.era))}${c.year ? ' · ' + esc(c.year) : ''}</span><br><b style="font-size:1.15rem">${esc(IC.tx(c.title))}</b></button>`).join('')}</div>
+        <p class="muted small center">${L('ملخصات موجزة بأسلوبنا من كتب السيرة المعتمدة (سيرة ابن هشام والرحيق المختوم).', 'Concise summaries in our own words, drawn from the recognised seerah works (Ibn Hisham, Ar-Raheeq Al-Makhtum).')}</p>`,
+      mount(root) { IC.bind(root, { click: { open: el => IC.go('seerahChapter', { i: +el.dataset.i }) } }); }
+    };
+  };
+  V.seerahChapter = function (params) {
+    const list = window.SEERAH || [], i = Math.min(list.length - 1, Math.max(0, params.i || 0)), c = list[i] || { title: ['', ''], body: [], lessons: [] };
+    return {
+      title: IC.tx(c.title),
+      html: `<section class="card hero center"><div class="seerah-era">${esc(IC.tx(c.era))}${c.year ? ' · ' + esc(c.year) : ''}</div><div class="hmonth">${esc(IC.tx(c.title))}</div></section>
+        <section class="card prose-reader" lang="ar" dir="rtl">${(c.body || []).map(p => `<p>${esc(p)}</p>`).join('')}
+        ${(c.lessons || []).length ? `<div class="lesson-box"><b>${L('دروس مستفادة', 'Lessons')}</b><ul>${c.lessons.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}</section>
+        <div class="row between">
+          ${i > 0 ? `<button class="btn ghost sm" data-act="go" data-i="${i - 1}">${icon('prev', 'flip')}${esc(IC.tx(list[i - 1].title))}</button>` : '<span></span>'}
+          ${i < list.length - 1 ? `<button class="btn ghost sm" data-act="go" data-i="${i + 1}">${esc(IC.tx(list[i + 1].title))}${icon('next', 'flip')}</button>` : '<span></span>'}
+        </div>`,
+      mount(root) { IC.bind(root, { click: { go: el => IC.replace('seerahChapter', { i: +el.dataset.i }) } }); }
+    };
+  };
+  V.prophets = function () {
+    const list = window.PROPHETS || [];
+    return {
+      title: L('قصص الأنبياء', 'Stories of the Prophets'),
+      html: `<p class="muted small">${L('الأنبياء الخمسة والعشرون المذكورون في القرآن الكريم، وقصصهم كما وردت فيه.', 'The twenty-five prophets named in the Qur’an, and their stories as told in it.')}</p>
+        <div class="stack">${list.map((p, i) => `<button class="card prophet-card" data-act="open" data-i="${i}"><b style="font-size:1.15rem">${esc(IC.tx(p.name))}</b>${p.title ? `<br><span class="seerah-era">${esc(p.title)}</span>` : ''}</button>`).join('')}</div>`,
+      mount(root) { IC.bind(root, { click: { open: el => IC.go('prophet', { i: +el.dataset.i }) } }); }
+    };
+  };
+  V.prophet = function (params) {
+    const list = window.PROPHETS || [], i = Math.min(list.length - 1, Math.max(0, params.i || 0)), p = list[i] || { name: ['', ''], story: [], refs: [] };
+    return {
+      title: IC.tx(p.name),
+      html: `<section class="card hero center"><div class="hmonth">${esc(IC.tx(p.name))}</div>${p.title ? `<div class="hyear">${esc(p.title)}</div>` : ''}</section>
+        <section class="card prose-reader" lang="ar" dir="rtl">${(p.story || []).map(x => `<p>${esc(x)}</p>`).join('')}
+        ${(p.refs || []).length ? `<p class="src">${L('مواضع القصة في القرآن: ', 'Qur’anic references: ')}${p.refs.map(esc).join(' · ')}</p>` : ''}</section>
+        <div class="row between">
+          ${i > 0 ? `<button class="btn ghost sm" data-act="go" data-i="${i - 1}">${icon('prev', 'flip')}${esc(IC.tx(list[i - 1].name))}</button>` : '<span></span>'}
+          ${i < list.length - 1 ? `<button class="btn ghost sm" data-act="go" data-i="${i + 1}">${esc(IC.tx(list[i + 1].name))}${icon('next', 'flip')}</button>` : '<span></span>'}
+        </div>`,
+      mount(root) { IC.bind(root, { click: { go: el => IC.replace('prophet', { i: +el.dataset.i }) } }); }
     };
   };
 

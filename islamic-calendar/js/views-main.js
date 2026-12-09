@@ -5,6 +5,7 @@
   const C = IC.cmp, V = IC.views = IC.views || {};
 
   /* ============================ HOME ============================ */
+  let fsBannerDone = false; // full-screen adhan permission banner: once per session
   V.home = function () {
     const today = IC.today(), h = H.fromG(today), len = H.monthLen(h.y, h.m), left = len - h.d;
     const times = P.times(today), nx = P.next();
@@ -22,6 +23,7 @@
     const nextIsTomorrow = nx && D.diff(nx.next.date, today) > 0;
 
     const html = `
+    <div id="fs-banner"></div>
     <div class="cols">
      <div class="col">
       <section class="card hero" aria-label="${L('تاريخ اليوم', 'Today’s date')}">
@@ -77,9 +79,29 @@
           click: {
             go: el => IC.go(el.dataset.v), tab: el => IC.tab(el.dataset.v),
             event: el => IC.go('event', { id: el.dataset.id }),
-            copyDaily: () => IC.copy(dt.ar + '\n' + (dt.quran ? dt.ref : IC.tx(daily.s)))
+            copyDaily: () => IC.copy(dt.ar + '\n' + (dt.quran ? dt.ref : IC.tx(daily.s))),
+            fsSettings: () => IC.Notify.openFullScreenSettings()
           }
         });
+        /* One-time-per-session warning if the adhan screen cannot
+           appear over the lock screen (full-screen permission). */
+        if (!fsBannerDone && IC.Notify.needsFullScreen()) {
+          IC.Notify.fullScreenGranted().then(granted => {
+            fsBannerDone = true;
+            if (granted) return;
+            const slot = IC.$('#fs-banner', root);
+            if (!slot) return;
+            slot.innerHTML = `<section class="card stack" style="border:2px solid var(--gold,#D9A441);margin-bottom:1rem">
+              <b>${L('شاشة الأذان لن تظهر والهاتف مقفل', 'The adhan screen will not appear while the phone is locked')}</b>
+              <span class="small">${L('اسمح للتطبيق بـ«الإشعارات بملء الشاشة» حتى تظهر شاشة الأذان وزرار الإيقاف فوق شاشة القفل.', 'Allow “Full-screen notifications” for the app so the adhan screen and its Stop button appear over the lock screen.')}</span>
+              <div class="row wrap" style="gap:.5rem"><button class="btn sm" data-act="fsSettings">${icon('bell')}${L('فتح الإعدادات', 'Open settings')}</button><button class="btn ghost sm" data-act="go" data-v="notifs">${L('إعدادات التنبيهات', 'Reminder settings')}</button></div>
+            </section>`;
+            const b1 = slot.querySelector('[data-act="fsSettings"]');
+            if (b1) b1.addEventListener('click', () => IC.Notify.openFullScreenSettings());
+            const b2 = slot.querySelector('[data-act="go"]');
+            if (b2) b2.addEventListener('click', () => IC.go('notifs'));
+          });
+        }
         this.tick(root);
       },
       tick(root) {

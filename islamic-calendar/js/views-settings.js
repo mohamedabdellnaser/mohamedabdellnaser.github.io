@@ -33,7 +33,7 @@
       <div class="cols"><div class="col">
       <section class="card stack"><div class="card-title" style="margin:0"><h2>${L('اللغة والمظهر', 'Language & appearance')}</h2></div>
         <div class="field"><span>${L('اللغة', 'Language')}</span>${IC.ui.seg('lang', S.get('lang'), [['ar', 'العربية'], ['en', 'English']])}</div>
-        <div class="field"><span>${L('المظهر', 'Theme')}</span>${IC.ui.seg('theme', S.get('theme'), [['auto', L('تلقائي', 'Auto')], ['light', L('فاتح', 'Light')], ['dark', L('داكن', 'Dark')]])}</div>
+        <div class="field"><span>${L('المظهر', 'Theme')}</span>${IC.ui.seg('theme', S.get('theme'), [['auto', L('تلقائي', 'Auto')], ['light', L('فاتح', 'Light')], ['dark', L('داكن', 'Dark')], ['amoled', L('أسود نقي', 'AMOLED')]])}</div>
         <div class="field"><span>${L('حجم الخط', 'Text size')}</span>${IC.ui.seg('font', String(S.get('fontScale')), [['0.9', L('صغير', 'Small')], ['1', L('عادي', 'Normal')], ['1.15', L('كبير', 'Large')], ['1.3', L('أكبر', 'Largest')]])}</div>
         ${IC.isAr() ? `<div class="field"><span>الأرقام</span>${IC.ui.seg('digits', S.get('digits'), [['arab', '١٢٣ عربية'], ['latn', '123 إنجليزية']])}</div>` : ''}
         <div class="field"><span>${L('صيغة الوقت', 'Time format')}</span>${IC.ui.seg('tf', S.get('timeFormat'), [['12', L('12 ساعة', '12-hour')], ['24', L('24 ساعة', '24-hour')]])}</div>
@@ -132,6 +132,7 @@
     const permText = { granted: L('مفعّلة', 'Enabled'), denied: L('محظورة من إعدادات المتصفح', 'Blocked in browser settings'), default: L('غير مفعّلة بعد', 'Not enabled yet'), unsupported: L('غير مدعومة في هذا العرض', 'Not supported in this view') }[perm];
     const time = (key, val, label) => `<input type="time" class="input" style="width:auto;min-height:2.2rem" data-ch="${key}" value="${esc(val)}" aria-label="${label}">`;
     const html = `
+      <div id="fs-slot"></div>
       <section class="card stack">
         <div class="list">${rowT(`<b>${L('تفعيل التنبيهات', 'Enable reminders')}</b>`, 'enabled', n.enabled)}${rowT(L('صوت التنبيه', 'Reminder sound'), 'sound', n.sound)}</div>
         <div class="kv"><span class="muted">${L('إشعارات النظام', 'System notifications')}</span><b>${permText}</b></div>
@@ -140,13 +141,17 @@
       </section>
       <div class="cols"><div class="col">
       <section class="card"><div class="card-title"><h2>${L('أوقات الصلاة', 'Prayer times')}</h2></div><div class="list">
-        ${P.KEYS.map(k => rowT(P.name(k), 'p-' + k, n.prayers[k])).join('')}
+        ${P.KEYS.map(k => `<div class="item"><span class="grow"><span class="t" style="font-weight:500">${P.name(k)}</span></span>${IC.ui.select('ps-' + k, (n.prayerSound || {})[k] || 'chime', [['adhan', L('أذان كامل', 'Full adhan')], ['chime', L('تنبيه قصير', 'Short tone')], ['off', L('صامت', 'Silent')]], 'nf-ps-' + k).replace('class="input"', 'class="input" style="width:auto;min-height:2.2rem"')}${IC.ui.toggle('p-' + k, n.prayers[k], P.name(k))}</div>`).join('')}
+        <div class="item"><span class="grow"><span class="t" style="font-weight:500">${L('صوت الأذان', 'Adhan voice')}</span><br><span class="sub">${L('يُشغَّل الأذان كاملاً داخل التطبيق، ويُستخدم صوته في إشعار النظام', 'The full adhan plays in the app, and its sound is used for the system notification')}</span></span>${IC.ui.select('adhanVoice', n.adhanVoice || 'adhan1', [['adhan1', L('المدينة المنورة (الافتراضي)', 'Madinah (default)')], ['adhan2', L('مكة المكرمة — الحرم', 'Makkah — Haram')], ['adhan3', L('تسجيل استوديو', 'Studio recording')]], 'nf-voice').replace('class="input"', 'class="input" style="width:auto;min-height:2.2rem"')}</div>
+        <div class="row wrap" style="gap:.5rem;padding:.5rem 0"><button class="btn ghost sm" data-act="testAdhan">${icon('bell')}${L('تجربة الأذان وشاشته', 'Test adhan & its screen')}</button><button class="btn ghost sm" data-act="stopAdhan">${L('إيقاف', 'Stop')}</button></div>
         ${rowT(L('تنبيه عند دخول الوقت', 'Alert when the time begins'), 'atTime', n.atTime)}
         <div class="item"><span class="grow"><span class="t" style="font-weight:500">${L('تنبيه قبل دخول الوقت', 'Alert before the time')}</span></span>${IC.ui.select('before', n.before, [[0, L('بدون', 'Off')], [5, N(5) + L(' د', ' min')], [10, N(10) + L(' د', ' min')], [15, N(15) + L(' د', ' min')], [20, N(20) + L(' د', ' min')], [30, N(30) + L(' د', ' min')]], 'nf-before').replace('class="input"', 'class="input" style="width:auto;min-height:2.2rem"')}</div>
       </div></section>
       <section class="card"><div class="card-title"><h2>${L('الأذكار', 'Adhkar')}</h2></div><div class="list">
-        <div class="item"><span class="grow"><span class="t" style="font-weight:500">${L('أذكار الصباح', 'Morning adhkar')}</span></span>${time('azkarMTime', n.azkarMTime, L('وقت أذكار الصباح', 'Morning time'))}${IC.ui.toggle('azkarM', n.azkarM, L('أذكار الصباح', 'Morning adhkar'))}</div>
-        <div class="item"><span class="grow"><span class="t" style="font-weight:500">${L('أذكار المساء', 'Evening adhkar')}</span></span>${time('azkarETime', n.azkarETime, L('وقت أذكار المساء', 'Evening time'))}${IC.ui.toggle('azkarE', n.azkarE, L('أذكار المساء', 'Evening adhkar'))}</div>
+        <div class="item"><span class="grow"><span class="t" style="font-weight:500">${L('أذكار الصباح', 'Morning adhkar')}</span><br><span class="sub">${n.azkarMMode === 'time' ? L('وقت ثابت', 'Fixed time') : L('بعد الفجر بـ ', 'After Fajr by ') + N(n.azkarMOffset) + L(' دقيقة', ' min')}</span></span>${IC.ui.toggle('azkarM', n.azkarM, L('أذكار الصباح', 'Morning adhkar'))}</div>
+        <div class="item"><span class="grow"><span class="t" style="font-weight:500">${L('توقيت أذكار الصباح', 'Morning timing')}</span></span>${IC.ui.select('azkarMMode', n.azkarMMode || 'fajr', [['fajr', L('بعد الفجر', 'After Fajr')], ['time', L('وقت ثابت', 'Fixed time')]], 'nf-azm-mode').replace('class="input"', 'class="input" style="width:auto;min-height:2.2rem"')}${n.azkarMMode === 'time' ? time('azkarMTime', n.azkarMTime, L('وقت أذكار الصباح', 'Morning time')) : IC.ui.select('azkarMOffset', n.azkarMOffset, [0, 15, 30, 45, 60].map(v => [v, N(v) + L(' د', ' min')]), 'nf-azm-off').replace('class="input"', 'class="input" style="width:auto;min-height:2.2rem"')}</div>
+        <div class="item"><span class="grow"><span class="t" style="font-weight:500">${L('أذكار المساء', 'Evening adhkar')}</span><br><span class="sub">${n.azkarEMode === 'time' ? L('وقت ثابت', 'Fixed time') : L('بعد العصر بـ ', 'After Asr by ') + N(n.azkarEOffset) + L(' دقيقة', ' min')}</span></span>${IC.ui.toggle('azkarE', n.azkarE, L('أذكار المساء', 'Evening adhkar'))}</div>
+        <div class="item"><span class="grow"><span class="t" style="font-weight:500">${L('توقيت أذكار المساء', 'Evening timing')}</span></span>${IC.ui.select('azkarEMode', n.azkarEMode || 'asr', [['asr', L('بعد العصر', 'After Asr')], ['time', L('وقت ثابت', 'Fixed time')]], 'nf-aze-mode').replace('class="input"', 'class="input" style="width:auto;min-height:2.2rem"')}${n.azkarEMode === 'time' ? time('azkarETime', n.azkarETime, L('وقت أذكار المساء', 'Evening time')) : IC.ui.select('azkarEOffset', n.azkarEOffset, [0, 15, 30, 45, 60].map(v => [v, N(v) + L(' د', ' min')]), 'nf-aze-off').replace('class="input"', 'class="input" style="width:auto;min-height:2.2rem"')}</div>
       </div></section>
       </div><div class="col">
       <section class="card"><div class="card-title"><h2>${L('الصيام والمناسبات', 'Fasting & occasions')}</h2></div><div class="list">
@@ -154,6 +159,8 @@
         ${rowT(L('صيام الاثنين والخميس', 'Monday & Thursday fasts'), 'monThu', n.monThu, L('تذكير في المساء السابق', 'Reminder the evening before'))}
         ${rowT(L('يوم عرفة', 'Day of ‘Arafah'), 'arafah', n.arafah)}${rowT(L('عاشوراء وتاسوعاء', '‘Ashura and the 9th'), 'ashura', n.ashura)}
         ${rowT(L('بداية شهر رمضان', 'Start of Ramadan'), 'ramadan', n.ramadan)}
+        ${rowT(L('عيد الفطر', 'Eid al-Fitr'), 'eidFitr', n.eidFitr)}${rowT(L('عيد الأضحى', 'Eid al-Adha'), 'eidAdha', n.eidAdha)}
+        <div class="item"><span class="grow"><span class="t" style="font-weight:500">${L('التذكير قبل المناسبات الكبرى بـ', 'Remind me before major occasions')}</span><br><span class="sub">${L('رمضان والعيدان وعرفة وعاشوراء', 'Ramadan, the two Eids, ‘Arafah and ‘Ashura')}</span></span>${IC.ui.select('eventLead', n.eventLead || 1, [[1, L('يوم واحد', '1 day')], [3, N(3) + L(' أيام', ' days')], [7, N(7) + L(' أيام', ' days')]], 'nf-lead').replace('class="input"', 'class="input" style="width:auto;min-height:2.2rem"')}</div>
         ${rowT(L('المناسبات الإسلامية والشخصية القادمة', 'Upcoming Islamic and personal occasions'), 'events', n.events)}
         <div class="item"><span class="grow"><span class="t" style="font-weight:500">${L('وقت تذكير المساء السابق', 'Evening-before reminder time')}</span></span>${time('dayTime', n.dayTime, L('وقت التذكير', 'Reminder time'))}</div>
       </div></section>
@@ -161,24 +168,63 @@
         <div class="item"><span class="grow"><span class="t" style="font-weight:500">${L('تنبيه السحور قبل الإمساك', 'Suhoor alert before imsak')}</span></span>${IC.ui.select('suhoorBefore', n.suhoorBefore, [15, 30, 45, 60, 90].map(v => [v, N(v) + L(' د', ' min')]), 'nf-suhoor').replace('class="input"', 'class="input" style="width:auto;min-height:2.2rem"')}${IC.ui.toggle('suhoor', n.suhoor, L('تنبيه السحور', 'Suhoor alert'))}</div>
         ${rowT(L('تنبيه وقت الإفطار', 'Iftar time alert'), 'iftar', n.iftar)}
       </div></section>
+      <section class="card stack"><div class="card-title" style="margin:0"><h2>${L('إذا تأخرت التنبيهات: استثناء البطارية', 'If alerts arrive late: battery exemption')}</h2></div>
+        <p class="small">${L('بعض الهواتف توقف التطبيقات في الخلفية لتوفير البطارية، فتتأخر تنبيهات الصلاة أو لا تصل. الحل: استثنِ هذا التطبيق من قيود البطارية.', 'Some phones stop background apps to save battery, which can delay or drop prayer alerts. The fix: exempt this app from battery restrictions.')}</p>
+        <ul class="small" style="margin:0;padding-inline-start:1.2rem;line-height:1.9">
+          <li><b>${L('أندرويد عام', 'Android (general)')}</b>: ${L('الإعدادات ← التطبيقات ← نور ← البطارية ← «غير مقيد».', 'Settings → Apps → Noor → Battery → “Unrestricted”.')}</li>
+          <li><b>${L('سامسونج', 'Samsung')}</b>: ${L('الإعدادات ← العناية بالبطارية ← حدود الاستخدام في الخلفية ← «التطبيقات التي لا تنام أبداً» ← أضف التطبيق. وأيضاً: الإعدادات ← التطبيقات ← نور ← البطارية ← «غير مقيد».', 'Settings → Battery care → Background usage limits → “Never sleeping apps” → add the app. Also: Settings → Apps → Noor → Battery → “Unrestricted”.')}</li>
+          <li><b>${L('شاومي (MIUI/HyperOS)', 'Xiaomi (MIUI/HyperOS)')}</b>: ${L('الإعدادات ← التطبيقات ← إدارة التطبيقات ← نور ← موفر البطارية ← «بدون قيود»، وفعّل «التشغيل التلقائي» واسمح بالإشعارات.', 'Settings → Apps → Manage apps → Noor → Battery saver → “No restrictions”, and turn on “Autostart” and allow notifications.')}</li>
+          <li>${L('إذا طلب النظام إذن «المنبهات والتذكيرات» فاسمح به، فهو ما يجعل تنبيه الصلاة يصل في وقته بالضبط.', 'If the system asks for the “Alarms & reminders” permission, allow it — it is what lets prayer alerts arrive exactly on time.')}</li>
+          <li>${L('إذا لم تظهر شاشة الأذان والهاتف مقفل، فاسمح للتطبيق بـ«الإشعارات بملء الشاشة» من: الإعدادات ← التطبيقات ← نور ← الإشعارات. وعلى هواتف شاومي فعّل أيضاً «الإشعارات العائمة» و«عرض النوافذ المنبثقة أثناء العمل في الخلفية» و«العرض على شاشة القفل» من صفحة أذونات التطبيق.', 'If the adhan screen does not appear while the phone is locked, allow “Full-screen notifications” for the app: Settings → Apps → Noor → Notifications. On Xiaomi phones also enable “Floating notifications”, “Display pop-up windows while running in the background” and “Show on Lock screen” in the app permissions page.')}</li>
+        </ul>
+      </section>
       </div></div>`;
     return {
       title: L('إدارة التنبيهات', 'Reminders'), html,
       mount(root) {
-        const simple = ['enabled', 'sound', 'atTime', 'azkarM', 'azkarE', 'whiteDays', 'monThu', 'arafah', 'ashura', 'ramadan', 'events', 'suhoor', 'iftar'];
+        const simple = ['enabled', 'sound', 'atTime', 'azkarM', 'azkarE', 'whiteDays', 'monThu', 'arafah', 'ashura', 'ramadan', 'eidFitr', 'eidAdha', 'events', 'suhoor', 'iftar'];
         const change = {};
         simple.forEach(k => { change[k] = el => { S.set('notif.' + k, el.checked); if (k === 'enabled' && el.checked && IC.Notify.permission() === 'default') IC.Notify.request().then(() => IC.refresh()); }; });
-        P.KEYS.forEach(k => { change['p-' + k] = el => S.set('notif.prayers.' + k, el.checked); });
+        P.KEYS.forEach(k => { change['p-' + k] = el => S.set('notif.prayers.' + k, el.checked); change['ps-' + k] = el => { S.set('notif.prayerSound.' + k, el.value); }; });
         ['azkarMTime', 'azkarETime', 'dayTime'].forEach(k => { change[k] = el => { if (/^\d\d:\d\d$/.test(el.value)) S.set('notif.' + k, el.value); }; });
         change.before = el => S.set('notif.before', +el.value);
         change.suhoorBefore = el => S.set('notif.suhoorBefore', +el.value);
+        change.adhanVoice = el => { S.set('notif.adhanVoice', el.value); };
+        change.azkarMMode = el => { S.set('notif.azkarMMode', el.value); IC.refresh(); };
+        change.azkarEMode = el => { S.set('notif.azkarEMode', el.value); IC.refresh(); };
+        change.azkarMOffset = el => S.set('notif.azkarMOffset', +el.value);
+        change.azkarEOffset = el => S.set('notif.azkarEOffset', +el.value);
+        change.eventLead = el => S.set('notif.eventLead', +el.value);
         IC.bind(root, {
           click: {
             perm: () => IC.Notify.request().then(r => { IC.toast(r === 'granted' ? L('تم تفعيل الإشعارات', 'Notifications enabled') : L('لم يُسمح بالإشعارات؛ ستظهر التنبيهات داخل التطبيق', 'Not allowed; reminders will appear in-app')); IC.refresh(); }),
-            test: () => IC.Notify.test()
+            test: () => IC.Notify.test(),
+            testAdhan: () => IC.Notify.testAdhan(),
+            stopAdhan: () => IC.Notify.stopAdhan(),
+            fsSettings: () => IC.Notify.openFullScreenSettings()
           },
           change
         });
+        /* Full-screen adhan permission card: without it the adhan
+           screen never appears over the lock screen (Android 14+). */
+        const fsSlot = IC.$('#fs-slot', root);
+        const fsCheck = () => {
+          if (!fsSlot || !IC.Notify.needsFullScreen()) return;
+          IC.Notify.fullScreenGranted().then(granted => {
+            if (granted) { fsSlot.innerHTML = ''; return; }
+            fsSlot.innerHTML = `<section class="card stack" style="border:2px solid var(--gold,#D9A441)">
+              <div class="card-title" style="margin:0"><h2>${L('شاشة الأذان تحتاج إذناً', 'The adhan screen needs permission')}</h2></div>
+              <p class="small">${L('شاشة الأذان لن تظهر والهاتف مقفل حتى تسمح للتطبيق بـ«الإشعارات بملء الشاشة». بدون هذا الإذن سيصلك إشعار فقط ولن تظهر شاشة الإيقاف فوق القفل.', 'The adhan screen will not appear while the phone is locked until you allow “Full-screen notifications” for the app. Without it you only get a notification, with no stop screen over the lock screen.')}</p>
+              <div class="row wrap" style="gap:.5rem"><button class="btn sm" data-act="fsSettings">${icon('bell')}${L('فتح الإعدادات', 'Open settings')}</button></div>
+            </section>`;
+            const btn = fsSlot.querySelector('[data-act="fsSettings"]');
+            if (btn) btn.addEventListener('click', () => IC.Notify.openFullScreenSettings());
+          });
+        };
+        fsCheck();
+        const fsRecheck = () => { if (!document.hidden) fsCheck(); };
+        document.addEventListener('visibilitychange', fsRecheck);
+        window.addEventListener('focus', fsRecheck);
       }
     };
   };
