@@ -184,7 +184,22 @@
     const p = r.split('|');
     return { ar: p[0], en: p[1], cc: p[2], lat: +p[3], lng: +p[4], tz: p[5] };
   });
-  IC.cityName = c => (c.custom ? (IC.L(c.ar, c.en)) : IC.L(c.ar, c.en));
+  /* Egypt at markaz level: every governorate's centers and towns,
+     so GPS naming and prayer times follow the user's actual place
+     (e.g. إسنا، الأقصر), not only the governorate capital. */
+  if (Array.isArray(window.EGYPT_PLACES)) {
+    const seen = new Set(IC.CITIES.filter(c => c.cc === 'EG').map(c => c.ar));
+    for (const p of window.EGYPT_PLACES) {
+      if (!p || !p.ar || seen.has(p.ar)) continue;
+      seen.add(p.ar);
+      IC.CITIES.push({ ar: p.ar, en: p.en || p.ar, cc: 'EG', lat: +p.lat, lng: +p.lng, tz: 'Africa/Cairo', gov: p.gov || '', govEn: p.govEn || '' });
+    }
+  }
+  IC.cityName = c => {
+    const base = IC.L(c.ar, c.en);
+    const gov = IC.L(c.gov || '', c.govEn || '');
+    return gov && gov !== base ? base + IC.L('، ', ', ') + gov : base;
+  };
   IC.countryName = cc => (IC.COUNTRIES[cc] ? IC.L(IC.COUNTRIES[cc][0], IC.COUNTRIES[cc][1]) : '');
   IC.nearestCity = function (lat, lng) {
     let best = null, bd = 1e9;
