@@ -15,8 +15,9 @@
     const city = IC.S.get('city'), info = IC.dayInfo(today);
     const tags = [];
     if (info.friday) tags.push(L('يوم الجمعة', 'Friday'));
-    if (info.white) tags.push(L('من الأيام البيض', 'White Day'));
-    if (info.monThu && h.m !== 9) tags.push(L('صيام سنّة', 'Sunnah fast'));
+    if (info.fast) tags.push(L('اليوم صيام: ', 'Fasting today: ') + IC.tx(info.fast.label));
+    const nf = IC.nextFastDay(today, true);
+    if (nf) tags.push((nf.inDays === 1 ? L('غداً صيام: ', 'Fasting tomorrow: ') : L('أقرب صيام: ', 'Next fast: ') + IC.wd(nf.info.dow) + ' ' + N(nf.info.h.d) + ' ' + IC.hm(nf.info.h.m) + ' — ') + IC.tx(nf.info.fast.label));
     info.events.forEach(e => tags.push(IC.tx(e.name)));
     info.personal.forEach(p => tags.push(p.title));
     const ram = h.m === 9;
@@ -79,6 +80,8 @@
           click: {
             go: el => IC.go(el.dataset.v), tab: el => IC.tab(el.dataset.v),
             event: el => IC.go('event', { id: el.dataset.id }),
+            fastYes: () => { const fl = IC.S.get('fastLog') || {}; const k = D.ymd(cal.sel); if (fl[k] === 1) delete fl[k]; else fl[k] = 1; IC.S.set('fastLog', fl); IC.refresh(); },
+            fastMissed: () => { const fl = IC.S.get('fastLog') || {}; const k = D.ymd(cal.sel); if (fl[k] === 2) delete fl[k]; else fl[k] = 2; IC.S.set('fastLog', fl); IC.refresh(); },
             copyDaily: () => IC.copy(dt.ar + '\n' + (dt.quran ? dt.ref : IC.tx(daily.s))),
             fsSettings: () => IC.Notify.openFullScreenSettings()
           }
@@ -129,8 +132,7 @@
     info.personal.forEach(p => t.push(`<span class="tag g">${esc(p.title)}</span>`));
     if (info.oddNight) t.push(`<span class="tag">${L('ليلة وترية', 'Odd night')}</span>`);
     if (info.friday) t.push(`<span class="tag g">${L('الجمعة', 'Friday')}</span>`);
-    if (info.white) t.push(`<span class="tag">${L('الأيام البيض', 'White Day')}</span>`);
-    if (info.monThu && info.h.m !== 9) t.push(`<span class="tag g">${L('صيام سنّة', 'Sunnah fast')}</span>`);
+    if (info.fast) t.push(`<span class="tag g">${esc(IC.tx(info.fast.label))}</span>`);
     return t.join('');
   }
   function dayPanel(date) {
@@ -141,7 +143,9 @@
       <div class="kv"><span class="muted">${L('هجري', 'Hijri')}</span><b>${IC.fmtH(h)}</b></div>
       <div class="kv"><span class="muted">${L('ميلادي', 'Gregorian')}</span><b>${IC.fmtG(date)}</b></div>
       ${dayTags(info) ? `<div class="tags" style="margin:.6rem 0 .2rem">${dayTags(info)}</div>` : ''}
+      ${info.fast ? `<p class="small" style="margin-top:.4rem"><b>${L('يوم صيام', 'Fasting day')}:</b> ${esc(IC.tx(info.fast.label))}${IC.fastVirtue(info.fast.kind) ? ' — ' + esc(IC.tx(IC.fastVirtue(info.fast.kind))) : ''}</p>` : ''}
       ${info.noFast ? `<p class="small muted" style="margin-top:.4rem">${L('يحرم صيام هذا اليوم.', 'Fasting is prohibited on this day.')}</p>` : ''}
+      ${!info.noFast && diff <= 0 ? (() => { const fl = (IC.S.get('fastLog') || {})[D.ymd(date)]; return `<div class="row wrap" style="margin-top:.6rem;gap:.5rem"><button class="btn sm ${fl === 1 ? '' : 'ghost'}" data-act="fastYes">${icon('check')}${L('صمت هذا اليوم', 'I fasted this day')}</button>${info.h.m === 9 ? `<button class="btn sm ${fl === 2 ? '' : 'ghost'}" data-act="fastMissed">${L('أفطرت بعذر (قضاء)', 'Missed with excuse (qada)')}</button>` : ''}</div>`; })() : ''}
       ${info.events.length || info.personal.length ? `<div class="list" style="margin-top:.5rem">${info.events.map(e => `<button class="item" data-act="event" data-id="${e.id}"><span class="lead gold">${icon(e.icon)}</span><span class="grow"><span class="t">${esc(IC.tx(e.name))}</span></span>${icon('next', 'chev')}</button>`).join('')}${info.personal.map(p => `<button class="item" data-act="editPersonal" data-id="${p.id}"><span class="lead">${icon('user')}</span><span class="grow"><span class="t">${esc(p.title)}</span><br><span class="sub">${L('مناسبة شخصية', 'Personal occasion')}</span></span>${icon('next', 'chev')}</button>`).join('')}</div>` : ''}
       <div class="row wrap" style="margin-top:.8rem;gap:.5rem"><button class="btn sm ghost" data-act="addPersonal">${icon('plus')}${L('إضافة مناسبة', 'Add occasion')}</button>
       ${cal.view !== 'day' ? `<button class="btn sm ghost" data-act="dayView">${icon('clock')}${L('مواقيت هذا اليوم', 'Day view')}</button>` : ''}</div>
@@ -154,26 +158,27 @@
     for (let i = 0; i < total; i++) {
       const date = D.add(first, i - start), info = IC.dayInfo(date), g = D.parts(date);
       const other = i < start || i >= start + len;
-      const cls = ['cal-cell', other ? 'other' : '', info.friday ? 'fri' : '', info.white ? 'white' : '', info.events.length ? 'ev' : '',
+      const cls = ['cal-cell', other ? 'other' : '', info.friday ? 'fri' : '', info.white ? 'white' : '', info.h.m === 9 ? 'ram' : '', info.events.length ? 'ev' : '',
         D.diff(date, today) === 0 ? 'today' : '', D.diff(date, cal.sel) === 0 ? 'sel' : ''].join(' ');
       const label = `${IC.wd(info.dow)} ${IC.fmtH(info.h)} — ${IC.fmtG(date)}`;
       cells += `<button class="${cls}" data-act="sel" data-d="${D.ymd(date)}" aria-label="${esc(label)}" ${D.diff(date, cal.sel) === 0 ? 'aria-current="date"' : ''}>
         <span class="hd">${N(info.h.d)}</span><span class="gd">${N(g.d)}${g.d === 1 || i === 0 ? ' ' + IC.gm(g.m, true).slice(0, IC.isAr() ? 20 : 3) : ''}</span>
-        ${info.events.length || info.personal.length || info.oddNight ? `<span class="dots">${info.events.length || info.oddNight ? '<i></i>' : ''}${info.personal.length ? '<i class="p"></i>' : ''}</span>` : ''}</button>`;
+        ${info.events.length || info.personal.length || info.oddNight || info.fast || info.noFast ? `<span class="dots">${info.events.length || info.oddNight ? '<i></i>' : ''}${info.personal.length ? '<i class="p"></i>' : ''}${info.fast && info.h.m !== 9 ? '<i class="f"></i>' : ''}${info.noFast ? '<i class="x"></i>' : ''}</span>` : ''}</button>`;
     }
     const last = D.add(first, len - 1), a = D.parts(first), b = D.parts(last);
     const range = a.m === b.m ? `${IC.gm(a.m)} ${N(a.y)}` : `${IC.gm(a.m)}${a.y !== b.y ? ' ' + N(a.y) : ''} – ${IC.gm(b.m)} ${N(b.y)}`;
-    const evs = [];
+    const evs = [], fasts = [], flog = IC.S.get('fastLog') || {};
     for (let d = 1; d <= len; d++) {
       const date = D.add(first, d - 1), info = IC.dayInfo(date);
       info.events.forEach(e => { if (!e.days || d === e.d) evs.push({ d, date, name: IC.tx(e.name), id: e.id }); });
       info.personal.forEach(p => evs.push({ d, date, name: p.title, pid: p.id }));
+      if (info.fast) fasts.push({ d, date, name: IC.tx(info.fast.label), kind: info.fast.kind, logged: flog[D.ymd(date)] });
     }
     return {
       title: `${IC.hm(cal.m)} ${N(cal.y)}`, sub: range,
       body: `<div class="cal-grid" role="grid">${[0, 1, 2, 3, 4, 5, 6].map(i => `<div class="cal-dow ${i === 5 ? 'fri' : ''}">${IC.wd(i, true)}</div>`).join('')}${cells}</div>
-        <div class="legend"><span><i style="background:var(--friday)"></i>${L('الجمعة', 'Friday')}</span><span><i style="background:var(--white-day)"></i>${L('الأيام البيض', 'White Days')}</span><span><i style="background:var(--gold);border-radius:50%"></i>${L('مناسبة', 'Occasion')}</span><span><i style="background:var(--green-2);border-radius:50%"></i>${L('شخصية', 'Personal')}</span><span><i style="border:1.5px solid var(--gold)"></i>${L('اليوم', 'Today')}</span></div>`,
-      events: evs
+        <div class="legend"><span><i style="background:var(--friday)"></i>${L('الجمعة', 'Friday')}</span><span><i style="background:var(--white-day)"></i>${L('الأيام البيض', 'White Days')}</span><span><i style="background:var(--ramadan)"></i>${L('رمضان', 'Ramadan')}</span><span><i style="background:var(--fast);border-radius:50%"></i>${L('يوم صيام', 'Fasting day')}</span><span><i style="background:var(--danger);border-radius:50%"></i>${L('يحرم صيامه', 'Fasting prohibited')}</span><span><i style="background:var(--gold);border-radius:50%"></i>${L('مناسبة', 'Occasion')}</span><span><i style="border:1.5px solid var(--gold)"></i>${L('اليوم', 'Today')}</span></div>`,
+      events: evs, fasts
     };
   }
   function weekList() {
@@ -216,6 +221,7 @@
       </div><div class="col">
       ${dayPanel(cal.sel)}
       ${cal.view === 'month' && v.events.length ? `<section class="card"><div class="card-title"><h2>${L('أحداث هذا الشهر', 'This month')}</h2></div><div class="list">${v.events.map(e => `<button class="item" data-act="sel" data-d="${D.ymd(e.date)}"><span class="lead ${e.pid ? '' : 'gold'} num">${N(e.d)}</span><span class="grow"><span class="t">${esc(e.name)}</span><br><span class="sub">${IC.wd(D.dow(e.date))}${L('، ', ', ')}${IC.fmtG(e.date)}</span></span></button>`).join('')}</div></section>` : ''}
+      ${cal.view === 'month' && v.fasts && v.fasts.length ? `<section class="card"><div class="card-title"><h2>${L('أيام الصيام في هذا الشهر', 'Fasting days this month')}</h2><span class="chip">${N(v.fasts.filter(f => f.logged === 1).length)} / ${N(v.fasts.length)} ${L('صمتها', 'fasted')}</span></div>${cal.m === 9 ? `<p class="small muted">${L('كل أيام رمضان صيام. اضغط على أي يوم لتسجيل صيامك أو أيام القضاء.', 'Every day of Ramadan is a fast. Tap a day to log your fast or qada days.')}</p>` : ''}<div class="list">${v.fasts.map(f => `<button class="item" data-act="sel" data-d="${D.ymd(f.date)}"><span class="lead num">${N(f.d)}</span><span class="grow"><span class="t">${esc(f.name)}</span><br><span class="sub">${IC.wd(D.dow(f.date))}${L('، ', ', ')}${IC.fmtG(f.date)}${f.logged === 1 ? ' · ' + L('صمته ✓', 'Fasted ✓') : f.logged === 2 ? ' · ' + L('قضاء', 'Qada') : ''}</span></span></button>`).join('')}</div>${(() => { const fl = IC.S.get('fastLog') || {}; const q = Object.keys(fl).filter(k => fl[k] === 2).length; return q ? `<p class="small" style="margin-top:.5rem"><b>${L('أيام قضاء مسجلة', 'Recorded qada days')}:</b> ${N(q)}</p>` : ''; })()}</section>` : ''}
       <p class="muted small center">${L('طريقة التقويم: ', 'Calendar method: ')}${H.methodName(IC.S.get('hijriMethod'))}${+IC.S.get('hijriOffset') ? L(' · تعديل ', ' · adjusted ') + N((IC.S.get('hijriOffset') > 0 ? '+' : '') + IC.S.get('hijriOffset')) + L(' يوم', ' day') : ''}. ${L('قد تختلف بدايات الشهور بحسب رؤية الهلال.', 'Month starts may differ with moon sighting.')}</p>
       </div></div>`;
     return {

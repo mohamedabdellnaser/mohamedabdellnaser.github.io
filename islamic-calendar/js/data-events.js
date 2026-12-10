@@ -271,12 +271,44 @@
   IC.dayInfo = function (date) {
     const h = IC.H.fromG(date), dow = IC.D.dow(date);
     const noFast = (h.m === 10 && h.d === 1) || (h.m === 12 && h.d >= 10 && h.d <= 13);
+    const white = h.d >= 13 && h.d <= 15 && !(h.m === 12 && h.d === 13);
+    const monThu = (dow === 1 || dow === 4) && !noFast;
+    let fast = null;
+    if (!noFast) {
+      if (h.m === 9) fast = { kind: 'ramadan', label: ['صيام رمضان', 'Ramadan fast'] };
+      else if (h.m === 12 && h.d === 9) fast = { kind: 'arafah', label: ['يوم عرفة', 'Day of \u2018Arafah'] };
+      else if (h.m === 1 && h.d === 10) fast = { kind: 'ashura', label: ['يوم عاشوراء', '\u2018Ashura'] };
+      else if (h.m === 1 && h.d === 9) fast = { kind: 'tasua', label: ['تاسوعاء', 'Tasu\u2018a'] };
+      else if (h.m === 12 && h.d >= 1 && h.d <= 8) fast = { kind: 'dhulhijjah', label: ['من عشر ذي الحجة', 'First ten of Dhul-Hijjah'] };
+      else if (h.m === 10 && h.d >= 2 && h.d <= 7) fast = { kind: 'shawwal', label: ['من الست من شوال', 'Six of Shawwal'] };
+      else if (white) fast = { kind: 'white', label: ['الأيام البيض', 'White Days'] };
+      else if (monThu) fast = { kind: 'monthu', label: ['صيام الاثنين والخميس', 'Monday & Thursday fast'] };
+    }
     return {
-      h, dow, friday: dow === 5,
-      white: h.d >= 13 && h.d <= 15 && !(h.m === 12 && h.d === 13),
-      monThu: (dow === 1 || dow === 4) && !noFast,
+      h, dow, friday: dow === 5, white, monThu, fast,
       oddNight: h.m === 9 && h.d >= 21 && h.d % 2 === 1,
       events: IC.eventsOnH(h), personal: IC.personalOn(date, h), noFast
     };
+  };
+  IC.fastVirtue = function (kind) {
+    const V = {
+      ramadan: ['صيام رمضان ركن من أركان الإسلام', 'Fasting Ramadan is a pillar of Islam'],
+      arafah: ['صيامه يكفّر السنة الماضية والباقية — صحيح مسلم', 'Fasting it expiates the past and coming years — Sahih Muslim'],
+      ashura: ['صيامه يكفّر السنة التي قبله — صحيح مسلم', 'Fasting it expiates the previous year — Sahih Muslim'],
+      tasua: ['يُستحب صيامه مع عاشوراء — صحيح مسلم', 'Recommended to fast with \u2018Ashura — Sahih Muslim'],
+      dhulhijjah: ['العمل الصالح فيها أحب إلى الله — صحيح البخاري', 'Righteous deeds in these days are most beloved to Allah — Sahih al-Bukhari'],
+      shawwal: ['من صام رمضان ثم أتبعه ستاً من شوال كان كصيام الدهر — صحيح مسلم', 'Whoever fasts Ramadan then six of Shawwal, it is as if he fasted the year — Sahih Muslim'],
+      white: ['صيام ثلاثة أيام من كل شهر كصيام الدهر — متفق عليه', 'Fasting three days of every month is like fasting the whole year — agreed upon'],
+      monthu: ['تُعرض الأعمال يوم الاثنين والخميس — سنن الترمذي', 'Deeds are presented on Mondays and Thursdays — Sunan al-Tirmidhi']
+    };
+    return V[kind] || null;
+  };
+  /* Next fasting day on/after `from` (skips today when after=true) */
+  IC.nextFastDay = function (from, after) {
+    for (let i = after ? 1 : 0; i < 45; i++) {
+      const date = IC.D.add(from, i), info = IC.dayInfo(date);
+      if (info.fast) return { date, info, inDays: i };
+    }
+    return null;
   };
 })(window.IC);

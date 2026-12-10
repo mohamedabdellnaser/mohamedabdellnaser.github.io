@@ -177,7 +177,8 @@
     /* Azkar: prayer-relative (Fajr/Asr + offset minutes) or a fixed clock time */
     const azkarAt = (mode, offset, clock, prayerKey) => (mode === 'time' || !t[prayerKey] ? at(clock) : new Date(t[prayerKey].getTime() + (+offset || 0) * 60000));
     if (n.azkarM) out.push({ key: 'azkar-m', at: azkarAt(n.azkarMMode, n.azkarMOffset, n.azkarMTime, 'fajr'), win: 3 * 36e5, title: IC.L('أذكار الصباح', 'Morning adhkar'), body: IC.L('حان وقت أذكار الصباح', 'Time for your morning remembrance'), go: ['azkarList', { id: 'morning' }] });
-    if (n.azkarE) out.push({ key: 'azkar-e', at: azkarAt(n.azkarEMode, n.azkarEOffset, n.azkarETime, 'asr'), win: 3 * 36e5, title: IC.L('أذكار المساء', 'Evening adhkar'), body: IC.L('حان وقت أذكار المساء', 'Time for your evening remembrance'), go: ['azkarList', { id: 'evening' }] });
+    const azkarEAt = n.azkarEMode === 'maghrib' && t.maghrib ? new Date(t.maghrib.getTime() - (+n.azkarEOffset || 0) * 60000) : azkarAt(n.azkarEMode, n.azkarEOffset, n.azkarETime, 'asr');
+    if (n.azkarE) out.push({ key: 'azkar-e', at: azkarEAt, win: 3 * 36e5, title: IC.L('أذكار المساء', 'Evening adhkar'), body: IC.L('حان وقت أذكار المساء', 'Time for your evening remembrance'), go: ['azkarList', { id: 'evening' }] });
 
     if (h.m === 9) {
       if (n.suhoor && t.imsak) {
@@ -218,6 +219,9 @@
     }
     if (n.whiteDays && th.d === 13 && info.white && th.m !== 9) dayBefore('white', IC.L('غداً أول الأيام البيض', 'The White Days start tomorrow'), IC.L(`صيام ١٣ و١٤ و١٥ من ${IC.hm(th.m)} سنّة`, `Fasting the 13th–15th of ${IC.hm(th.m)} is a Sunnah`));
     if (n.monThu && info.monThu && th.m !== 9) dayBefore('monthu', IC.L(`غداً ${IC.wd(info.dow)}`, `Tomorrow is ${IC.wd(info.dow)}`), IC.L('صيام الاثنين والخميس سنّة', 'Fasting Mondays and Thursdays is a Sunnah'));
+    if (n.dhulHijjah !== false && th.m === 12 && th.d === 1) dayBefore('dhulhijjah', IC.L('غداً أول عشر ذي الحجة', 'The first ten of Dhul-Hijjah start tomorrow'), IC.L('صيام التسع الأوائل سنّة، والعمل الصالح فيها أحب إلى الله', 'Fasting the first nine days is a Sunnah; righteous deeds in them are most beloved to Allah'));
+    if (n.shawwal6 !== false && th.m === 10 && th.d === 2) dayBefore('shawwal6', IC.L('الست من شوال', 'Six days of Shawwal'), IC.L('من صام رمضان ثم أتبعه ستاً من شوال كان كصيام الدهر — صحيح مسلم', 'Whoever fasts Ramadan and follows it with six of Shawwal, it is as if he fasted the year — Sahih Muslim'));
+    if (n.ashura && th.m === 1 && th.d === 9) dayBefore('tasua', IC.L('غداً تاسوعاء', 'Tomorrow is Tasu\u2018a'), IC.L('يُستحب صيام التاسع مع عاشوراء — صحيح مسلم', 'It is recommended to fast the 9th with \u2018Ashura — Sahih Muslim'));
     if (n.events) {
       for (const e of info.events) {
         if (covered.has(e.id) || (e.days && th.d !== e.d)) continue;

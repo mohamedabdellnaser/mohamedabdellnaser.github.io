@@ -22,13 +22,14 @@ window.IC = window.IC || {};
       azkarM: true, azkarMMode: 'fajr', azkarMOffset: 30, azkarMTime: '06:30',
       azkarE: true, azkarEMode: 'asr', azkarEOffset: 30, azkarETime: '17:00',
       whiteDays: true, monThu: true, arafah: true, ashura: true, events: true, ramadan: true,
+      dhulHijjah: true, shawwal6: true,
       eidFitr: true, eidAdha: true, eventLead: 1,
       suhoor: true, suhoorBefore: 45, iftar: true, dayTime: '20:00'
     },
     tasbih: { phrase: 0, custom: '', target: 33, count: 0, total: 0, vibrate: true, rounds: 0 },
     quran: { last: null, bookmarks: [], font: 1.6, night: false, translation: true },
     azkarProgress: {}, personal: [], tasks: { custom: [], done: {} },
-    ramadan: {}, khatma: { juz: [] }, zakat: {}, inbox: [], fired: {}
+    ramadan: {}, khatma: { juz: [] }, zakat: {}, inbox: [], fired: {}, fastLog: {}
   };
   let mem = {};
   let storageOk = true;
