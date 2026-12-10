@@ -18,9 +18,9 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Download Noor 2.1.0 source
+      - name: Download Noor 2.2.0 source
         run: |
-          curl -fL -o noor-source.zip "https://mohamedabdellnaser.github.io/islamic-calendar/noor-v2.1.0-source.zip"
+          curl -fL -o noor-source.zip "https://mohamedabdellnaser.github.io/islamic-calendar/noor-v2.2.0-source.zip"
           unzip -q noor-source.zip
           ls islamic-calendar/mobile
 
@@ -66,7 +66,7 @@ jobs:
       - name: Upload signed builds
         uses: actions/upload-artifact@v4
         with:
-          name: noor-2.1.0-signed
+          name: noor-2.2.0-signed
           path: |
             islamic-calendar/mobile/android/app/build/outputs/bundle/release/*.aab
             islamic-calendar/mobile/android/app/build/outputs/apk/release/*.apk
