@@ -362,7 +362,7 @@
   V.about = function () {
     return {
       title: L('عن التطبيق', 'About'),
-      html: `<section class="card hero center"><div class="hmonth">${L('نور: التقويم الإسلامي', 'Noor: Islamic Calendar')}</div><div class="hyear">Noor: Islamic Calendar · ${L('الإصدار', 'Version')} ${N('2.1.0')}</div></section>
+      html: `<section class="card hero center"><div class="hmonth">${L('نور: التقويم الإسلامي', 'Noor: Islamic Calendar')}</div><div class="hyear">Noor: Islamic Calendar · ${L('الإصدار', 'Version')} ${N('2.2.0')}</div></section>
         <section class="card prose"><h2>${L('المصادر', 'Sources')}</h2><ul>
           <li>${L('التاريخ الهجري: تقويم أم القرى (جداول يونيكود CLDR/ICU المضمّنة في المتصفح)، مع الحساب الجدولي كبديل، وإمكانية التعديل اليدوي بحسب الرؤية.', 'Hijri dates: the Umm al-Qura calendar (Unicode CLDR/ICU tables built into the browser), with tabular arithmetic as an alternative and a manual adjustment for local sighting.')}</li>
           <li>${L('مواقيت الصلاة: حساب فلكي لموضع الشمس وفق زوايا الهيئات المعتمدة (أم القرى، رابطة العالم الإسلامي، الهيئة المصرية، وغيرها).', 'Prayer times: astronomical solar-position calculation using the angles of recognised authorities (Umm al-Qura, Muslim World League, Egyptian Authority and others).')}</li>
