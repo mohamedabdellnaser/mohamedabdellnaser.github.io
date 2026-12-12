@@ -45,7 +45,7 @@ svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-wi
 .lang:hover { color: var(--ink); background: var(--surface-2); }
 .icon-btn { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 0; background: none; color: var(--muted); display: grid; place-items: center; cursor: pointer; }
 .icon-btn:hover { color: var(--ink); background: var(--surface-2); }
-@media (max-width: 760px) { .head-row { gap: .4rem .6rem; } .nav { order: 3; width: 100%; margin-inline-start: 0; padding-bottom: .25rem; flex-wrap: wrap; justify-content: center; gap: .15rem; overflow-x: visible; } .nav a { padding: .35rem .55rem; font-size: .84rem; } .head-tools { margin-inline-start: auto; } .brand span:last-child { font-size: .92rem; } }
+@media (max-width: 760px) { .site-head { position: static; } .head-row { gap: .4rem .6rem; } .nav { order: 3; width: 100%; margin-inline-start: 0; padding-bottom: .25rem; flex-wrap: wrap; justify-content: center; gap: .15rem; overflow-x: visible; } .nav a { padding: .35rem .55rem; font-size: .84rem; } .head-tools { margin-inline-start: auto; } .brand span:last-child { font-size: .92rem; } }
 
 /* Hero */
 .hero { display: grid; gap: 2rem; align-items: center; padding-block: 3rem 2.5rem; }
@@ -158,6 +158,7 @@ svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-wi
 
 /* Contact and footer */
 .socials { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); margin-top: 1.5rem; }
+@media (min-width: 600px) { .socials { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .social { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 1.1rem; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; min-width: 0; }
 .social:hover { border-color: var(--accent); }
 .social.mail { grid-column: 1 / -1; }
