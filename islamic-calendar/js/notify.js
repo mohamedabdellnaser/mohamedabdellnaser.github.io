@@ -314,7 +314,7 @@
     const set = IC.S.set;
     IC.S.set = function (path, val) {
       set(path, val);
-      if (/^(notif|city|method|asr|highLat|imsakMin|hijri|lang|digits|timeFormat|personal)/.test(path)) N.syncNative();
+      if (/^(notif|city|method|asr|highLat|imsakMin|timeAdjust|hijri|lang|digits|timeFormat|personal)/.test(path)) N.syncNative();
     };
   };
   N.testAdhan = function () {

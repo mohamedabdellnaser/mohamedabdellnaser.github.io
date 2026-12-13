@@ -48,6 +48,8 @@
         <div class="field"><span>${L('مذهب حساب العصر', 'Asr calculation')}</span>${IC.ui.seg('asr', S.get('asr'), [['shafi', L('الجمهور', 'Standard')], ['hanafi', L('حنفي', 'Hanafi')]])}</div>
         <label class="field"><span>${L('خطوط العرض المرتفعة (الفجر والعشاء)', 'High latitudes (Fajr and Isha)')}</span>${IC.ui.select('highLat', S.get('highLat'), [['angle', L('بحسب الزاوية (موصى به)', 'Angle-based (recommended)')], ['middle', L('منتصف الليل', 'Middle of the night')], ['seventh', L('سُبع الليل', 'One-seventh of the night')], ['none', L('بدون تعديل', 'No adjustment')]], 'st-highlat')}</label>
         <label class="field"><span>${L('الإمساك قبل الفجر (بالدقائق)', 'Imsak before Fajr (minutes)')}</span>${IC.ui.select('imsak', S.get('imsakMin'), [0, 5, 10, 15, 20].map(v => [v, N(v)]), 'st-imsak')}</label>
+        <label class="field"><span>${L('تعديل المواقيت يدوياً (بالدقائق)', 'Manual time adjustment (minutes)')}</span>${IC.ui.select('timeAdjust', S.get('timeAdjust') || 0, [-30,-25,-20,-15,-12,-10,-8,-5,-3,-2,-1,0,1,2,3,5,8,10,12,15,20,25,30].map(v => [v, v === 0 ? L('بدون تعديل', 'No adjustment') : (v > 0 ? '+' : '−') + N(Math.abs(v))]), 'st-timeadjust')}</label>
+        <p class="muted small">${L('لو مسجدك بيأذن بعد المواقيت المحسوبة أو قبلها بدقائق ثابتة، ظبط التعديل هنا وهيتطبق على كل الصلوات والأذان.', 'If your mosque calls the adhan a fixed number of minutes after or before the calculated times, set the adjustment here; it applies to all prayers and the adhan.')}</p>
       </section>
       </div><div class="col">
       <section class="card stack"><div class="card-title" style="margin:0"><h2>${L('التقويم الهجري', 'Hijri calendar')}</h2></div>
@@ -107,7 +109,7 @@
           change: {
             method: el => { S.set('autoMethod', false); set('method', el.value); },
             autoMethod: el => { S.set('autoMethod', el.checked); if (el.checked) C.setCity(S.get('city'), true); else IC.refresh(); },
-            highLat: el => set('highLat', el.value), imsak: el => set('imsakMin', +el.value), hmethod: el => set('hijriMethod', el.value),
+            highLat: el => set('highLat', el.value), imsak: el => set('imsakMin', +el.value), timeAdjust: el => set('timeAdjust', +el.value), hmethod: el => set('hijriMethod', el.value),
             saveLoc: el => {
               S.set('saveLocation', el.checked);
               const c = S.get('city');

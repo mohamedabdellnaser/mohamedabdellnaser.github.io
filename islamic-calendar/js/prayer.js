@@ -129,14 +129,15 @@
     const c = IC.S.get('city'), cfg = P.cfg();
     const h = IC.H.fromG(date);
     cfg.ramadan = h.m === 9;
-    const key = [IC.D.ymd(date), c.lat, c.lng, cfg.method, cfg.asr, cfg.highLat, cfg.ramadan, IC.S.get('imsakMin')].join('|');
+    const adj = +IC.S.get('timeAdjust') || 0;
+    const key = [IC.D.ymd(date), c.lat, c.lng, cfg.method, cfg.asr, cfg.highLat, cfg.ramadan, IC.S.get('imsakMin'), adj].join('|');
     if (cache[key]) return cache[key];
     const p = IC.D.parts(date);
     const t = compute(p.y, p.m, p.d, c.lat, c.lng, cfg);
     const out = {};
     const round = ms => Math.round(ms / 60000) * 60000;
     for (const k of ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha']) {
-      out[k] = isNaN(t[k]) ? null : new Date(round(date.getTime() + t[k] * 36e5));
+      out[k] = isNaN(t[k]) ? null : new Date(round(date.getTime() + t[k] * 36e5) + adj * 60000);
     }
     out.imsak = out.fajr ? new Date(out.fajr.getTime() - (+IC.S.get('imsakMin') || 0) * 60000) : null;
     cache[key] = out;

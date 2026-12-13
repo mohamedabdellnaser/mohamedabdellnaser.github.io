@@ -9,7 +9,7 @@ window.IC = window.IC || {};
     lang: 'ar', theme: 'auto', fontScale: 1, digits: 'arab', timeFormat: '12',
     city: { ar: 'مكة المكرمة', en: 'Makkah', cc: 'SA', lat: 21.4225, lng: 39.8262, tz: 'Asia/Riyadh' },
     locMode: 'manual', saveLocation: true,
-    method: 'makkah', asr: 'shafi', highLat: 'angle', imsakMin: 10, autoMethod: true,
+    method: 'makkah', asr: 'shafi', highLat: 'angle', imsakMin: 10, autoMethod: true, timeAdjust: 0,
     hijriMethod: 'umalqura', hijriOffset: 0,
     notif: {
       enabled: true, sound: true,
