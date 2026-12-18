@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منصة الأقصر الخضراء | نموذج أولي</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,Tahoma,sans-serif;margin:0;background:#f2f7f2;color:#17301f;line-height:1.7}
+header{background:linear-gradient(135deg,#14532d,#0e7c86);color:#fff;padding:28px 18px;text-align:center}
+header h1{margin:0;font-size:28px}.badge{background:#f2c94c;color:#17301f;border-radius:20px;padding:2px 12px;font-weight:bold;font-size:13px}
+main{max-width:920px;margin:auto;padding:16px}section{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px #0001}
+h2{color:#14532d;margin-top:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{background:#eef7ee;border-radius:12px;padding:14px;text-align:center}.num{font-size:30px;font-weight:800;color:#0e7c86}
+label{display:block;margin:10px 0 4px;font-weight:bold}input,select,textarea{width:100%;padding:11px;border:1px solid #bbb;border-radius:10px;font:inherit}
+button{background:#14532d;color:#fff;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:bold;cursor:pointer;margin-top:12px}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:right}
+.bar{height:22px;background:#0e7c86;border-radius:6px;margin:4px 0;color:#fff;padding:0 8px;font-size:13px;min-width:60px}
+small{color:#666}.ok{color:#14532d;font-weight:bold}
+</style></head><body>
+<header><span class="badge">نموذج أولي تجريبي - بيانات توضيحية</span>
+<h1>🌿 منصة الأقصر الخضراء</h1>
+<p>منصة الأقصر الرقمية لتقليل النفايات وترشيد الطاقة<br>فصل النفايات • تنسيق الجمع • متابعة الأثر</p></header>
+<main>
+<section><h2>📊 لوحة الأثر</h2><div class="grid">
+<div class="card"><div class="num" id="kg">0</div>كجم نفايات تم تحويلها عن المدافن</div>
+<div class="card"><div class="num" id="kwh">0</div>كيلوواط/ساعة طاقة تم توفيرها</div>
+<div class="card"><div class="num" id="req">0</div>طلب جمع إعادة تدوير</div>
+<div class="card"><div class="num" id="co2">0</div>كجم CO₂ تم تجنبه</div></div>
+<p><small>الأرقام تبدأ ببيانات تجريبية للعرض، وتزيد مع كل طلب جمع تسجله بنفسك على هذا الجهاز.</small></p>
+<h3>النفايات حسب النوع (كجم)</h3><div id="chart"></div></section>
+
+<section><h2>🗓️ جدول وتذكيرات فصل النفايات</h2>
+<table><tr><th>اليوم</th><th>النوع</th><th>إرشاد</th></tr>
+<tr><td>السبت والثلاثاء</td><td>بلاستيك</td><td>اشطف الزجاجات واضغطها</td></tr>
+<tr><td>الأحد والأربعاء</td><td>ورق وكرتون</td><td>حافظ عليه جافاً ومطوياً</td></tr>
+<tr><td>الاثنين والخميس</td><td>زجاج ومعدن</td><td>لف الزجاج المكسور بأمان</td></tr>
+<tr><td>يومياً</td><td>عضوي</td><td>بقايا طعام في كيس مغلق</td></tr></table>
+<label>فعّل تذكيراً أسبوعياً</label><select id="remind"><option>السبت 8 صباحاً - بلاستيك</option><option>الأحد 8 صباحاً - ورق وكرتون</option><option>الاثنين 8 صباحاً - زجاج ومعدن</option></select>
+<button onclick="saveReminder()">حفظ التذكير</button> <span id="remindMsg" class="ok"></span></section>
+
+<section><h2>♻️ طلب جمع إعادة تدوير</h2>
+<form id="form">
+<label>الاسم</label><input id="name" required placeholder="اسمك أو اسم المحل">
+<label>نوع الحساب</label><select id="type"><option>أسرة</option><option>محل صغير</option></select>
+<label>المنطقة في الأقصر</label><select id="area"><option>منشأة العماري</option><option>مدينة الأقصر</option><option>البياضية</option><option>الطود</option><option>الكرنك</option><option>أخرى</option></select>
+<label>نوع النفايات</label><select id="kind"><option>بلاستيك</option><option>ورق وكرتون</option><option>زجاج</option><option>معدن</option><option>مختلط</option></select>
+<label>الكمية التقريبية (كجم)</label><input id="qty" type="number" min="1" value="5" required>
+<label>اليوم المفضل للجمع</label><input id="day" type="date" required>
+<label>ملاحظات</label><textarea id="notes" rows="2" placeholder="أي تفاصيل تساعد جامع إعادة التدوير"></textarea>
+<button type="submit">إرسال طلب الجمع</button></form>
+<p id="formMsg" class="ok"></p>
+<h3>طلباتي المحفوظة على هذا الجهاز</h3><div id="list"></div></section>
+
+<section><h2>💡 ترشيد الطاقة</h2><ul>
+<li>استبدل اللمبات بلمبات LED: توفير حتى 80% من إضاءة المنزل.</li>
+<li>اضبط التكييف على 24–25 درجة ونظّف الفلتر شهرياً.</li>
+<li>افصل الأجهزة غير المستخدمة من الكهرباء بدل وضع الاستعداد.</li>
+<li>شغّل الغسالة بحمولة كاملة وبماء بارد عند الإمكان.</li></ul></section>
+
+<section><h2>ℹ️ عن المشروع</h2>
+<p>منصة عربية مجانية لأسر ومحلات الأقصر الصغيرة، تبدأ من منشأة العماري وتتوسع في صعيد مصر. أهداف التنمية المستدامة 7 و12 و13.</p>
+<p><small>نموذج أولي للعرض والتجربة - لا يتم إرسال بياناتك لأي خادم، كل شيء محفوظ محلياً على جهازك.</small></p></section>
+</main>
+<script>
+const demo={kg:1240,kwh:386,req:87,co2:912,kinds:{'بلاستيك':420,'ورق وكرتون':510,'زجاج':180,'معدن':130}};
+let data=JSON.parse(localStorage.getItem('luxorGreen')||'null')||{...demo,kinds:{...demo.kinds},requests:[]};
+function save(){localStorage.setItem('luxorGreen',JSON.stringify(data))}
+function render(){
+ kg.textContent=data.kg;kwh.textContent=data.kwh;req.textContent=data.req;co2.textContent=data.co2;
+ const max=Math.max(...Object.values(data.kinds));
+ chart.innerHTML=Object.entries(data.kinds).map(([k,v])=>`<div>${k}</div><div class="bar" style="width:${Math.round(v/max*100)}%">${v} كجم</div>`).join('');
+ list.innerHTML=data.requests.length?'<table><tr><th>الاسم</th><th>النوع</th><th>الكمية</th><th>اليوم</th><th>الحالة</th></tr>'+data.requests.map(r=>`<tr><td>${r.name} (${r.type} - ${r.area})</td><td>${r.kind}</td><td>${r.qty} كجم</td><td>${r.day}</td><td>قيد التنسيق</td></tr>`).join('')+'</table>':'<small>لا توجد طلبات بعد - أرسل أول طلب من النموذج أعلاه.</small>';
+}
+form.onsubmit=e=>{e.preventDefault();const q=+qty.value;
+ data.requests.unshift({name:name.value,type:type.value,area:area.value,kind:kind.value,qty:q,day:day.value});
+ data.kg+=q;data.req+=1;data.co2+=Math.round(q*0.74);data.kwh+=Math.round(q*0.31);
+ if(data.kinds[kind.value]!==undefined)data.kinds[kind.value]+=q;
+ save();render();formMsg.textContent='✅ تم استلام طلبك وحفظه، وسيتم تنسيق الجمع في اليوم المفضل.';form.reset();qty.value=5;};
+function saveReminder(){localStorage.setItem('luxorReminder',remind.value);remindMsg.textContent='✅ تم حفظ التذكير: '+remind.value;}
+render();
+</script></body></html>
