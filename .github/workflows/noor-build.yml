@@ -21,7 +21,20 @@ jobs:
       - name: Download Noor 2.3.0 source
         run: |
           curl -fL -o noor-source.zip "https://mohamedabdellnaser.github.io/islamic-calendar/noor-v2.3.0-source.zip"
-          unzip -q noor-source.zip
+          python3 - <<'PY'
+          import os, zipfile
+          with zipfile.ZipFile("noor-source.zip") as z:
+              for name in z.namelist():
+                  path = name.replace("\\", "/")
+                  if path.endswith("/"):
+                      os.makedirs(path, exist_ok=True)
+                      continue
+                  parent = os.path.dirname(path)
+                  if parent:
+                      os.makedirs(parent, exist_ok=True)
+                  with open(path, "wb") as f:
+                      f.write(z.read(name))
+          PY
           ls islamic-calendar/mobile
 
       - name: Install dependencies and sync Capacitor
