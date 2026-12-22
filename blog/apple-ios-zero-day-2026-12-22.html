@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آبل تسد ثغرة آيفون استُخدمت في هجمات موجّهة… حدّث جهازك دلوقتي | مقالات Mohamed Abdellnaser</title>
+<meta name="description" content="أصدرت آبل iOS 27.3.1 وiPadOS 27.3.1 لسد ثغرة في مكوّن النسخ الاحتياطي قالت إنها ربما استُغلت في هجوم شديد التعقيد ضد أفراد بعينهم، إضافة إلى ثغرتي خصوصية وشهادات.">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="article">
+<meta property="og:title" content="آبل تسد ثغرة آيفون استُخدمت في هجمات موجّهة… حدّث جهازك دلوقتي">
+<meta property="og:description" content="ثغرة في النسخ الاحتياطي قد تسمح بتشغيل أكواد على الآيفون، وآبل تقول إنها ربما استُخدمت ضد أفراد مستهدفين. التحديث الجديد يسدها مع ثغرتين أخريين.">
+<meta property="og:image" content="https://mohamedabdellnaser.github.io/assets/workspace.jpg">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css?v=8">
+<script>try{var m=localStorage.getItem('theme');if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
+<style>
+.article{max-width:760px;margin:0 auto}
+.article h1{line-height:1.5;font-size:1.9rem;margin:14px 0 10px}
+.article .post-meta{font-size:.9rem;opacity:.7;margin-bottom:22px}
+.article p{line-height:2;font-size:1.06rem;margin:0 0 16px}
+.article h2{font-size:1.3rem;margin:28px 0 10px;line-height:1.6}
+.article ul{line-height:2;font-size:1.04rem;padding-inline-start:22px;margin:0 0 16px}
+.post-tag{display:inline-block;padding:2px 10px;border-radius:999px;background:#0E7C86;color:#fff;font-size:.8rem}
+.facts{border:1px solid var(--line,#e3e0d8);border-radius:16px;padding:16px 20px;margin:20px 0;background:var(--card,#fff)}
+.facts h2{margin-top:0}
+.sources{font-size:.92rem;opacity:.85}
+.sources a{word-break:break-all}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="../"><img class="mark-img" src="../assets/logo-badge.svg" alt="" width="34" height="34"><span>Mohamed Abdellnaser</span></a>
+    <nav class="nav" aria-label="أقسام الموقع"><a href="../#about">عنّي</a><a href="../#works">أعمالي</a><a href="../apps.html">تطبيقاتي</a><a href="./" aria-current="page">مقالات</a><a href="../opportunities/">فرص شبابية</a><a href="../#experience">الخبرات</a><a href="../#contact">تواصل</a></nav>
+    <div class="head-tools">
+      <button class="icon-btn" type="button" id="theme" aria-label="تبديل المظهر"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap section first">
+<article class="article">
+  <span class="post-tag">أمن سيبراني</span>
+  <h1>آبل تسد ثغرة آيفون استُخدمت في هجمات موجّهة… حدّث جهازك دلوقتي</h1>
+  <p class="post-meta">22 ديسمبر 2026 · بقلم Mohamed Abdellnaser · قراءة 3 دقائق</p>
+
+  <p>لو معاك آيفون أو آيباد، فالتحديث اللي نزل امبارح مش تحديث عادي يتأجل. أصدرت آبل يوم الاثنين <strong>iOS 27.3.1</strong> و<strong>iPadOS 27.3.1</strong> لسد ثلاث ثغرات أمنية، أخطرها ثغرة في مكوّن النسخ الاحتياطي قالت الشركة نفسها إنها «ربما استُغلت في هجوم شديد التعقيد ضد أفراد مستهدفين بعينهم» على إصدارات أقدم من iOS 27.3. يعني الثغرة مش نظرية: فيه بلاغ بأنها استُخدمت فعلاً، ولو ضد عدد محدود من الأشخاص.</p>
+
+  <h2>الثغرة فين بالضبط؟</h2>
+  <p>الثغرة مسجلة برقم <strong>CVE-2026-145459</strong>، وموجودة في مكوّن اسمه <strong>MobileBackup</strong>، وهو الجزء المسؤول عن النسخ الاحتياطي للجهاز. بحسب نشرة آبل الأمنية، معالجة قاعدة بيانات SQLite مصممة خصيصاً بشكل خبيث أثناء النسخ الاحتياطي ممكن تؤدي إلى تشغيل أكواد على الجهاز، وهو أخطر نوع من الثغرات لأن المهاجم يقدر ينفّذ تعليمات من اختياره. آبل سدّت المشكلة بتقييد المجلدات اللي يُسمح فيها بمعالجة قواعد البيانات دي أثناء النسخ الاحتياطي، وقيّمت تقارير أمنية خطورتها عند <strong>7.0 من 10</strong>.</p>
+  <p>اللي اكتشف الثغرة وبلّغ عنها باحثان معروفان في مجال رصد برمجيات التجسس: <strong>Maddie Stone</strong> من OpenAI، و<strong>Bill Marczak</strong> من مختبر Citizen Lab بجامعة تورونتو، وهو مختبر متخصص في تتبع التجسس الرقمي ضد المجتمع المدني. عشان كده بترجّح تقارير أمنية أن الثغرة ربما كانت جزءاً من هجمات برمجيات تجسس موجّهة، لكن ده ترجيح من الباحثين، مش تأكيد من آبل: الشركة لم تعلن مين المستهدفون، ولا مين المهاجم، ولا إزاي قاعدة البيانات الخبيثة بتوصل للجهاز أصلاً.</p>
+
+  <div class="facts">
+    <h2>المؤكد والمُبلَّغ عنه في سطور</h2>
+    <ul>
+      <li>المؤكد من آبل: الثغرة في MobileBackup، وقد تسمح بتشغيل أكواد، وربما استُغلت ضد أفراد مستهدفين على إصدارات قبل iOS 27.3.</li>
+      <li>التحديث متاح لآيفون 11 والأحدث، ولموديلات آيباد برو وآير وميني المدعومة، بحسب نشرة آبل.</li>
+      <li>غير المؤكد: هوية المهاجم والمستهدفين، وعدد المتضررين، وطريقة وصول الهجوم إلى الجهاز — آبل لم تنشر أي تفاصيل عنها.</li>
+      <li>التحديث نفسه يسد ثغرة WebKit كانت تكشف عنوان IP الحقيقي رغم تشغيل Private Relay، وثغرة تحقق من الشهادات قد تسمح باعتراض حركة الشبكة.</li>
+    </ul>
+  </div>
+
+  <h2>ثغرتان تانيين في نفس التحديث</h2>
+  <p>التحديث مش واقف عند ثغرة النسخ الاحتياطي. الثغرة التانية في محرك متصفح سفاري <strong>WebKit</strong> برقم CVE-2026-145443، وكانت بتسمح لموقع إنه يعرف عنوان IP الحقيقي للمستخدم حتى لو مفعّل خدمة <strong>iCloud Private Relay</strong> اللي هدفها أصلاً إخفاء العنوان ده. والمفارقة أن الثغرة دي كانت اتسدت قبل كده في أغسطس، لكنها رجعت تظهر مع iOS 27.3 الأسبوع اللي فات، بحسب باحثين رصدوها. أما الثغرة التالتة ففي مكتبة <strong>BoringSSL</strong> برقم CVE-2026-114015، وهي مشكلة في التحقق من الشهادات الرقمية قد تسمح لمهاجم في موقع مميز على الشبكة باعتراض حركة الاتصال، وخطورتها مقيّمة عند 8.1 من 10.</p>
+
+  <h2>تعمل إيه دلوقتي؟</h2>
+  <p>الخطوة بسيطة ومش محتاجة خبرة: ادخل على <strong>الإعدادات، ثم عام، ثم تحديث البرامج</strong>، ونزّل iOS 27.3.1 أو iPadOS 27.3.1 لو جهازك مدعوم. صحيح أن آبل بتتكلم عن هجمات موجهة لأفراد بعينهم، يعني الخطر على المستخدم العادي أقل بكتير من خطر استهداف صحفي أو ناشط مثلاً، لكن بمجرد إعلان الثغرة وطريقة سدها، بتبدأ جهات تانية تحاول تستغلها على نطاق أوسع ضد الأجهزة اللي لسه ما حدّثتش. وده سبب إن التحديثات الأمنية بالذات ما ينفعش تتأجل أسابيع بحجة «أستنى أشوف تجارب الناس».</p>
+
+  <h2>الخلاصة</h2>
+  <p>آبل سدّت ثغرة نسخ احتياطي خطيرة ربما استُخدمت فعلاً في هجمات موجهة، ومعاها ثغرة خصوصية في Private Relay وثغرة شهادات. اللي نعرفه مؤكداً محدود، واللي لسه مجهول كتير، لكن التصرف الصح واحد: حدّث جهازك النهاردة، وخلّي التحديثات التلقائية شغالة عشان ما تعتمدش على إنك تفتكر بنفسك كل مرة.</p>
+
+  <h2>المصادر</h2>
+  <p class="sources">
+    Apple Support: <a href="https://support.apple.com/en-us/150281">support.apple.com</a><br>
+    The Hacker News: <a href="http://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html">thehackernews.com</a><br>
+    CyberInsider: <a href="https://cyberinsider.com/apple-ios-27-3-1-zero-day-private-relay-ip-leak/">cyberinsider.com</a>
+  </p>
+</article>
+</section>
+</main>
+<footer class="site-foot"><div class="wrap foot-row"><span>Mohamed Abdellnaser · الأقصر، مصر</span><a href="./">كل المقالات</a></div></footer>
+<script src="../assets/site.js?v=7"></script>
+</body>
+</html>
