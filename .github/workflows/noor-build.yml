@@ -41,7 +41,9 @@ jobs:
         working-directory: islamic-calendar/mobile
         run: |
           npm ci
+          rm -f www/data/duas.json.gz
           npx cap sync android
+          rm -f android/app/src/main/assets/public/data/duas.json.gz
 
       - name: Restore signing key from secrets
         env:
