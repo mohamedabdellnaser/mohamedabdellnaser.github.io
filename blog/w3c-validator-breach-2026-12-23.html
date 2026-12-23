@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الجهة اللي بتحط قواعد الويب اتخترقت من أداة فحص HTML بتاعتها | مقالات Mohamed Abdellnaser</title>
+<meta name="description" content="أعلنت منظمة W3C أن مهاجماً دخل شبكتها الداخلية عبر ثغرة في أداة فحص HTML العامة، وبقي 32 ساعة ونسخ كلمات مرور مشفّرة وبريد موظفين. إليك ما حدث وما يجب فعله.">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="article">
+<meta property="og:title" content="الجهة اللي بتحط قواعد الويب اتخترقت من أداة فحص HTML بتاعتها">
+<meta property="og:description" content="مهاجم دخل شبكة W3C من ثغرة في مدقق HTML، وقعد 32 ساعة جوه، ونسخ كلمات مرور مشفّرة وبريد موظفين وأعضاء مجلس الإدارة.">
+<meta property="og:image" content="https://mohamedabdellnaser.github.io/assets/workspace.jpg">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css?v=8">
+<script>try{var m=localStorage.getItem('theme');if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
+<style>
+.article{max-width:760px;margin:0 auto}
+.article h1{line-height:1.5;font-size:1.9rem;margin:14px 0 10px}
+.article .post-meta{font-size:.9rem;opacity:.7;margin-bottom:22px}
+.article p{line-height:2;font-size:1.06rem;margin:0 0 16px}
+.article h2{font-size:1.3rem;margin:28px 0 10px;line-height:1.6}
+.article ul{line-height:2;font-size:1.04rem;padding-inline-start:22px;margin:0 0 16px}
+.post-tag{display:inline-block;padding:2px 10px;border-radius:999px;background:#0E7C86;color:#fff;font-size:.8rem}
+.facts{border:1px solid var(--line,#e3e0d8);border-radius:16px;padding:16px 20px;margin:20px 0;background:var(--card,#fff)}
+.facts h2{margin-top:0}
+.sources{font-size:.92rem;opacity:.85}
+.sources a{word-break:break-all}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="../"><img class="mark-img" src="../assets/logo-badge.svg" alt="" width="34" height="34"><span>Mohamed Abdellnaser</span></a>
+    <nav class="nav" aria-label="أقسام الموقع"><a href="../#about">عنّي</a><a href="../#works">أعمالي</a><a href="../apps.html">تطبيقاتي</a><a href="./" aria-current="page">مقالات</a><a href="../opportunities/">فرص شبابية</a><a href="../#experience">الخبرات</a><a href="../#contact">تواصل</a></nav>
+    <div class="head-tools">
+      <button class="icon-btn" type="button" id="theme" aria-label="تبديل المظهر"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap section first">
+<article class="article">
+  <span class="post-tag">أمن سيبراني</span>
+  <h1>الجهة اللي بتحط قواعد الويب اتخترقت من أداة فحص HTML بتاعتها</h1>
+  <p class="post-meta">23 ديسمبر 2026 · بقلم Mohamed Abdellnaser · قراءة 3 دقائق</p>
+
+  <p>فيه مفارقة صعبة تتفوّت: منظمة <strong>W3C</strong>، وهي الجهة اللي بتحط معايير الويب الأساسية زي HTML وCSS، أعلنت إن مهاجماً اخترق شبكتها الداخلية من باب خدمة عامة بتقدّمها لأي حد على الإنترنت، وهي أداة فحص HTML المعروفة باسم المدقق أو الـValidator. المنظمة نشرت تقرير الحادث رسمياً يوم 21 ديسمبر، وقالت إن الاختراق حصل يومي 19 و20 ديسمبر، وإنها اكتشفته وقطعت وصول المهاجم في اليوم التاني.</p>
+
+  <h2>دخل إزاي وقعد قد إيه؟</h2>
+  <p>الثغرة كانت في برنامج <strong>Nu HTML Checker</strong> مفتوح المصدر، وهو البرنامج اللي بيشغّل مدقق HTML. يوم 19 ديسمبر استغلها المهاجم عشان يشغّل أوامر على السيرفرات اللي مستضيفة الخدمة، وبعدين اتنقّل على مدى <strong>32 ساعة</strong> لأنظمة داخلية تانية مستخدماً مفاتيح SSH وكلمات مرور لقاها في طريقه، ومنها بيانات اعتماد بتعتمد عليها أنظمة الإعدادات والنسخ الاحتياطي. ده ادّاله صلاحية قراءة على سيرفرات كتير ونظام إدارة الإعدادات ومستودعات الكود المصدري.</p>
+  <p>الاكتشاف جه بالصدفة تقريباً: تنبيه عن رمز وصول المنظمة ما أنشأتهوش أصلاً. وقتها قفلت W3C الخدمات المتأثرة، وألغت المفاتيح والرموز المسروقة، وحظرت عناوين المهاجم، وقالت إنه ما فيش أي نشاط منه من 20 ديسمبر الساعة 16:40 بتوقيت UTC.</p>
+
+  <div class="facts">
+    <h2>إيه اللي اتعرّض للخطر؟</h2>
+    <ul>
+      <li>كلمات مرور حسابات W3C في صورة مشفّرة (hashes): المهاجم نسخ الدليل اللي بيخزّن بيانات الاعتماد، والمنظمة حذّرت إن التشفير ده ممكن يتهاجم دون اتصال بالإنترنت.</li>
+      <li>قواعد بيانات داخلية فيها سجلات الأعضاء والمشاركين.</li>
+      <li>عدد من صناديق بريد الموظفين وأعضاء مجلس الإدارة، اتنسخت أو اتقرت.</li>
+      <li>وثائق داخلية وتذاكر دعم، منها وثائق مقصورة على الأعضاء والمجلس، إضافة لكود مصدري وإعدادات وبيانات اعتماد تواصل السيرفرات.</li>
+      <li>الثغرة مسجّلة برقم GHSA-h42g-x9f9-rgvr وبخطورة 9.8 من 10 بحسب القائمين على البرنامج، والإصلاح صدر في الإصدار 26.12.22.</li>
+    </ul>
+  </div>
+
+  <h2>المؤكد والمُرجّح</h2>
+  <p>المؤكد بحسب المنظمة: المهاجم فتّش في البريد المسروق عن كلمات متعلقة بالدفع والبنوك والعملات المشفرة، وده بيرجّح دافعاً مالياً، لكنه يفضل ترجيحاً مش حقيقة مثبتة. في المقابل، قالت W3C إنه ما فيش دليل لحد دلوقتي على إساءة استخدام المعلومات، ولا دليل إنه بعت بريد من أنظمتها، وإنها تحققت إن مواصفاتها ووثائقها المنشورة ما اتغيّرتش. كمان المنظمة ما أعلنتش عدد الحسابات أو صناديق البريد المتأثرة ولا مين ورا الاختراق، ووعدت بتقرير أكمل بعد انتهاء التحقيق.</p>
+
+  <h2>إيه المطلوب منك؟</h2>
+  <p>لو عندك حساب W3C، غيّر كلمة المرور من صفحة استرداد الحساب، لأن المنظمة صفّرت كل كلمات المرور احتياطياً، وغيّرها كمان في أي خدمة تانية استخدمت فيها نفس الكلمة. وخليك حذر من أي رسالة تبدو جاية من W3C وبتطلب دفعاً عاجلاً أو تغيير بيانات بنكية، ومن رسائل تصيّد ممكن تقتبس محادثات حقيقية؛ المنظمة أكدت إنها عمرها ما هتطلب كلمة مرورك بالبريد. أما لو بتشغّل Nu HTML Checker كخدمة ويب عندك، فحدّث فوراً للإصدار 26.12.22 أو أحدث، واعتبر السيرفر اللي كان مكشوفاً كده احتمال يكون اتخترق، وبدّل أي بيانات اعتماد كان يقدر يقراها.</p>
+  <p>المدقق نفسه لسه واقف، ومعاه خمس خدمات فحص تانية موقوفة احتياطياً، لحد ما الثغرة تتصلّح والخدمة تشتغل في بيئة معزولة أكثر. والمنظمة اعترفت بصراحة إن الهجوم انتشر لأن خدمة عامة واحدة مخترقة كانت تقدر توصل لجزء كبير من الشبكة الداخلية، ولأن بيانات اعتماد قديمة كانت بتدّي صلاحيات واسعة.</p>
+
+  <h2>الخلاصة</h2>
+  <p>الدرس هنا مش إن W3C ضعيفة، لكن إن أخطر باب ممكن يكون خدمة صغيرة مفتوحة للعامة ومتصلة بالداخل أكثر من اللازم. عزل الخدمات العامة، وتقليل صلاحيات بيانات الاعتماد، والتنبيه السريع، بقوا أساسيات مش رفاهية، حتى عند الجهة اللي بتكتب قواعد الويب نفسها.</p>
+
+  <h2>المصادر</h2>
+  <p class="sources">
+    W3C (التقرير الرسمي): <a href="https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/">w3.org</a><br>
+    The Hacker News: <a href="http://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html">thehackernews.com</a>
+  </p>
+</article>
+</section>
+</main>
+<footer class="site-foot"><div class="wrap foot-row"><span>Mohamed Abdellnaser · الأقصر، مصر</span><a href="./">كل المقالات</a></div></footer>
+<script src="../assets/site.js?v=7"></script>
+</body>
+</html>
