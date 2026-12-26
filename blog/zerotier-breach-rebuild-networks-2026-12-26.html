@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختراق ZeroTier: الشركة تطلب من المستخدمين إعادة بناء شبكاتهم من الصفر | مقالات Mohamed Abdellnaser</title>
+<meta name="description" content="ZeroTier أكدت اختراق أنظمتها بين 18 و22 ديسمبر، واحتمال وصول المهاجم لمفاتيح التحكم في شبكات العملاء. الشركة تطلب إنشاء شبكات جديدة وإعادة ضبط التحقق بخطوتين.">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="article">
+<meta property="og:title" content="اختراق ZeroTier: الشركة تطلب من المستخدمين إعادة بناء شبكاتهم من الصفر">
+<meta property="og:description" content="مهاجم قعد أيام جوه أنظمة ZeroTier، والشركة مش قادرة تؤكد إن مفاتيح التحكم في شبكات العملاء سليمة. الحل اللي بتطلبه: شبكة جديدة ونقل كل الأجهزة.">
+<meta property="og:image" content="https://mohamedabdellnaser.github.io/assets/workspace.jpg">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css?v=8">
+<script>try{var m=localStorage.getItem('theme');if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
+<style>
+.article{max-width:760px;margin:0 auto}
+.article h1{line-height:1.5;font-size:1.9rem;margin:14px 0 10px}
+.article .post-meta{font-size:.9rem;opacity:.7;margin-bottom:22px}
+.article p{line-height:2;font-size:1.06rem;margin:0 0 16px}
+.article h2{font-size:1.3rem;margin:28px 0 10px;line-height:1.6}
+.article ul{line-height:2;font-size:1.04rem;padding-inline-start:22px;margin:0 0 16px}
+.post-tag{display:inline-block;padding:2px 10px;border-radius:999px;background:#0E7C86;color:#fff;font-size:.8rem}
+.facts{border:1px solid var(--line,#e3e0d8);border-radius:16px;padding:16px 20px;margin:20px 0;background:var(--card,#fff)}
+.facts h2{margin-top:0}
+.sources{font-size:.92rem;opacity:.85}
+.sources a{word-break:break-all}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="../"><img class="mark-img" src="../assets/logo-badge.svg" alt="" width="34" height="34"><span>Mohamed Abdellnaser</span></a>
+    <nav class="nav" aria-label="أقسام الموقع"><a href="../#about">عنّي</a><a href="../#works">أعمالي</a><a href="../apps.html">تطبيقاتي</a><a href="./" aria-current="page">مقالات</a><a href="../opportunities/">فرص شبابية</a><a href="../#experience">الخبرات</a><a href="../#contact">تواصل</a></nav>
+    <div class="head-tools">
+      <button class="icon-btn" type="button" id="theme" aria-label="تبديل المظهر"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap section first">
+<article class="article">
+  <span class="post-tag">أمن سيبراني</span>
+  <h1>اختراق ZeroTier: الشركة تطلب من المستخدمين إعادة بناء شبكاتهم من الصفر</h1>
+  <p class="post-meta">26 ديسمبر 2026 · بقلم Mohamed Abdellnaser · قراءة 3 دقائق</p>
+
+  <p>لو بتستخدم <strong>ZeroTier</strong> عشان تربط أجهزتك أو سيرفراتك في شبكة خاصة كأنها على نفس الشبكة المحلية، فالخبر ده محتاج تحرك فوري مش مجرد قراءة. الشركة أعلنت أن مهاجماً دخل أنظمتها وقعد فيها أياماً، وأنها مش قادرة تؤكد إن مفاتيح التحكم في شبكات العملاء اللي بتستضيفها ما اتلمستش. عشان كده طلبها غير معتاد في بيانات الاختراق: اعمل شبكة جديدة من الصفر، وانقل كل أجهزتك ليها، وأعد ضبط التحقق بخطوتين.</p>
+
+  <h2>إيه اللي حصل بالضبط؟</h2>
+  <p>بحسب إشعار الشركة على صفحة الحالة، والمنشور مساء 24 ديسمبر بتوقيت شرق أمريكا، اكتشفت ZeroTier الدخول غير المصرح به يوم <strong>21 ديسمبر</strong>، والنتائج الأولية بتقول إن الوصول استمر من <strong>18 إلى 22 ديسمبر</strong>. الدخول شمل الشبكة الداخلية للشركة وقواعد بياناتها وجزءاً محدوداً من بيانات الفوترة، وربما مستودعات الكود كمان، ودي لسه مش مؤكدة. الخدمات المتأثرة أربع: لوحة التحكم القديمة والجديدة، ومجموعة وحدات التحكم، ونظام إدارة الهوية.</p>
+  <p>الشركة قالت إنها غيّرت كل بيانات الاعتماد ومفاتيح الأمان بتاعتها، وسدّت الثغرات المستخدمة، ونقلت شغلها لسيرفرات جديدة، وزوّدت المراقبة. وهتستعين بخبراء تحقيق مستقلين وتبلّغ جهات إنفاذ القانون، وبدأت تتواصل مع العملاء اللي بياناتهم ممكن تكون اتأثرت. لكن لحد دلوقتي ما أعلنتش المهاجم دخل إزاي، ولا مين هو، ولا عدد العملاء المتأثرين.</p>
+
+  <div class="facts">
+    <h2>المؤكد والمحتمل</h2>
+    <ul>
+      <li><strong>مؤكد:</strong> دخول غير مصرح به من 18 إلى 22 ديسمبر، واكتشافه يوم 21 ديسمبر.</li>
+      <li><strong>مؤكد:</strong> الوصول للشبكة الداخلية وقواعد البيانات وبيانات فوترة محدودة.</li>
+      <li><strong>محتمل ومش مؤكد:</strong> الوصول لمستودعات الكود ولمفاتيح وحدات التحكم المستضافة عند ZeroTier.</li>
+      <li><strong>مفيش دليل لحد دلوقتي</strong> على استخدام المفاتيح أو تعديل شبكات العملاء، بحسب الشركة.</li>
+    </ul>
+  </div>
+
+  <h2>ليه مفاتيح التحكم خطيرة؟</h2>
+  <p>كل شبكة ZeroTier ليها وحدة تحكم بتحفظ إعداداتها وبتقرر مين الأجهزة المسموح لها تنضم. لو المفاتيح دي اتنسخت فعلاً، مهاجم شاطر يقدر يعدّل إعدادات شبكة العميل، بل ويضيف جهازاً غريباً ليها من غير ما يبان. المشكلة إن الشبكة القديمة مربوطة بالمفاتيح القديمة، فتغيير الإعدادات عليها مش كفاية؛ القطيعة النظيفة الوحيدة هي شبكة جديدة. والشركة بتأكد إن أي شبكة اتعملت بعد الإشعار مبنية على مفاتيح جديدة ومش متأثرة بالحادثة.</p>
+  <p>في نقطة مطمئنة: حركة البيانات جوه شبكات ZeroTier مشفّرة من الطرف للطرف، والشركة نفسها ما تقدرش تقراها، فالحادثة دي عن عضوية الشبكة وإعداداتها، مش عن فك تشفير بيانات عدّت قبل كده. وكمان الإشعار بيتكلم عن وحدات التحكم اللي ZeroTier بتستضيفها، مش اللي المستخدم مشغّلها بنفسه، لكن مراجعة الأعضاء مطلوبة في كل الأحوال.</p>
+
+  <h2>تعمل إيه دلوقتي؟</h2>
+  <ul>
+    <li>اعمل شبكة ZeroTier جديدة وانقل كل أجهزتك ليها، وخلّيها خاصة بحيث كل جهاز يحتاج موافقتك.</li>
+    <li>أعد ضبط التحقق بخطوتين في حسابك: امسح الإعداد الحالي وسجّل من جديد واحفظ أكواد الاسترداد الجديدة، أو فعّله لو ما كانش شغال.</li>
+    <li>راجع حسابك كويس: أي جهاز أو مسؤول أو إعداد ما تعرفوش علامة خطر، وساعتها إعادة بناء الشبكة بقت إجبارية مش اختيارية.</li>
+    <li>خلي بالك من رسائل التصيّد: الشركة بتبعت إيميلات للعملاء، فما تسجّلش دخولك من رابط في إيميل، واكتب عنوان الموقع بنفسك.</li>
+  </ul>
+
+  <h2>الخلاصة</h2>
+  <p>الاختراق ده درس عملي في معنى الثقة في البنية التحتية: الخطر مش بس في البيانات اللي اتسرقت، لكن في المفاتيح اللي ممكن تكون اتلمست ومحدش قادر ينفي. ZeroTier اختارت تقول الحقيقة المزعجة وتطلب من كل عميل يعيد بناء شبكته، بدل ما تطمّنه بكلام عام. لو شبكتك مستضافة عندهم، ما تستناش نهاية الإجازات: شبكة جديدة، نقل الأجهزة، إعادة ضبط التحقق بخطوتين، ومراجعة الحساب، وبعدها بس اقفل الشبكة القديمة.</p>
+
+  <h2>المصادر</h2>
+  <p class="sources">
+    ZeroTier (إشعار رسمي): <a href="https://status.zerotier.com/posts/details/PEAUZTB">status.zerotier.com</a><br>
+    CyberInsider: <a href="https://cyberinsider.com/zerotier-data-breach-network-security/">cyberinsider.com</a><br>
+    Linux Updates: <a href="https://linuxupdates.org/article/zerotier-breach-recreate-networks-reset-mfa">linuxupdates.org</a>
+  </p>
+</article>
+</section>
+</main>
+<footer class="site-foot"><div class="wrap foot-row"><span>Mohamed Abdellnaser · الأقصر، مصر</span><a href="./">كل المقالات</a></div></footer>
+<script src="../assets/site.js?v=7"></script>
+</body>
+</html>
