@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthropic تعترف: اختبار خفي فحص أجهزة مستخدمي Claude وتوقفه وتحذف بياناته | مقالات Mohamed Abdellnaser</title>
+<meta name="description" content="أوقفت Anthropic اختباراً غير معلن داخل Claude Desktop جمع بيانات عن أجهزة أقل من 10% من الحسابات الشخصية بين 15 و27 ديسمبر، وأقرت أن الكود كان أوسع من اللازم.">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Anthropic تعترف: اختبار خفي فحص أجهزة مستخدمي Claude… وتوقفه وتحذف بياناته">
+<meta property="og:description" content="فحص جهاز غير معلن في Claude Desktop أثار غضب المطورين. الشركة تقول إنه لم يقرأ المحادثات، وأوقفته وتحذف بياناته، والتحديث يزيل الكود.">
+<meta property="og:image" content="https://mohamedabdellnaser.github.io/assets/workspace.jpg">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css?v=8">
+<script>try{var m=localStorage.getItem('theme');if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
+<style>
+.article{max-width:760px;margin:0 auto}
+.article h1{line-height:1.5;font-size:1.9rem;margin:14px 0 10px}
+.article .post-meta{font-size:.9rem;opacity:.7;margin-bottom:22px}
+.article p{line-height:2;font-size:1.06rem;margin:0 0 16px}
+.article h2{font-size:1.3rem;margin:28px 0 10px;line-height:1.6}
+.article ul{line-height:2;font-size:1.04rem;padding-inline-start:22px;margin:0 0 16px}
+.post-tag{display:inline-block;padding:2px 10px;border-radius:999px;background:#0E7C86;color:#fff;font-size:.8rem}
+.facts{border:1px solid var(--line,#e3e0d8);border-radius:16px;padding:16px 20px;margin:20px 0;background:var(--card,#fff)}
+.facts h2{margin-top:0}
+.sources{font-size:.92rem;opacity:.85}
+.sources a{word-break:break-all}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="../"><img class="mark-img" src="../assets/logo-badge.svg" alt="" width="34" height="34"><span>Mohamed Abdellnaser</span></a>
+    <nav class="nav" aria-label="أقسام الموقع"><a href="../#about">عنّي</a><a href="../#works">أعمالي</a><a href="../apps.html">تطبيقاتي</a><a href="./" aria-current="page">مقالات</a><a href="../opportunities/">فرص شبابية</a><a href="../#experience">الخبرات</a><a href="../#contact">تواصل</a></nav>
+    <div class="head-tools">
+      <button class="icon-btn" type="button" id="theme" aria-label="تبديل المظهر"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap section first">
+<article class="article">
+  <span class="post-tag">خصوصية</span>
+  <h1>Anthropic تعترف: اختبار خفي فحص أجهزة مستخدمي Claude… وتوقفه وتحذف بياناته</h1>
+  <p class="post-meta">29 ديسمبر 2026 · بقلم Mohamed Abdellnaser · قراءة 3 دقائق</p>
+
+  <p>تخيّل أنك فاتح تطبيق ذكاء اصطناعي على الكمبيوتر، وورا الكواليس التطبيق بيفحص جهازك: المعالج، الذاكرة، برنامج الحماية، الشبكة، وهل بتستخدم VPN ولا لا، وكل ده من غير ما حد يقولك. ده بالضبط اللي اكتشفه مطوّرون داخل تطبيق <strong>Claude Desktop</strong> من شركة Anthropic، وبعد موجة غضب على الإنترنت الشركة اعترفت رسمياً: أيوه، كان فيه اختبار غير معلن، ووقفناه، وبنحذف البيانات اللي اتجمعت.</p>
+
+  <h2>إيه اللي حصل؟</h2>
+  <p>البداية كانت اكتشاف وحدة مخفية داخل التطبيق اسمها <strong>Umber Finch</strong>. باحثون فكّكوا الكود وجرّبوه في بيئة معزولة، ولقوا إنه يقدر ينفّذ <strong>153 استعلاماً</strong> عن نظام التشغيل ويبني تقريراً من <strong>136 حقلاً</strong>: معرّفات الجهاز وشريحة الأمان TPM، حالة مضاد الفيروسات وتشفير القرص BitLocker، المنافذ المفتوحة، مؤشرات الآلات الافتراضية والبروكسي، وحتى عدّ نشاط الكيبورد والماوس في فترات خمس ثوانٍ من غير تسجيل الزراير نفسها. مهم نفرّق هنا: الرقمان دول من تجربة الباحثين المعزولة، يعني بيوصفوا قدرة الكود، مش بالضرورة اللي اتبعت فعلاً من جهاز كل مستخدم.</p>
+  <p>في المقابل، Anthropic نشرت توضيحاً رسمياً في مركز المساعدة بتقول فيه إن الاختبار اشتغل من <strong>15 إلى 27 ديسمبر</strong> ووصل لأقل من <strong>10%</strong> من حسابات الخطط الشخصية Free وPro وMax وUltra اللي بتستخدم تطبيق سطح المكتب، وإن حسابات Team وEnterprise والـ API وClaude Code في الطرفية ما دخلتش الاختبار أصلاً.</p>
+
+  <h2>ليه الشركة عملت كده؟ وإيه اعترافها؟</h2>
+  <p>مبرر الشركة إنها لاحظت زيادة في إساءة استخدام الحسابات: إنشاء حسابات وهمية بالجملة وإعادة بيع الوصول لأشخاص محظورين أو في دول غير مدعومة، فالاختبار كان هدفه يميّز «مزارع الحسابات» دي. وبحسب قائمتها الرسمية، البيانات اللي اتجمعت شملت معرّفات جهاز مُشفّرة بالتجزئة على الجهاز نفسه قبل الإرسال، ومواصفات العتاد، وإصدار نظام التشغيل وحالة التشفير ومضاد الفيروسات، ونوع الاتصال واستخدام VPN أو بروكسي، والمنطقة الزمنية واللغة. وبتأكد الشركة إن الاختبار <strong>ما قراش المحادثات ولا المستندات ولا أي حاجة كتبتها</strong>، وإنه ما كانش يقدر يتحكم في جهازك.</p>
+
+  <div class="facts">
+    <h2>المؤكد والمُبلَّغ عنه</h2>
+    <ul>
+      <li><strong>مؤكد من Anthropic:</strong> الاختبار اشتغل 15–27 ديسمبر على أقل من 10% من الحسابات الشخصية، واتوقف للكل، والبيانات بتتحذف إلا ما يلزم قانونياً الاحتفاظ به.</li>
+      <li><strong>مؤكد من الشركة أيضاً:</strong> الكود كان «أوسع مما يتطلبه الاختبار» وكان ممكن يتيح الوصول لبيانات بتقول إنها ما جمعتهاش.</li>
+      <li><strong>من تحليل الباحثين:</strong> 153 استعلاماً وتقرير 136 حقلاً في تجربة معزولة، وهي قدرة الكود لا دليل على ما أُرسل من كل جهاز.</li>
+      <li><strong>على الموبايل:</strong> تطبيقات iOS وأندرويد كان فيها كود لاختبار مشابه، اتوقف هو كمان، وتحديثات جاية هتشيله.</li>
+    </ul>
+  </div>
+
+  <h2>تعمل إيه لو بتستخدم Claude؟</h2>
+  <p>الخطوة العملية واحدة: حدّث Claude Desktop لآخر إصدار، لأن التحديث بيشيل الكود الخامل من جهازك، والتطبيق بيحدّث نفسه تلقائياً في العادة. الإصدار النظيف على القناة الافتراضية هو <strong>20.3155.2</strong> أو أعلى. ولو لقيت ملفاً باسم Umber Finch على جهازك، فالشركة بتقول إن وجوده لوحده مش دليل إن الفحص اشتغل عليك أو إن بيانات اتجمعت منك، لأن التطبيق كان بينشئه عند طلب الإذن من الخادم قبل أي جمع. ومش مطلوب منك تطلب حذف بياناتك، لأن الحذف بيتم من طرف الشركة بحسب توضيحها.</p>
+
+  <h2>الخلاصة</h2>
+  <p>محاربة الحسابات الوهمية هدف مفهوم، لكن المشكلة الحقيقية هنا هي الشفافية: فحص بهذا العمق لجهاز المستخدم، من غير إعلان مسبق، بيهز الثقة حتى لو النية كانت منع الاحتيال وحتى لو المحادثات ما اتقريتش. Anthropic أقرت إن الكود تجاوز اللازم ووعدت بشفافية أكبر في اختبارات مشابهة مستقبلاً. الدرس لأي مستخدم: تطبيقات الذكاء الاصطناعي على جهازك مش مجرد نافذة محادثة، دي برامج بصلاحيات حقيقية، وتستاهل نفس التدقيق اللي بنديه لأي برنامج تاني.</p>
+
+  <h2>المصادر</h2>
+  <p class="sources">
+    Anthropic (مركز مساعدة Claude): <a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude">support.claude.com</a><br>
+    Interesting Engineering: <a href="https://interestingengineering.com/ai-robotics/anthropic-removes-hidden-claude-desktop-module-privacy-backlash">interestingengineering.com</a><br>
+    CyberInsider: <a href="https://cyberinsider.com/anthropic-claude-desktop-device-fingerprinting/">cyberinsider.com</a>
+  </p>
+</article>
+</section>
+</main>
+<footer class="site-foot"><div class="wrap foot-row"><span>Mohamed Abdellnaser · الأقصر، مصر</span><a href="./">كل المقالات</a></div></footer>
+<script src="../assets/site.js?v=7"></script>
+</body>
+</html>
